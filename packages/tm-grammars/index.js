@@ -4812,6 +4812,31 @@ export const grammars = [
     sourceApi: 'https://api.github.com/repos/mshr-h/vscode-verilog-hdl-support/contents/syntaxes/verilog.tmLanguage.json?ref=67065883604b1b68a97ca33db22b1eb0c05553de',
   },
   {
+    byteSize: 4792,
+    displayName: 'Veryl',
+    funding: [
+      {
+        handle: '@veryl-lang',
+        name: 'GitHub Sponsors',
+        url: 'https://github.com/sponsors/veryl-lang',
+      },
+      {
+        handle: 'veryl',
+        name: 'Open Collective',
+        url: 'https://opencollective.com/veryl',
+      },
+    ],
+    hash: 'G-Qf4pNxwvnBOFK-XSHH8Ek5Y5Znoc5sWKEpSbqYogA',
+    lastUpdate: '2026-11-24T04:36:57Z',
+    license: 'MIT',
+    licenseUrl: 'https://raw.githubusercontent.com/veryl-lang/veryl/master/support/vscode/LICENSE',
+    name: 'veryl',
+    scopeName: 'source.veryl',
+    sha: '46323d1a6e241b00e030f858fb9537db113baca4',
+    source: 'https://github.com/veryl-lang/veryl/blob/46323d1a6e241b00e030f858fb9537db113baca4/support/vscode/syntaxes/veryl.tmLanguage.json',
+    sourceApi: 'https://api.github.com/repos/veryl-lang/veryl/contents/support/vscode/syntaxes/veryl.tmLanguage.json?ref=46323d1a6e241b00e030f858fb9537db113baca4',
+  },
+  {
     byteSize: 23535,
     displayName: 'VHDL',
     funding: [
