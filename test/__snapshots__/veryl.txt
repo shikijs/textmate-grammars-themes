@@ -1,0 +1,731 @@
+#4D9375        pub
+#DBD7CACC       
+#4D9375        module
+#DBD7CACC       
+#5DA994        fifo
+#DBD7CACC       #(
+#DBD7CACC          
+#4D9375        param
+#DBD7CACC       
+#BD976A        WIDTH
+#DBD7CACC                  : 
+#CB7676        u32
+#DBD7CACC        
+#CB7676        =
+#DBD7CACC       
+#4C9A91        8
+#DBD7CACC                             ,
+#DBD7CACC          
+#4D9375        param
+#DBD7CACC       
+#BD976A        TYPE
+#DBD7CACC                   : 
+#4D9375        type
+#DBD7CACC       
+#CB7676        =
+#DBD7CACC       
+#CB7676        logic
+#DBD7CACC      <
+#BD976A        WIDTH
+#DBD7CACC      >            ,
+#DBD7CACC          
+#4D9375        param
+#DBD7CACC       
+#BD976A        DEPTH
+#DBD7CACC                  : 
+#CB7676        u32
+#DBD7CACC        
+#CB7676        =
+#DBD7CACC       
+#4C9A91        8
+#DBD7CACC                             ,
+#DBD7CACC          
+#4D9375        param
+#DBD7CACC       
+#BD976A        THRESHOLD
+#DBD7CACC              : 
+#CB7676        u32
+#DBD7CACC        
+#CB7676        =
+#DBD7CACC       
+#BD976A        DEPTH
+#DBD7CACC                         ,
+#DBD7CACC          
+#4D9375        param
+#DBD7CACC       
+#BD976A        FLAG_FF_OUT
+#DBD7CACC            : 
+#BD976A        bool
+#DBD7CACC       
+#CB7676        =
+#DBD7CACC       
+#4D9375        true
+#DBD7CACC                          ,
+#DBD7CACC          
+#4D9375        param
+#DBD7CACC       
+#BD976A        DATA_FF_OUT
+#DBD7CACC            : 
+#BD976A        bool
+#DBD7CACC       
+#CB7676        =
+#DBD7CACC       
+#4D9375        true
+#DBD7CACC                          ,
+#DBD7CACC          
+#4D9375        param
+#DBD7CACC       
+#BD976A        RESET_RAM
+#DBD7CACC              : 
+#BD976A        bool
+#DBD7CACC       
+#CB7676        =
+#DBD7CACC       
+#4D9375        false
+#DBD7CACC                         ,
+#DBD7CACC          
+#4D9375        param
+#DBD7CACC       
+#BD976A        RESET_DATA_FF
+#DBD7CACC          : 
+#BD976A        bool
+#DBD7CACC       
+#CB7676        =
+#DBD7CACC       
+#4D9375        true
+#DBD7CACC                          ,
+#DBD7CACC          
+#4D9375        param
+#DBD7CACC       
+#BD976A        CLEAR_DATA
+#DBD7CACC             : 
+#BD976A        bool
+#DBD7CACC       
+#CB7676        =
+#DBD7CACC       
+#4D9375        false
+#DBD7CACC                         ,
+#DBD7CACC          
+#4D9375        param
+#DBD7CACC       
+#BD976A        PUSH_ON_CLEAR
+#DBD7CACC          : 
+#BD976A        bool
+#DBD7CACC       
+#CB7676        =
+#DBD7CACC       
+#4D9375        false
+#DBD7CACC                         ,
+#DBD7CACC          
+#4D9375        param
+#DBD7CACC       
+#BD976A        MATCH_COUNT_WIDTH
+#DBD7CACC      : 
+#CB7676        u32
+#DBD7CACC        
+#CB7676        =
+#DBD7CACC       
+#4C9A91        0
+#DBD7CACC                             ,
+#DBD7CACC          
+#4D9375        const
+#DBD7CACC       
+#BD976A        COUNTER
+#DBD7CACC                : 
+#4D9375        type
+#DBD7CACC       
+#CB7676        =
+#DBD7CACC       
+#CB7676        logic
+#DBD7CACC      <
+#BD976A        $clog2
+#DBD7CACC      (
+#BD976A        DEPTH
+#DBD7CACC       
+#CB7676        +
+#DBD7CACC       
+#4C9A91        1
+#DBD7CACC      )>,
+#DBD7CACC      ) (
+#DBD7CACC          
+#BD976A        i_clk
+#DBD7CACC              : 
+#CB7676        input
+#DBD7CACC        
+#CB7676        clock
+#DBD7CACC        ,
+#DBD7CACC          
+#BD976A        i_rst
+#DBD7CACC              : 
+#CB7676        input
+#DBD7CACC        
+#CB7676        reset
+#DBD7CACC        ,
+#DBD7CACC          
+#BD976A        i_clear
+#DBD7CACC            : 
+#CB7676        input
+#DBD7CACC        
+#CB7676        logic
+#DBD7CACC        ,
+#DBD7CACC          
+#BD976A        o_empty
+#DBD7CACC            : 
+#CB7676        output
+#DBD7CACC       
+#CB7676        logic
+#DBD7CACC        ,
+#DBD7CACC          
+#BD976A        o_almost_full
+#DBD7CACC      : 
+#CB7676        output
+#DBD7CACC       
+#CB7676        logic
+#DBD7CACC        ,
+#DBD7CACC          
+#BD976A        o_full
+#DBD7CACC             : 
+#CB7676        output
+#DBD7CACC       
+#CB7676        logic
+#DBD7CACC        ,
+#DBD7CACC          
+#BD976A        o_word_count
+#DBD7CACC       : 
+#CB7676        output
+#DBD7CACC       
+#BD976A        COUNTER
+#DBD7CACC      ,
+#DBD7CACC          
+#BD976A        i_push
+#DBD7CACC             : 
+#CB7676        input
+#DBD7CACC        
+#CB7676        logic
+#DBD7CACC        ,
+#DBD7CACC          
+#BD976A        i_data
+#DBD7CACC             : 
+#CB7676        input
+#DBD7CACC        
+#BD976A        TYPE
+#DBD7CACC         ,
+#DBD7CACC          
+#BD976A        i_pop
+#DBD7CACC              : 
+#CB7676        input
+#DBD7CACC        
+#CB7676        logic
+#DBD7CACC        ,
+#DBD7CACC          
+#BD976A        o_data
+#DBD7CACC             : 
+#CB7676        output
+#DBD7CACC       
+#BD976A        TYPE
+#DBD7CACC         ,
+#DBD7CACC      ) {
+#DBD7CACC          
+#4D9375        const
+#DBD7CACC       
+#BD976A        RAM_WORDS
+#DBD7CACC      : 
+#CB7676        u32
+#DBD7CACC       
+#CB7676        =
+#DBD7CACC       
+#4D9375        if
+#DBD7CACC       
+#BD976A        DATA_FF_OUT
+#DBD7CACC       
+#CB7676        ?
+#DBD7CACC       
+#BD976A        DEPTH
+#DBD7CACC       
+#CB7676        -
+#DBD7CACC       
+#4C9A91        1
+#DBD7CACC       : 
+#BD976A        DEPTH
+#DBD7CACC      ;
+#DBD7CACC          
+#4D9375        var
+#DBD7CACC       
+#BD976A        clear_data
+#DBD7CACC      : 
+#CB7676        logic
+#DBD7CACC      ;
+#DBD7CACC          
+#4D9375        always_comb
+#DBD7CACC       {
+#DBD7CACC              
+#BD976A        clear_data
+#DBD7CACC       
+#CB7676        =
+#DBD7CACC       
+#BD976A        CLEAR_DATA
+#DBD7CACC       
+#CB7676        &&
+#DBD7CACC       
+#BD976A        i_clear
+#DBD7CACC      ;
+#DBD7CACC          }
+#DBD7CACC          
+#758575DD      //--------------------------------------------------------------
+#DBD7CACC          
+#758575DD      //  controller
+#DBD7CACC          
+#758575DD      //--------------------------------------------------------------
+#DBD7CACC          
+#4D9375        const
+#DBD7CACC       
+#BD976A        RAM_POINTER_WIDTH
+#DBD7CACC      : 
+#CB7676        u32
+#DBD7CACC       
+#CB7676        =
+#DBD7CACC       
+#4D9375        if
+#DBD7CACC       
+#BD976A        RAM_WORDS
+#DBD7CACC       
+#CB7676        >=
+#DBD7CACC       
+#4C9A91        2
+#DBD7CACC       
+#CB7676        ?
+#DBD7CACC       
+#BD976A        $clog2
+#DBD7CACC      (
+#BD976A        RAM_WORDS
+#DBD7CACC      ) : 
+#4C9A91        1
+#DBD7CACC      ;
+#DBD7CACC          
+#4D9375        var
+#DBD7CACC       
+#BD976A        write_pointer
+#DBD7CACC      : 
+#CB7676        logic
+#DBD7CACC      <
+#BD976A        RAM_POINTER_WIDTH
+#DBD7CACC      >;
+#DBD7CACC          
+#4D9375        var
+#DBD7CACC       
+#BD976A        write_to_ff
+#DBD7CACC        : 
+#CB7676        logic
+#DBD7CACC                         ;
+#DBD7CACC          
+#4D9375        var
+#DBD7CACC       
+#BD976A        write_to_ram
+#DBD7CACC       : 
+#CB7676        logic
+#DBD7CACC                         ;
+#DBD7CACC          
+#4D9375        var
+#DBD7CACC       
+#BD976A        read_pointer
+#DBD7CACC       : 
+#CB7676        logic
+#DBD7CACC      <
+#BD976A        RAM_POINTER_WIDTH
+#DBD7CACC      >;
+#DBD7CACC          
+#4D9375        var
+#DBD7CACC       
+#BD976A        read_from_ram
+#DBD7CACC      : 
+#CB7676        logic
+#DBD7CACC                         ;
+#DBD7CACC          
+#4D9375        inst
+#DBD7CACC       
+#BD976A        u_controller
+#DBD7CACC      : 
+#BD976A        fifo_controller
+#DBD7CACC       #(
+#DBD7CACC              
+#BD976A        TYPE
+#DBD7CACC                     ,
+#DBD7CACC              
+#BD976A        DEPTH
+#DBD7CACC                    ,
+#DBD7CACC              
+#BD976A        THRESHOLD
+#DBD7CACC                ,
+#DBD7CACC              
+#BD976A        FLAG_FF_OUT
+#DBD7CACC              ,
+#DBD7CACC              
+#BD976A        DATA_FF_OUT
+#DBD7CACC              ,
+#DBD7CACC              
+#BD976A        PUSH_ON_CLEAR
+#DBD7CACC            ,
+#DBD7CACC              
+#BD976A        RAM_WORDS
+#DBD7CACC                ,
+#DBD7CACC              
+#BD976A        RAM_POINTER_WIDTH
+#DBD7CACC        ,
+#DBD7CACC              
+#BD976A        MATCH_COUNT_WIDTH
+#DBD7CACC        ,
+#DBD7CACC          ) (
+#DBD7CACC              
+#BD976A        i_clk
+#DBD7CACC                               ,
+#DBD7CACC              
+#BD976A        i_rst
+#DBD7CACC                               ,
+#DBD7CACC              
+#BD976A        i_clear
+#DBD7CACC                             ,
+#DBD7CACC              
+#BD976A        o_empty
+#DBD7CACC                             ,
+#DBD7CACC              
+#BD976A        o_almost_full
+#DBD7CACC                       ,
+#DBD7CACC              
+#BD976A        o_full
+#DBD7CACC                              ,
+#DBD7CACC              
+#BD976A        i_push
+#DBD7CACC                              ,
+#DBD7CACC              
+#BD976A        i_data
+#DBD7CACC                              ,
+#DBD7CACC              
+#BD976A        i_pop
+#DBD7CACC                               ,
+#DBD7CACC              
+#BD976A        o_word_count
+#DBD7CACC                        ,
+#DBD7CACC              
+#BD976A        o_write_pointer
+#DBD7CACC      : 
+#BD976A        write_pointer
+#DBD7CACC      ,
+#DBD7CACC              
+#BD976A        o_write_to_ff
+#DBD7CACC        : 
+#BD976A        write_to_ff
+#DBD7CACC        ,
+#DBD7CACC              
+#BD976A        o_write_to_ram
+#DBD7CACC       : 
+#BD976A        write_to_ram
+#DBD7CACC       ,
+#DBD7CACC              
+#BD976A        o_read_pointer
+#DBD7CACC       : 
+#BD976A        read_pointer
+#DBD7CACC       ,
+#DBD7CACC              
+#BD976A        o_read_from_ram
+#DBD7CACC      : 
+#BD976A        read_from_ram
+#DBD7CACC      ,
+#DBD7CACC          );
+#DBD7CACC          
+#758575DD      //--------------------------------------------------------------
+#DBD7CACC          
+#758575DD      //  RAM
+#DBD7CACC          
+#758575DD      //--------------------------------------------------------------
+#DBD7CACC          
+#4D9375        var
+#DBD7CACC       
+#BD976A        ram_read_data
+#DBD7CACC      : 
+#BD976A        TYPE
+#DBD7CACC      ;
+#DBD7CACC          
+#4D9375        if
+#DBD7CACC       
+#BD976A        RAM_WORDS
+#DBD7CACC       
+#CB7676        >=
+#DBD7CACC       
+#4C9A91        1
+#DBD7CACC       :
+#BD976A        g_ram
+#DBD7CACC       {
+#DBD7CACC              
+#4D9375        inst
+#DBD7CACC       
+#BD976A        u_ram
+#DBD7CACC      : 
+#BD976A        ram
+#DBD7CACC       #(
+#DBD7CACC                  
+#BD976A        WORD_SIZE
+#DBD7CACC          : 
+#BD976A        RAM_WORDS
+#DBD7CACC              ,
+#DBD7CACC                  
+#BD976A        ADDRESS_WIDTH
+#DBD7CACC      : 
+#BD976A        RAM_POINTER_WIDTH
+#DBD7CACC      ,
+#DBD7CACC                  
+#BD976A        DATA_TYPE
+#DBD7CACC          : 
+#BD976A        TYPE
+#DBD7CACC                   ,
+#DBD7CACC                  
+#BD976A        BUFFER_OUT
+#DBD7CACC         : 
+#4C9A91        0
+#DBD7CACC                      ,
+#DBD7CACC                  
+#BD976A        USE_RESET
+#DBD7CACC          : 
+#BD976A        RESET_RAM
+#DBD7CACC              ,
+#DBD7CACC              ) (
+#DBD7CACC                  
+#BD976A        i_clk
+#DBD7CACC                      ,
+#DBD7CACC                  
+#BD976A        i_rst
+#DBD7CACC                      ,
+#DBD7CACC                  
+#BD976A        i_clr
+#DBD7CACC       : 
+#BD976A        clear_data
+#DBD7CACC         ,
+#DBD7CACC                  
+#BD976A        i_mea
+#DBD7CACC       : 
+#4C9A91        '1
+#DBD7CACC                 ,
+#DBD7CACC                  
+#BD976A        i_wea
+#DBD7CACC       : 
+#BD976A        write_to_ram
+#DBD7CACC       ,
+#DBD7CACC                  
+#BD976A        i_adra
+#DBD7CACC      : 
+#BD976A        write_pointer
+#DBD7CACC      ,
+#DBD7CACC                  
+#BD976A        i_da
+#DBD7CACC        : 
+#BD976A        i_data
+#DBD7CACC             ,
+#DBD7CACC                  
+#BD976A        i_meb
+#DBD7CACC       : 
+#4C9A91        '1
+#DBD7CACC                 ,
+#DBD7CACC                  
+#BD976A        i_adrb
+#DBD7CACC      : 
+#BD976A        read_pointer
+#DBD7CACC       ,
+#DBD7CACC                  
+#BD976A        o_qb
+#DBD7CACC        : 
+#BD976A        ram_read_data
+#DBD7CACC      ,
+#DBD7CACC              );
+#DBD7CACC          } 
+#4D9375        else
+#DBD7CACC       :
+#BD976A        g_no_ram
+#DBD7CACC       {
+#DBD7CACC              
+#4D9375        always_comb
+#DBD7CACC       {
+#DBD7CACC                  
+#BD976A        ram_read_data
+#DBD7CACC       
+#CB7676        =
+#DBD7CACC       
+#4C9A91        0
+#DBD7CACC       
+#4D9375        as
+#DBD7CACC       
+#BD976A        TYPE
+#DBD7CACC      ;
+#DBD7CACC              }
+#DBD7CACC          }
+#DBD7CACC          
+#758575DD      //--------------------------------------------------------------
+#DBD7CACC          
+#758575DD      //  output control
+#DBD7CACC          
+#758575DD      //--------------------------------------------------------------
+#DBD7CACC          
+#4D9375        if
+#DBD7CACC       
+#BD976A        DATA_FF_OUT
+#DBD7CACC       :
+#BD976A        g_data_out
+#DBD7CACC       {
+#DBD7CACC              
+#4D9375        var
+#DBD7CACC       
+#BD976A        data_out
+#DBD7CACC      : 
+#BD976A        TYPE
+#DBD7CACC      ;
+#DBD7CACC              
+#4D9375        always_comb
+#DBD7CACC       {
+#DBD7CACC                  
+#BD976A        o_data
+#DBD7CACC       
+#CB7676        =
+#DBD7CACC       
+#BD976A        data_out
+#DBD7CACC      ;
+#DBD7CACC              }
+#DBD7CACC              
+#4D9375        if
+#DBD7CACC       
+#BD976A        RESET_DATA_FF
+#DBD7CACC       :
+#BD976A        g
+#DBD7CACC       {
+#DBD7CACC                  
+#4D9375        always_ff
+#DBD7CACC       {
+#DBD7CACC                      
+#4D9375        if_reset
+#DBD7CACC       {
+#DBD7CACC                          
+#BD976A        data_out
+#DBD7CACC       
+#CB7676        =
+#DBD7CACC       
+#4C9A91        0
+#DBD7CACC       
+#4D9375        as
+#DBD7CACC       
+#BD976A        TYPE
+#DBD7CACC      ;
+#DBD7CACC                      } 
+#4D9375        else
+#DBD7CACC       
+#4D9375        if
+#DBD7CACC       
+#BD976A        clear_data
+#DBD7CACC       {
+#DBD7CACC                          
+#BD976A        data_out
+#DBD7CACC       
+#CB7676        =
+#DBD7CACC       
+#4C9A91        0
+#DBD7CACC       
+#4D9375        as
+#DBD7CACC       
+#BD976A        TYPE
+#DBD7CACC      ;
+#DBD7CACC                      } 
+#4D9375        else
+#DBD7CACC       
+#4D9375        if
+#DBD7CACC       
+#BD976A        write_to_ff
+#DBD7CACC       {
+#DBD7CACC                          
+#BD976A        data_out
+#DBD7CACC       
+#CB7676        =
+#DBD7CACC       
+#BD976A        i_data
+#DBD7CACC      ;
+#DBD7CACC                      } 
+#4D9375        else
+#DBD7CACC       
+#4D9375        if
+#DBD7CACC       
+#BD976A        read_from_ram
+#DBD7CACC       {
+#DBD7CACC                          
+#BD976A        data_out
+#DBD7CACC       
+#CB7676        =
+#DBD7CACC       
+#BD976A        ram_read_data
+#DBD7CACC      ;
+#DBD7CACC                      }
+#DBD7CACC                  }
+#DBD7CACC              } 
+#4D9375        else
+#DBD7CACC       {
+#DBD7CACC                  
+#4D9375        always_ff
+#DBD7CACC       {
+#DBD7CACC                      
+#4D9375        if
+#DBD7CACC       
+#BD976A        clear_data
+#DBD7CACC       {
+#DBD7CACC                          
+#BD976A        data_out
+#DBD7CACC       
+#CB7676        =
+#DBD7CACC       
+#4C9A91        0
+#DBD7CACC       
+#4D9375        as
+#DBD7CACC       
+#BD976A        TYPE
+#DBD7CACC      ;
+#DBD7CACC                      } 
+#4D9375        else
+#DBD7CACC       
+#4D9375        if
+#DBD7CACC       
+#BD976A        write_to_ff
+#DBD7CACC       {
+#DBD7CACC                          
+#BD976A        data_out
+#DBD7CACC       
+#CB7676        =
+#DBD7CACC       
+#BD976A        i_data
+#DBD7CACC      ;
+#DBD7CACC                      } 
+#4D9375        else
+#DBD7CACC       
+#4D9375        if
+#DBD7CACC       
+#BD976A        read_from_ram
+#DBD7CACC       {
+#DBD7CACC                          
+#BD976A        data_out
+#DBD7CACC       
+#CB7676        =
+#DBD7CACC       
+#BD976A        ram_read_data
+#DBD7CACC      ;
+#DBD7CACC                      }
+#DBD7CACC                  }
+#DBD7CACC              }
+#DBD7CACC          } 
+#4D9375        else
+#DBD7CACC       {
+#DBD7CACC              
+#4D9375        always_comb
+#DBD7CACC       {
+#DBD7CACC                  
+#BD976A        o_data
+#DBD7CACC       
+#CB7676        =
+#DBD7CACC       
+#BD976A        ram_read_data
+#DBD7CACC      ;
+#DBD7CACC              }
+#DBD7CACC          }
+#DBD7CACC      }
+#758575DD      // From https://github.com/github-linguist/linguist/blob/main/samples/Veryl/fifo.veryl

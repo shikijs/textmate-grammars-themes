@@ -1211,6 +1211,13 @@ export const sourcesCommunity: GrammarSource[] = [
     source: 'https://github.com/mshr-h/vscode-verilog-hdl-support/blob/main/syntaxes/verilog.tmLanguage.json',
   },
   {
+    name: 'veryl',
+    displayName: 'Veryl',
+    source: 'https://github.com/veryl-lang/veryl/blob/master/support/vscode/syntaxes/veryl.tmLanguage.json',
+    license: 'MIT',
+    licenseUrl: 'https://raw.githubusercontent.com/veryl-lang/veryl/master/support/vscode/LICENSE',
+  },
+  {
     name: 'vhdl',
     source: 'https://github.com/jonasjj/awesome-vhdl/blob/master/syntaxes/vhdl.tmLanguage',
   },

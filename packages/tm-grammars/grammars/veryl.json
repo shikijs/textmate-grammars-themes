@@ -1,0 +1,300 @@
+{
+  "displayName": "Veryl",
+  "fileTypes": [
+    "veryl"
+  ],
+  "name": "veryl",
+  "patterns": [
+    {
+      "include": "#declarations"
+    },
+    {
+      "include": "#imports"
+    },
+    {
+      "include": "#generics"
+    },
+    {
+      "include": "#keywords"
+    },
+    {
+      "include": "#storages"
+    },
+    {
+      "include": "#strings"
+    },
+    {
+      "include": "#comments"
+    },
+    {
+      "include": "#numbers"
+    },
+    {
+      "include": "#operators"
+    },
+    {
+      "include": "#identifiers"
+    }
+  ],
+  "repository": {
+    "comments": {
+      "patterns": [
+        {
+          "begin": "/\\*",
+          "beginCaptures": {
+            "0": {
+              "name": "punctuation.definition.comment.veryl"
+            }
+          },
+          "end": "\\*/",
+          "endCaptures": {
+            "0": {
+              "name": "punctuation.definition.comment.veryl"
+            }
+          },
+          "name": "comment.block.veryl"
+        },
+        {
+          "begin": "//",
+          "beginCaptures": {
+            "0": {
+              "name": "punctuation.definition.comment.veryl"
+            }
+          },
+          "end": "$\\n?",
+          "name": "comment.line.double-slash.veryl"
+        }
+      ]
+    },
+    "declarations": {
+      "patterns": [
+        {
+          "begin": "(?<![$0-9A-Z_a-z])module(?![$0-9A-Z_a-z])",
+          "beginCaptures": {
+            "0": {
+              "name": "keyword.other.veryl"
+            }
+          },
+          "end": "((?:r#)?[A-Z_a-z][$0-9A-Z_a-z]*)|(?=\\S)(?!/[*/])",
+          "endCaptures": {
+            "1": {
+              "name": "entity.name.type.module.veryl"
+            }
+          },
+          "patterns": [
+            {
+              "include": "#comments"
+            }
+          ]
+        },
+        {
+          "begin": "(?<![$0-9A-Z_a-z])interface(?![$0-9A-Z_a-z])",
+          "beginCaptures": {
+            "0": {
+              "name": "keyword.other.veryl"
+            }
+          },
+          "end": "((?:r#)?[A-Z_a-z][$0-9A-Z_a-z]*)|(?=\\S)(?!/[*/])",
+          "endCaptures": {
+            "1": {
+              "name": "entity.name.type.interface.veryl"
+            }
+          },
+          "patterns": [
+            {
+              "include": "#comments"
+            }
+          ]
+        },
+        {
+          "begin": "(?<![$0-9A-Z_a-z])package(?![$0-9A-Z_a-z])",
+          "beginCaptures": {
+            "0": {
+              "name": "keyword.other.veryl"
+            }
+          },
+          "end": "((?:r#)?[A-Z_a-z][$0-9A-Z_a-z]*)|(?=\\S)(?!/[*/])",
+          "endCaptures": {
+            "1": {
+              "name": "entity.name.type.namespace.veryl"
+            }
+          },
+          "patterns": [
+            {
+              "include": "#comments"
+            }
+          ]
+        },
+        {
+          "begin": "(?<![$0-9A-Z_a-z])function(?![$0-9A-Z_a-z])",
+          "beginCaptures": {
+            "0": {
+              "name": "keyword.other.veryl"
+            }
+          },
+          "end": "((?:r#)?[A-Z_a-z][$0-9A-Z_a-z]*)|(?=\\S)(?!/[*/])",
+          "endCaptures": {
+            "1": {
+              "name": "entity.name.function.veryl"
+            }
+          },
+          "patterns": [
+            {
+              "include": "#comments"
+            }
+          ]
+        },
+        {
+          "begin": "(?<![$0-9A-Z_a-z])struct(?![$0-9A-Z_a-z])",
+          "beginCaptures": {
+            "0": {
+              "name": "keyword.other.veryl"
+            }
+          },
+          "end": "((?:r#)?[A-Z_a-z][$0-9A-Z_a-z]*)|(?=\\S)(?!/[*/])",
+          "endCaptures": {
+            "1": {
+              "name": "entity.name.type.struct.veryl"
+            }
+          },
+          "patterns": [
+            {
+              "include": "#comments"
+            }
+          ]
+        },
+        {
+          "begin": "(?<![$0-9A-Z_a-z])enum(?![$0-9A-Z_a-z])",
+          "beginCaptures": {
+            "0": {
+              "name": "keyword.other.veryl"
+            }
+          },
+          "end": "((?:r#)?[A-Z_a-z][$0-9A-Z_a-z]*)|(?=\\S)(?!/[*/])",
+          "endCaptures": {
+            "1": {
+              "name": "entity.name.type.enum.veryl"
+            }
+          },
+          "patterns": [
+            {
+              "include": "#comments"
+            }
+          ]
+        }
+      ]
+    },
+    "generics": {
+      "begin": "(::)(<)",
+      "beginCaptures": {
+        "1": {
+          "name": "punctuation.separator.namespace.veryl"
+        },
+        "2": {
+          "name": "punctuation.definition.generic.begin.veryl"
+        }
+      },
+      "end": "(>)|(?=[;{}])",
+      "endCaptures": {
+        "1": {
+          "name": "punctuation.definition.generic.end.veryl"
+        }
+      },
+      "patterns": [
+        {
+          "include": "$self"
+        }
+      ]
+    },
+    "identifiers": {
+      "patterns": [
+        {
+          "match": "(?<![$0-9A-Z_a-z])(?:r#|\\$)?[A-Z_a-z][$0-9A-Z_a-z]*",
+          "name": "variable.other.identifier.veryl"
+        }
+      ]
+    },
+    "imports": {
+      "begin": "(?<![$0-9A-Z_a-z])import(?![$0-9A-Z_a-z])",
+      "beginCaptures": {
+        "0": {
+          "name": "keyword.other.veryl"
+        }
+      },
+      "end": ";",
+      "patterns": [
+        {
+          "match": "\\*",
+          "name": "punctuation.definition.wildcard.veryl"
+        },
+        {
+          "include": "$self"
+        }
+      ]
+    },
+    "keywords": {
+      "patterns": [
+        {
+          "match": "(?<![$0-9A-Z_a-z])(case|default|else|if_reset|if|inside|outside|switch|for|in|repeat|rev|step)(?![$0-9A-Z_a-z])",
+          "name": "keyword.control.veryl"
+        },
+        {
+          "match": "(?<![$0-9A-Z_a-z])(embed|enum|function|include|interface|modport|module|package|proto|pub|struct|union|unsafe|alias|always_comb|always_ff|assign|as|bind|block|connect|const|final|gen|import|initial|inst|let|mixin|param|return|break|type|var|false|lsb|msb|reset_active|reset_inactive|true)(?![$0-9A-Z_a-z])",
+          "name": "keyword.other.veryl"
+        }
+      ]
+    },
+    "numbers": {
+      "patterns": [
+        {
+          "match": "(?<![$0-9A-Z_a-z])(?:[0-9]+(?:_[0-9]+)*)?'(?:s?[bdho][XZxz\\h]+(?:_[XZxz\\h]+)*|[01XZxz])(?![$0-9A-Z_a-z])",
+          "name": "constant.numeric.integer.veryl"
+        },
+        {
+          "match": "(?<![$0-9A-Z_a-z])[0-9]+(?:_[0-9]+)*\\.[0-9]+(?:_[0-9]+)*(?:[Ee][-+]?[0-9]+(?:_[0-9]+)*)?(?![$0-9A-Z_a-z])",
+          "name": "constant.numeric.float.veryl"
+        },
+        {
+          "match": "(?<![$0-9A-Z_a-z])[0-9]+(?:_[0-9]+)*(?![$0-9A-Z_a-z])",
+          "name": "constant.numeric.integer.veryl"
+        }
+      ]
+    },
+    "operators": {
+      "patterns": [
+        {
+          "match": "::",
+          "name": "punctuation.separator.namespace.veryl"
+        },
+        {
+          "match": "<<<=|>>>=|<<=|>>=|<<<|>>>|<<|>>|==\\?|!=\\?|==|!=|<=|>=|<:|>:|<>|->|<-|\\+:|-:|\\.\\.=?|\\*\\*|\\|\\||&&|~[\\&^|]|[-%\\&*+/^|]=|[-!%\\&*+/=?^|~]",
+          "name": "keyword.operator.veryl"
+        }
+      ]
+    },
+    "storages": {
+      "patterns": [
+        {
+          "match": "(?<![$0-9A-Z_a-z])(bit|bbool|lbool|clock|clock_posedge|clock_negedge|f32|f64|i8|i16|i32|i64|logic|reset|reset_async_high|reset_async_low|reset_sync_high|reset_sync_low|signed|string|tri|p8|p16|p32|p64|u8|u16|u32|u64)(?![$0-9A-Z_a-z])",
+          "name": "storage.type.veryl"
+        },
+        {
+          "match": "(?<![$0-9A-Z_a-z])(converse|inout|input|output|same)(?![$0-9A-Z_a-z])",
+          "name": "storage.modifier.veryl"
+        }
+      ]
+    },
+    "strings": {
+      "begin": "\"",
+      "end": "\"",
+      "name": "string.quoted.double.veryl",
+      "patterns": [
+        {
+          "match": "\\\\.",
+          "name": "constant.character.escape.veryl"
+        }
+      ]
+    }
+  },
+  "scopeName": "source.veryl"
+}
