@@ -1402,7 +1402,7 @@ export const sourcesInjections: GrammarSource[] = [
   // ========== Vue ==========
   {
     name: 'vue-directives',
-    source: 'https://github.com/vuejs/language-tools/blob/master/extensions/vscode/syntaxes/vue-directives.json',
+    source: 'https://github.com/vuejs/language-tools/blob/master/extensions/vscode/syntaxes/vue.directives.tmLanguage.json',
     embeddedIn: ['vue'],
     injectTo: [
       'source.vue',
@@ -1413,12 +1413,43 @@ export const sourcesInjections: GrammarSource[] = [
   },
   {
     name: 'vue-interpolations',
-    source: 'https://github.com/vuejs/language-tools/blob/master/extensions/vscode/syntaxes/vue-interpolations.json',
+    source: 'https://github.com/vuejs/language-tools/blob/master/extensions/vscode/syntaxes/vue.interpolations.tmLanguage.json',
     embeddedIn: ['vue'],
     injectTo: [
       'source.vue',
       'text.html.markdown',
       'text.html.derivative',
+      'text.pug',
+    ],
+  },
+  {
+    name: 'vue-v-pre-html',
+    source: 'https://github.com/vuejs/language-tools/blob/master/extensions/vscode/syntaxes/vue.v-pre.html.tmLanguage.json',
+    embeddedIn: ['vue'],
+    injectTo: [
+      'text.html.vue',
+      'text.html.markdown',
+      'text.html.derivative',
+      'text.pug',
+    ],
+  },
+  {
+    name: 'vue-v-pre-pug',
+    source: 'https://github.com/vuejs/language-tools/blob/master/extensions/vscode/syntaxes/vue.v-pre.pug.tmLanguage.json',
+    embeddedIn: ['vue'],
+    injectTo: [
+      'text.html.vue',
+      'text.html.markdown',
+      'text.html.derivative',
+      'text.pug',
+    ],
+  },
+  {
+    name: 'vue-pug-raw-text',
+    source: 'https://github.com/vuejs/language-tools/blob/master/extensions/vscode/syntaxes/vue-pug-raw-text.json',
+    embeddedIn: ['vue'],
+    injectTo: [
+      'text.html.vue',
       'text.pug',
     ],
   },
