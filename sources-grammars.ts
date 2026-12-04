@@ -851,6 +851,13 @@ export const sourcesCommunity: GrammarSource[] = [
     source: 'https://github.com/JohnnyMorganz/Luau.tmLanguage/blob/main/Luau.tmLanguage',
   },
   {
+    name: 'macaulay2',
+    displayName: 'Macaulay2',
+    aliases: ['m2'],
+    source: 'https://github.com/Macaulay2/language-macaulay2/blob/master/grammars/macaulay2.tmLanguage.json',
+    categories: ['general'],
+  },
+  {
     name: 'marko',
     source: 'https://github.com/marko-js/language-server/blob/main/packages/vscode/syntaxes/marko.tmLanguage.json',
     categories: ['web', 'markup'],
@@ -1398,6 +1405,11 @@ export const sourcesInjections: GrammarSource[] = [
     name: 'jinja-html',
     source: 'https://github.com/samuelcolvin/jinjahtml-vscode/blob/main/syntaxes/jinja-html.tmLanguage.json',
     embeddedIn: ['jinja'],
+  },
+  {
+    name: 'macaulay2-simpledoc',
+    source: 'https://github.com/Macaulay2/language-macaulay2/blob/master/grammars/simpledoc.tmLanguage.json',
+    embeddedIn: ['macaulay2'],
   },
   // ========== Vue ==========
   {

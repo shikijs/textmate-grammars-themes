@@ -1,0 +1,325 @@
+{
+  "displayName": "Macaulay2 SimpleDoc",
+  "information_for_contributors": [
+    "Auto-generated for Macaulay2-1.26.11. Do not modify this file manually.",
+    "Edit grammars/simpledoc.tmLanguage.json.in and run \"npm run update\".",
+    "Grammar reference: https://github.com/Macaulay2/M2/wiki/SimpleDoc-language-grammar",
+    "SimpleDoc follows the off-side rule: a section is a line holding nothing but a keyword, and its body is the more deeply indented lines that follow. That is expressed here with begin/while rules whose while pattern backreferences the indent captured by begin."
+  ],
+  "name": "macaulay2-simpledoc",
+  "patterns": [
+    {
+      "include": "#comment-line"
+    },
+    {
+      "include": "#code-section"
+    },
+    {
+      "include": "#verbatim-section"
+    },
+    {
+      "include": "#items-section"
+    },
+    {
+      "include": "#menu-section"
+    },
+    {
+      "include": "#plain-section"
+    },
+    {
+      "include": "#prose-section"
+    },
+    {
+      "include": "#container-section"
+    },
+    {
+      "include": "#inline"
+    }
+  ],
+  "repository": {
+    "braced": {
+      "patterns": [
+        {
+          "include": "#inline"
+        },
+        {
+          "begin": "\\{",
+          "end": "\\}",
+          "patterns": [
+            {
+              "include": "#braced"
+            }
+          ]
+        }
+      ]
+    },
+    "code-section": {
+      "begin": "^([ \\t]*)(BaseFunction|SourceCode|Example|SeeAlso|Code|Key)[ \\t]*$",
+      "beginCaptures": {
+        "2": {
+          "name": "keyword.other.simpledoc.macaulay2"
+        }
+      },
+      "comment": "Bodies that are Macaulay2 code -- evaluated while parsing, or run at install time.",
+      "contentName": "meta.embedded.block.macaulay2",
+      "patterns": [
+        {
+          "include": "#comment-line"
+        },
+        {
+          "include": "source.m2"
+        }
+      ],
+      "while": "^(?=\\1[ \\t]|[ \\t]*$)"
+    },
+    "comment-line": {
+      "comment": "SimpleDoc deletes every line matching ^[[:space:]]*-- before parsing, and only those. A -- in the middle of a line is literal prose, so this is anchored.",
+      "match": "^[ \\t]*--.*$",
+      "name": "comment.line.double-dash.macaulay2"
+    },
+    "container-section": {
+      "captures": {
+        "1": {
+          "name": "keyword.other.simpledoc.macaulay2"
+        }
+      },
+      "comment": "Sections whose bodies are further sections. No begin/while: the nested keywords are matched by the root patterns anyway.",
+      "match": "^[ \\t]*(Consequences|Description|Synopsis|Node)[ \\t]*$"
+    },
+    "inline": {
+      "comment": "Prose is TeX with @...@ escaping to an arbitrary Macaulay2 expression. \\@ is a literal @.",
+      "patterns": [
+        {
+          "match": "\\\\@",
+          "name": "constant.character.escape.simpledoc.macaulay2"
+        },
+        {
+          "begin": "(?<!\\\\)@",
+          "beginCaptures": {
+            "0": {
+              "name": "punctuation.definition.embedded.begin.macaulay2"
+            }
+          },
+          "end": "(?<!\\\\)@",
+          "endCaptures": {
+            "0": {
+              "name": "punctuation.definition.embedded.end.macaulay2"
+            }
+          },
+          "name": "meta.embedded.line.macaulay2",
+          "patterns": [
+            {
+              "include": "source.m2"
+            }
+          ]
+        },
+        {
+          "include": "#tex"
+        }
+      ]
+    },
+    "item": {
+      "begin": "^([ \\t]*)([A-Za-z][A-Za-z0-9'$]*)?[ \\t]*(:|=>)[ \\t]*((?:[^-]|-(?!-))*?)[ \\t]*(--.*)?$",
+      "beginCaptures": {
+        "2": {
+          "name": "variable.parameter.simpledoc.macaulay2"
+        },
+        "3": {
+          "name": "punctuation.separator.key-value.simpledoc.macaulay2"
+        },
+        "4": {
+          "name": "meta.embedded.block.macaulay2",
+          "patterns": [
+            {
+              "include": "source.m2"
+            }
+          ]
+        },
+        "5": {
+          "name": "comment.line.double-dash.macaulay2"
+        }
+      },
+      "comment": "The head is split on [[:space:]]*(:|=>)[[:space:]]* into exactly two parts. With ':' the name is a string; with '=>' it is an evaluated option name. The type is Macaulay2 code, and a trailing -- introduces the abbreviation.",
+      "patterns": [
+        {
+          "include": "#comment-line"
+        },
+        {
+          "include": "#inline"
+        }
+      ],
+      "while": "^(?=\\1[ \\t]|[ \\t]*$)"
+    },
+    "items-section": {
+      "begin": "^([ \\t]*)(Outputs|Inputs)[ \\t]*$",
+      "beginCaptures": {
+        "2": {
+          "name": "keyword.other.simpledoc.macaulay2"
+        }
+      },
+      "comment": "Inputs and Outputs, whose entries are \"name:Type -- abbreviation\" heads followed by an indented description.",
+      "patterns": [
+        {
+          "include": "#comment-line"
+        },
+        {
+          "include": "#item"
+        },
+        {
+          "include": "#inline"
+        }
+      ],
+      "while": "^(?=\\1[ \\t]|[ \\t]*$)"
+    },
+    "menu-entry": {
+      "patterns": [
+        {
+          "captures": {
+            "1": {
+              "name": "punctuation.definition.list.simpledoc.macaulay2"
+            },
+            "2": {
+              "patterns": [
+                {
+                  "include": "#inline"
+                }
+              ]
+            }
+          },
+          "match": "^[ \\t]*(:|- |[*>] (?=@)|(?=@))(.*)$"
+        },
+        {
+          "captures": {
+            "1": {
+              "name": "punctuation.definition.list.simpledoc.macaulay2"
+            },
+            "2": {
+              "name": "meta.embedded.line.macaulay2",
+              "patterns": [
+                {
+                  "include": "source.m2"
+                }
+              ]
+            }
+          },
+          "match": "^[ \\t]*([*>] )?(\\S.*)$"
+        }
+      ]
+    },
+    "menu-section": {
+      "begin": "^([ \\t]*)(Subnodes|Tree)[ \\t]*$",
+      "beginCaptures": {
+        "2": {
+          "name": "keyword.other.simpledoc.macaulay2"
+        }
+      },
+      "comment": "Subnodes and Tree. Entry prefixes are recognised by their first two characters, the space included, so \"*matrix\" is a documentation key rather than a link.",
+      "patterns": [
+        {
+          "include": "#comment-line"
+        },
+        {
+          "include": "#menu-entry"
+        }
+      ],
+      "while": "^(?=\\1[ \\t]|[ \\t]*$)"
+    },
+    "plain-section": {
+      "begin": "^([ \\t]*)(ExampleFiles|Headline|Heading|Usage)[ \\t]*$",
+      "beginCaptures": {
+        "2": {
+          "name": "keyword.other.simpledoc.macaulay2"
+        }
+      },
+      "comment": "Bodies taken as plain strings, with no inline layer.",
+      "patterns": [
+        {
+          "include": "#comment-line"
+        }
+      ],
+      "while": "^(?=\\1[ \\t]|[ \\t]*$)"
+    },
+    "prose-section": {
+      "begin": "^([ \\t]*)(Acknowledgement|Contributors|References|Caveat|Item|Text)[ \\t]*$",
+      "beginCaptures": {
+        "2": {
+          "name": "keyword.other.simpledoc.macaulay2"
+        }
+      },
+      "comment": "TeX prose with @...@ escapes to Macaulay2.",
+      "patterns": [
+        {
+          "include": "#comment-line"
+        },
+        {
+          "include": "#inline"
+        }
+      ],
+      "while": "^(?=\\1[ \\t]|[ \\t]*$)"
+    },
+    "tex": {
+      "patterns": [
+        {
+          "begin": "\\\\url\\{",
+          "end": "\\}",
+          "name": "markup.underline.link.simpledoc.macaulay2",
+          "patterns": [
+            {
+              "include": "#braced"
+            }
+          ]
+        },
+        {
+          "match": "\\$\\$(?:[^$@\\\\]|\\\\.)*\\$\\$|\\\\\\[(?:[^@\\\\]|\\\\[^\\]])*\\\\\\]|\\$(?:[^$@\\\\]|\\\\.)*\\$|\\\\\\((?:[^@\\\\]|\\\\[^)])*\\\\\\)",
+          "name": "markup.math.inline.simpledoc.macaulay2"
+        },
+        {
+          "begin": "\\{\\\\bf\\b",
+          "end": "\\}",
+          "name": "markup.bold.simpledoc.macaulay2",
+          "patterns": [
+            {
+              "include": "#braced"
+            }
+          ]
+        },
+        {
+          "begin": "\\{\\\\(?:em|it)\\b",
+          "end": "\\}",
+          "name": "markup.italic.simpledoc.macaulay2",
+          "patterns": [
+            {
+              "include": "#braced"
+            }
+          ]
+        },
+        {
+          "begin": "\\{\\\\tt\\b",
+          "end": "\\}",
+          "name": "markup.inline.raw.simpledoc.macaulay2",
+          "patterns": [
+            {
+              "include": "#braced"
+            }
+          ]
+        }
+      ]
+    },
+    "verbatim-section": {
+      "begin": "^([ \\t]*)(CannedExample|Citation|Pre)[ \\t]*$",
+      "beginCaptures": {
+        "2": {
+          "name": "keyword.other.simpledoc.macaulay2"
+        }
+      },
+      "comment": "Bodies taken as raw text. Deliberately has no inner patterns beyond comments.",
+      "patterns": [
+        {
+          "include": "#comment-line"
+        }
+      ],
+      "while": "^(?=\\1[ \\t]|[ \\t]*$)"
+    }
+  },
+  "scopeName": "text.macaulay2.simpledoc"
+}
