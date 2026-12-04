@@ -1,0 +1,309 @@
+{
+  "displayName": "Macaulay2 SimpleDoc",
+  "name": "macaulay2-simpledoc",
+  "patterns": [
+    {
+      "include": "#comment-line"
+    },
+    {
+      "include": "#code-section"
+    },
+    {
+      "include": "#verbatim-section"
+    },
+    {
+      "include": "#items-section"
+    },
+    {
+      "include": "#menu-section"
+    },
+    {
+      "include": "#plain-section"
+    },
+    {
+      "include": "#prose-section"
+    },
+    {
+      "include": "#container-section"
+    },
+    {
+      "include": "#inline"
+    }
+  ],
+  "repository": {
+    "braced": {
+      "patterns": [
+        {
+          "include": "#inline"
+        },
+        {
+          "begin": "\\{",
+          "end": "}",
+          "patterns": [
+            {
+              "include": "#braced"
+            }
+          ]
+        }
+      ]
+    },
+    "code-section": {
+      "begin": "^([\\t ]*)(BaseFunction|SourceCode|Example|SeeAlso|Code|Key)[\\t ]*$",
+      "beginCaptures": {
+        "2": {
+          "name": "keyword.other.simpledoc.macaulay2"
+        }
+      },
+      "contentName": "meta.embedded.block.macaulay2",
+      "patterns": [
+        {
+          "include": "#comment-line"
+        },
+        {
+          "include": "source.m2"
+        }
+      ],
+      "while": "^(?=\\1[\\t ]|[\\t ]*$)"
+    },
+    "comment-line": {
+      "match": "^[\\t ]*--.*$",
+      "name": "comment.line.double-dash.macaulay2"
+    },
+    "container-section": {
+      "captures": {
+        "1": {
+          "name": "keyword.other.simpledoc.macaulay2"
+        }
+      },
+      "match": "^[\\t ]*(Consequences|Description|Synopsis|Node)[\\t ]*$"
+    },
+    "inline": {
+      "patterns": [
+        {
+          "match": "\\\\@",
+          "name": "constant.character.escape.simpledoc.macaulay2"
+        },
+        {
+          "begin": "(?<!\\\\)@",
+          "beginCaptures": {
+            "0": {
+              "name": "punctuation.definition.embedded.begin.macaulay2"
+            }
+          },
+          "end": "(?<!\\\\)@",
+          "endCaptures": {
+            "0": {
+              "name": "punctuation.definition.embedded.end.macaulay2"
+            }
+          },
+          "name": "meta.embedded.line.macaulay2",
+          "patterns": [
+            {
+              "include": "source.m2"
+            }
+          ]
+        },
+        {
+          "include": "#tex"
+        }
+      ]
+    },
+    "item": {
+      "begin": "^([\\t ]*)([A-Za-z][$'0-9A-Za-z]*)?[\\t ]*(:|=>)[\\t ]*((?:[^-]|-(?!-))*?)[\\t ]*(--.*)?$",
+      "beginCaptures": {
+        "2": {
+          "name": "variable.parameter.simpledoc.macaulay2"
+        },
+        "3": {
+          "name": "punctuation.separator.key-value.simpledoc.macaulay2"
+        },
+        "4": {
+          "name": "meta.embedded.block.macaulay2",
+          "patterns": [
+            {
+              "include": "source.m2"
+            }
+          ]
+        },
+        "5": {
+          "name": "comment.line.double-dash.macaulay2"
+        }
+      },
+      "patterns": [
+        {
+          "include": "#comment-line"
+        },
+        {
+          "include": "#inline"
+        }
+      ],
+      "while": "^(?=\\1[\\t ]|[\\t ]*$)"
+    },
+    "items-section": {
+      "begin": "^([\\t ]*)((?:Out|In)puts)[\\t ]*$",
+      "beginCaptures": {
+        "2": {
+          "name": "keyword.other.simpledoc.macaulay2"
+        }
+      },
+      "patterns": [
+        {
+          "include": "#comment-line"
+        },
+        {
+          "include": "#item"
+        },
+        {
+          "include": "#inline"
+        }
+      ],
+      "while": "^(?=\\1[\\t ]|[\\t ]*$)"
+    },
+    "menu-entry": {
+      "patterns": [
+        {
+          "captures": {
+            "1": {
+              "name": "punctuation.definition.list.simpledoc.macaulay2"
+            },
+            "2": {
+              "patterns": [
+                {
+                  "include": "#inline"
+                }
+              ]
+            }
+          },
+          "match": "^[\\t ]*(:|- |[*>] (?=@)|(?=@))(.*)$"
+        },
+        {
+          "captures": {
+            "1": {
+              "name": "punctuation.definition.list.simpledoc.macaulay2"
+            },
+            "2": {
+              "name": "meta.embedded.line.macaulay2",
+              "patterns": [
+                {
+                  "include": "source.m2"
+                }
+              ]
+            }
+          },
+          "match": "^[\\t ]*([*>] )?(\\S.*)$"
+        }
+      ]
+    },
+    "menu-section": {
+      "begin": "^([\\t ]*)(Subnodes|Tree)[\\t ]*$",
+      "beginCaptures": {
+        "2": {
+          "name": "keyword.other.simpledoc.macaulay2"
+        }
+      },
+      "patterns": [
+        {
+          "include": "#comment-line"
+        },
+        {
+          "include": "#menu-entry"
+        }
+      ],
+      "while": "^(?=\\1[\\t ]|[\\t ]*$)"
+    },
+    "plain-section": {
+      "begin": "^([\\t ]*)(ExampleFiles|Headline|Heading|Usage)[\\t ]*$",
+      "beginCaptures": {
+        "2": {
+          "name": "keyword.other.simpledoc.macaulay2"
+        }
+      },
+      "patterns": [
+        {
+          "include": "#comment-line"
+        }
+      ],
+      "while": "^(?=\\1[\\t ]|[\\t ]*$)"
+    },
+    "prose-section": {
+      "begin": "^([\\t ]*)(Acknowledgement|Contributors|References|Caveat|Item|Text)[\\t ]*$",
+      "beginCaptures": {
+        "2": {
+          "name": "keyword.other.simpledoc.macaulay2"
+        }
+      },
+      "patterns": [
+        {
+          "include": "#comment-line"
+        },
+        {
+          "include": "#inline"
+        }
+      ],
+      "while": "^(?=\\1[\\t ]|[\\t ]*$)"
+    },
+    "tex": {
+      "patterns": [
+        {
+          "begin": "\\\\url\\{",
+          "end": "}",
+          "name": "markup.underline.link.simpledoc.macaulay2",
+          "patterns": [
+            {
+              "include": "#braced"
+            }
+          ]
+        },
+        {
+          "match": "\\$\\$(?:[^$@\\\\]|\\\\.)*\\$\\$|\\\\\\[(?:[^@\\\\]|\\\\[^]])*\\\\]|\\$(?:[^$@\\\\]|\\\\.)*\\$|\\\\\\((?:[^@\\\\]|\\\\[^)])*\\\\\\)",
+          "name": "markup.math.inline.simpledoc.macaulay2"
+        },
+        {
+          "begin": "\\{\\\\bf\\b",
+          "end": "}",
+          "name": "markup.bold.simpledoc.macaulay2",
+          "patterns": [
+            {
+              "include": "#braced"
+            }
+          ]
+        },
+        {
+          "begin": "\\{\\\\(?:em|it)\\b",
+          "end": "}",
+          "name": "markup.italic.simpledoc.macaulay2",
+          "patterns": [
+            {
+              "include": "#braced"
+            }
+          ]
+        },
+        {
+          "begin": "\\{\\\\tt\\b",
+          "end": "}",
+          "name": "markup.inline.raw.simpledoc.macaulay2",
+          "patterns": [
+            {
+              "include": "#braced"
+            }
+          ]
+        }
+      ]
+    },
+    "verbatim-section": {
+      "begin": "^([\\t ]*)(CannedExample|Citation|Pre)[\\t ]*$",
+      "beginCaptures": {
+        "2": {
+          "name": "keyword.other.simpledoc.macaulay2"
+        }
+      },
+      "patterns": [
+        {
+          "include": "#comment-line"
+        }
+      ],
+      "while": "^(?=\\1[\\t ]|[\\t ]*$)"
+    }
+  },
+  "scopeName": "text.macaulay2.simpledoc"
+}

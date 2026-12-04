@@ -2570,6 +2570,30 @@ export const grammars = [
   },
   {
     aliases: [
+      'm2',
+    ],
+    byteSize: 25557,
+    categories: [
+      'general',
+    ],
+    displayName: 'Macaulay2',
+    embedded: [
+      'macaulay2-simpledoc',
+    ],
+    funding: [
+    ],
+    hash: 'c48xZ7Gh4gJUye-EZ5TzN11y7ValXeV8QIii9P2H1R4',
+    lastUpdate: '2026-12-03T21:51:48Z',
+    license: 'MIT',
+    licenseUrl: 'https://raw.githubusercontent.com/Macaulay2/language-macaulay2/master/LICENSE.md',
+    name: 'macaulay2',
+    scopeName: 'source.m2',
+    sha: 'f32ec6f3b93a16c6ebf688e6ad8f709bc992e762',
+    source: 'https://github.com/Macaulay2/language-macaulay2/blob/f32ec6f3b93a16c6ebf688e6ad8f709bc992e762/grammars/macaulay2.tmLanguage.json',
+    sourceApi: 'https://api.github.com/repos/Macaulay2/language-macaulay2/contents/grammars/macaulay2.tmLanguage.json?ref=f32ec6f3b93a16c6ebf688e6ad8f709bc992e762',
+  },
+  {
+    aliases: [
       'makefile',
     ],
     byteSize: 8610,
@@ -5585,6 +5609,24 @@ export const injections = [
     sha: '64ad369cd167bba2e614944db6d925b7dc6483b4',
     source: 'https://github.com/samuelcolvin/jinjahtml-vscode/blob/64ad369cd167bba2e614944db6d925b7dc6483b4/syntaxes/jinja-html.tmLanguage.json',
     sourceApi: 'https://api.github.com/repos/samuelcolvin/jinjahtml-vscode/contents/syntaxes/jinja-html.tmLanguage.json?ref=64ad369cd167bba2e614944db6d925b7dc6483b4',
+  },
+  {
+    byteSize: 4169,
+    displayName: 'Macaulay2 SimpleDoc',
+    embeddedIn: [
+      'macaulay2',
+    ],
+    funding: [
+    ],
+    hash: '_1MlM_OqZoqkm1bpP9L3-CbQrrsSTNtm4JfjCkvhn6Y',
+    lastUpdate: '2026-12-03T21:51:48Z',
+    license: 'MIT',
+    licenseUrl: 'https://raw.githubusercontent.com/Macaulay2/language-macaulay2/master/LICENSE.md',
+    name: 'macaulay2-simpledoc',
+    scopeName: 'text.macaulay2.simpledoc',
+    sha: 'f32ec6f3b93a16c6ebf688e6ad8f709bc992e762',
+    source: 'https://github.com/Macaulay2/language-macaulay2/blob/f32ec6f3b93a16c6ebf688e6ad8f709bc992e762/grammars/simpledoc.tmLanguage.json',
+    sourceApi: 'https://api.github.com/repos/Macaulay2/language-macaulay2/contents/grammars/simpledoc.tmLanguage.json?ref=f32ec6f3b93a16c6ebf688e6ad8f709bc992e762',
   },
   {
     byteSize: 762,
