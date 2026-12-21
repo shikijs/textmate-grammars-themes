@@ -38,13 +38,13 @@ jobs:
         if: inputs.force != 'true'
         env:
           GITHUB_TOKEN: ${{ secrets.FETCH_GITHUB_TOKEN }}
-        timeout-minutes: 2
+        timeout-minutes: 5
 
       - run: pnpm run fetch:force
         if: inputs.force == 'true'
         env:
           GITHUB_TOKEN: ${{ secrets.FETCH_GITHUB_TOKEN }}
-        timeout-minutes: 2
+        timeout-minutes: 10
 
       - id: bump
         name: Bump versions
