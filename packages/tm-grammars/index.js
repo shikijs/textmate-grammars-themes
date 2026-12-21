@@ -2613,14 +2613,14 @@ export const grammars = [
     aliases: [
       'lean4',
     ],
-    byteSize: 5494,
+    byteSize: 5337,
     categories: [
       'general',
     ],
     displayName: 'Lean 4',
     funding: [
     ],
-    hash: 'WpAuHoZEvqXVpdV_45LU3H4JiKp-cjE7yEh8-3OJWLc',
+    hash: 'JE1pLDv2O0ozgIZof4HVrn9K4c568xQvCvvHIh8qhOM',
     lastUpdate: '2025-12-17T15:47:54Z',
     license: 'Apache-2.0',
     licenseUrl: 'https://raw.githubusercontent.com/leanprover/vscode-lean4/master/LICENSE',

@@ -963,6 +963,22 @@ export const sourcesCommunity: GrammarSource[] = [
     aliases: ['lean4'],
     source: 'https://github.com/leanprover/vscode-lean4/blob/master/vscode-lean4/syntaxes/lean4.json',
     categories: ['general'],
+    // vscode-textmate drops `dashComment` when its only include is the unbundled `source.lean4.markdown`.
+    patch(grammar) {
+      for (const name of [
+        'dashComment',
+        'docComment',
+        'modDocComment',
+        'blockComment',
+      ]) {
+        const rule = grammar.repository?.[name]
+        if (!Array.isArray(rule?.patterns))
+          continue
+        rule.patterns = rule.patterns.filter((p: any) => p.include !== 'source.lean4.markdown')
+        if (!rule.patterns.length)
+          delete rule.patterns
+      }
+    },
   },
   {
     name: 'liquid',
