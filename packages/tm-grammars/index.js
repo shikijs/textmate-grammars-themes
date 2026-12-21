@@ -4926,6 +4926,24 @@ export const grammars = [
     sourceApi: 'https://api.github.com/repos/microsoft/vscode/contents/extensions/typescript-basics/syntaxes/TypeScriptReact.tmLanguage.json?ref=210541906e5a96ab39f9c753f921b1bd35f4138b',
   },
   {
+    byteSize: 117,
+    categories: [
+      'web',
+    ],
+    displayName: 'TSX with Tags',
+    embedded: [
+      'tsx',
+      'es-tag-css',
+      'es-tag-glsl',
+      'es-tag-graphql',
+      'es-tag-html',
+      'es-tag-sql',
+      'es-tag-xml',
+    ],
+    name: 'tsx-tags',
+    scopeName: 'source.tsx.tags',
+  },
+  {
     byteSize: 3578,
     displayName: 'Turtle',
     funding: [
@@ -5876,7 +5894,7 @@ export const injections = [
     sourceApi: 'https://api.github.com/repos/phoenixframework/vscode-phoenix/contents/syntaxes/elixir-heex.json?ref=f95bb7647fa0946c5323eded92ba94692b7fddc1',
   },
   {
-    byteSize: 1688,
+    byteSize: 1701,
     embedded: [
       'typescript',
       'css',
@@ -5884,6 +5902,7 @@ export const injections = [
     ],
     embeddedIn: [
       'ts-tags',
+      'tsx-tags',
     ],
     funding: [
       {
@@ -5892,10 +5911,11 @@ export const injections = [
         url: 'https://www.buymeacoffee.com/nonholy',
       },
     ],
-    hash: 'B33J57T_tklLO_E9V9Et2ymf3sVxZkTm7U_uePnoAKg',
+    hash: 'xqCBvpysH2FI5DOWgm4eBPM2i_j1-Gy9N1P01e9cn3E',
     injectTo: [
       'source.ts',
       'source.js',
+      'source.tsx',
     ],
     lastUpdate: '2024-05-10T19:00:53Z',
     license: 'MIT',
@@ -5907,7 +5927,7 @@ export const injections = [
     sourceApi: 'https://api.github.com/repos/0x00000001A/es6-string-html/contents/syntaxes/es6-inline-css.json?ref=b8f51210b53ce64e789949d4be33b7ecb42cf177',
   },
   {
-    byteSize: 1564,
+    byteSize: 1577,
     embedded: [
       'typescript',
       'glsl',
@@ -5915,6 +5935,7 @@ export const injections = [
     ],
     embeddedIn: [
       'ts-tags',
+      'tsx-tags',
     ],
     funding: [
       {
@@ -5923,10 +5944,11 @@ export const injections = [
         url: 'https://www.buymeacoffee.com/nonholy',
       },
     ],
-    hash: 'hePKONWvWX8eqqcTKy2dllrqKD8jg3_TlMrcP_RDKjk',
+    hash: 'sKS6vEL1GDGkoKAyxoBN0-LNB4K1w5Jne1gLeJ-OoKI',
     injectTo: [
       'source.ts',
       'source.js',
+      'source.tsx',
     ],
     lastUpdate: '2024-05-10T19:00:53Z',
     license: 'MIT',
@@ -5938,7 +5960,7 @@ export const injections = [
     sourceApi: 'https://api.github.com/repos/0x00000001A/es6-string-html/contents/syntaxes/es6-inline-glsl.json?ref=b8f51210b53ce64e789949d4be33b7ecb42cf177',
   },
   {
-    byteSize: 2327,
+    byteSize: 2340,
     embedded: [
       'graphql',
       'javascript',
@@ -5948,13 +5970,15 @@ export const injections = [
     ],
     embeddedIn: [
       'ts-tags',
+      'tsx-tags',
     ],
     funding: [
     ],
-    hash: 'Vhohi3ebHh9G_bQpsZFccfo2_wkfW0-pjJWxOZutNO0',
+    hash: 'MSuCyfrKrSQUeLkOe6BVrpTmOx8P8hTfmwqgMXPUYzM',
     injectTo: [
       'source.ts',
       'source.js',
+      'source.tsx',
     ],
     lastUpdate: '2026-12-15T14:39:41Z',
     license: 'MIT',
@@ -5966,7 +5990,7 @@ export const injections = [
     sourceApi: 'https://api.github.com/repos/graphql/graphiql/contents/packages/vscode-graphql-syntax/grammars/graphql.js.json?ref=eb899578a6b05858436305ad39292755ec66076c',
   },
   {
-    byteSize: 1875,
+    byteSize: 1888,
     embedded: [
       'typescript',
       'html',
@@ -5974,6 +5998,7 @@ export const injections = [
     ],
     embeddedIn: [
       'ts-tags',
+      'tsx-tags',
     ],
     funding: [
       {
@@ -5982,10 +6007,11 @@ export const injections = [
         url: 'https://www.buymeacoffee.com/nonholy',
       },
     ],
-    hash: 'xkssZVFlKrqdsW7mG-hjClsRjz15LULXAMageIdcxgk',
+    hash: 'N6J9limumDlz-72Da-6xeSLvHh8yph6OKY3PXjxr_TQ',
     injectTo: [
       'source.ts',
       'source.js',
+      'source.tsx',
     ],
     lastUpdate: '2024-05-10T19:00:53Z',
     license: 'MIT',
@@ -5997,20 +6023,22 @@ export const injections = [
     sourceApi: 'https://api.github.com/repos/0x00000001A/es6-string-html/contents/syntaxes/es6-inline-html.json?ref=b8f51210b53ce64e789949d4be33b7ecb42cf177',
   },
   {
-    byteSize: 8046,
+    byteSize: 8059,
     embedded: [
       'typescript',
       'sql',
     ],
     embeddedIn: [
       'ts-tags',
+      'tsx-tags',
     ],
     funding: [
     ],
-    hash: '2AGJ4IowJ_RdN6clwFAQCc7RJnAZdQLa2nleUqKl7BI',
+    hash: 'Q287iQUfhP4ASID3CePzd2kollzJpGZj9tGwKot6pMU',
     injectTo: [
       'source.ts',
       'source.js',
+      'source.tsx',
     ],
     lastUpdate: '2021-02-26T11:51:19Z',
     license: 'MIT',
@@ -6022,12 +6050,13 @@ export const injections = [
     sourceApi: 'https://api.github.com/repos/frigus02/vscode-sql-tagged-template-literals/contents/extension-syntax-only/syntaxes/grammar.json?ref=80e8ddcb034a3bc66382789d2ca251d0266a9f56',
   },
   {
-    byteSize: 1070,
+    byteSize: 1083,
     embedded: [
       'xml',
     ],
     embeddedIn: [
       'ts-tags',
+      'tsx-tags',
     ],
     funding: [
       {
@@ -6036,10 +6065,11 @@ export const injections = [
         url: 'https://www.buymeacoffee.com/nonholy',
       },
     ],
-    hash: '6V5G0X0AFzB0XIS4HnLK_Ob9K58aNFlP-AMQ--3d6PQ',
+    hash: 'WkTo6oNO4Ow9_jmvIDCwz75fjmdmRioi2g1vW50XcU8',
     injectTo: [
       'source.ts',
       'source.js',
+      'source.tsx',
     ],
     lastUpdate: '2024-05-10T19:00:53Z',
     license: 'MIT',
