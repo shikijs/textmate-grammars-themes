@@ -1054,8 +1054,6 @@ export const sourcesCommunity: GrammarSource[] = [
     aliases: ['rsc', 'mikrotik'],
     source: 'https://github.com/cperezabo/vscode-language-routeros/blob/main/syntaxes/routeros.tmLanguage.json',
     categories: ['scripting'],
-    license: 'MIT',
-    licenseUrl: 'https://github.com/cperezabo/vscode-language-routeros/blob/main/LICENSE',
   },
   {
     name: 'sas',
