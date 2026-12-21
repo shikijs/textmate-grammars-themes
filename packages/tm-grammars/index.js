@@ -966,14 +966,14 @@ export const grammars = [
     sourceApi: 'https://api.github.com/repos/microsoft/vscode/contents/extensions/csharp/syntaxes/csharp.tmLanguage.json?ref=7d8f6e4cf1742ed5c7353c4b86cbd17af4917436',
   },
   {
-    byteSize: 52259,
+    byteSize: 53576,
     categories: [
       'web',
     ],
     displayName: 'CSS',
     funding: [
     ],
-    hash: 'oyP6RWz8o4uIR_OCeNzJgxrQ1zBEmlcEyobiqwtYuDg',
+    hash: 'W7-Kn4-8vC1WYV6bnfVOvPkOjT3P4j0BnIFz0C7MEn0',
     lastUpdate: '2026-08-11T09:10:49Z',
     license: 'MIT',
     licenseUrl: 'https://raw.githubusercontent.com/microsoft/vscode/main/LICENSE.txt',
