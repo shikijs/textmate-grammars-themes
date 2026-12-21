@@ -1788,6 +1788,29 @@ export const grammars = [
   },
   {
     aliases: [
+      'gotmpl',
+      'gotemplate',
+    ],
+    byteSize: 1996,
+    categories: [
+      'markup',
+      'web',
+    ],
+    displayName: 'Go Template',
+    funding: [
+    ],
+    hash: 'Wn_mnC4s7rFEelgqa8PFoY2qAV2SMBZFNAX3ANavZ_E',
+    lastUpdate: '2021-01-15T03:25:49Z',
+    license: 'MIT',
+    licenseUrl: 'https://raw.githubusercontent.com/jinliming2/vscode-go-template/master/LICENSE',
+    name: 'go-template',
+    scopeName: 'source.go-template',
+    sha: 'dbfb005c47d03df8b84fbf2ea2a1d4a83927a1fb',
+    source: 'https://github.com/jinliming2/vscode-go-template/blob/dbfb005c47d03df8b84fbf2ea2a1d4a83927a1fb/syntaxes/go-template.tmLanguage.json',
+    sourceApi: 'https://api.github.com/repos/jinliming2/vscode-go-template/contents/syntaxes/go-template.tmLanguage.json?ref=dbfb005c47d03df8b84fbf2ea2a1d4a83927a1fb',
+  },
+  {
+    aliases: [
       'gql',
     ],
     byteSize: 15090,

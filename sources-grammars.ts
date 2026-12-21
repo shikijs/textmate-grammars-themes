@@ -834,6 +834,13 @@ export const sourcesCommunity: GrammarSource[] = [
     source: 'https://github.com/MarioSchwalbe/vscode-gnuplot/blob/master/syntaxes/gnuplot.tmLanguage',
   },
   {
+    name: 'go-template',
+    displayName: 'Go Template',
+    aliases: ['gotmpl', 'gotemplate'],
+    source: 'https://github.com/jinliming2/vscode-go-template/blob/master/syntaxes/go-template.tmLanguage.json',
+    categories: ['markup', 'web'],
+  },
+  {
     name: 'graphql',
     aliases: ['gql'],
     source: 'https://github.com/graphql/graphiql/blob/main/packages/vscode-graphql-syntax/grammars/graphql.json',
