@@ -836,7 +836,7 @@ export const sourcesCommunity: GrammarSource[] = [
   {
     name: 'graphql',
     aliases: ['gql'],
-    source: 'https://github.com/prisma-labs/vscode-graphql/blob/master/grammars/graphql.json',
+    source: 'https://github.com/graphql/graphiql/blob/main/packages/vscode-graphql-syntax/grammars/graphql.json',
     categories: ['web'],
   },
   {
