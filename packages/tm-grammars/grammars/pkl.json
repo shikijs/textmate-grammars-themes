@@ -4,8 +4,10 @@
     "pkl",
     "pcf"
   ],
+  "firstLineMatch": "",
   "foldingStartMarker": "\\{",
   "foldingStopMarker": "}",
+  "injectionSelector": "",
   "name": "pkl",
   "patterns": [
     {
@@ -17,7 +19,43 @@
           "name": "variable.other.module.pkl"
         }
       },
-      "match": "\\b(module)\\s+([$_\\p{L}][$0-9_\\p{L}]*(?:\\.[$_\\p{L}][$0-9_\\p{L}]*)*)"
+      "match": "\\b(module)\\s+((?:[$_\\p{L}][$0-9_\\p{L}]*|`[^`]+`)(?:\\.(?:[$_\\p{L}][$0-9_\\p{L}]*|`[^`]+`))*)",
+      "name": ""
+    },
+    {
+      "begin": "(typealias)\\s+([$_\\p{L}][$0-9_\\p{L}]*|`[^`]+`)\\s*(<[^>]*>)?\\s*(=)\\s*",
+      "beginCaptures": {
+        "1": {
+          "name": "keyword.class.pkl"
+        },
+        "2": {
+          "name": "entity.name.type.pkl"
+        },
+        "3": {
+          "name": "",
+          "patterns": [
+            {
+              "match": "\\b(?:in|out)(?=\\s+(?:[$_\\p{L}][$0-9_\\p{L}]*|`[^`]+`))",
+              "name": "storage.modifier.pkl"
+            },
+            {
+              "match": "(?:[$_\\p{L}][$0-9_\\p{L}]*|`[^`]+`)|[<>]",
+              "name": "entity.name.type.pkl"
+            }
+          ]
+        },
+        "4": {
+          "name": "keyword.operator.pkl"
+        }
+      },
+      "contentName": "",
+      "end": "(?<=[\"$)0-9>?_`\\p{L}])(?<!->)(?=\\s*(?:[^-(<?|\\s]|\\?\\?|-(?!>)|$))|^[\\t ]*$",
+      "name": "",
+      "patterns": [
+        {
+          "include": "#type"
+        }
+      ]
     },
     {
       "captures": {
@@ -28,22 +66,21 @@
           "name": "entity.name.type.pkl"
         },
         "3": {
-          "name": "punctuation.pkl"
-        },
-        "4": {
-          "name": "entity.name.type.pkl"
+          "name": "",
+          "patterns": [
+            {
+              "match": "\\b(?:in|out)(?=\\s+(?:[$_\\p{L}][$0-9_\\p{L}]*|`[^`]+`))",
+              "name": "storage.modifier.pkl"
+            },
+            {
+              "match": "(?:[$_\\p{L}][$0-9_\\p{L}]*|`[^`]+`)|[<>]",
+              "name": "entity.name.type.pkl"
+            }
+          ]
         }
       },
-      "match": "(typealias)\\s+([$_\\p{L}][$0-9_\\p{L}]*)\\s*(=)\\s*([$_\\p{L}][$0-9_\\p{L}]*\\s*(?:<[^>]*>)?\\s*(?:\\([^)]*\\))?\\s*\\??\\s*(\\|\\s*[$_\\p{L}][$0-9_\\p{L}]*\\s*(?:<[^>]*>)?\\s*(?:\\([^)]*\\))?\\s*\\??)*)"
-    },
-    {
-      "captures": {
-        "1": {
-          "name": "keyword.class.pkl"
-        }
-      },
-      "match": "\\b(class)\\s+[$_\\p{L}][$0-9_\\p{L}]*",
-      "name": "entity.name.type.pkl"
+      "match": "\\b(class)\\s+([$_\\p{L}][$0-9_\\p{L}]*|`[^`]+`)\\s*(<[^>]*>)?",
+      "name": ""
     },
     {
       "captures": {
@@ -60,18 +97,24 @@
           "name": "storage.modifier.pkl"
         }
       },
-      "match": "\\b(for)\\s*\\(([$_\\p{L}][$0-9_\\p{L}]*)(?:\\s*,\\s*([$_\\p{L}][$0-9_\\p{L}]*))*\\s+(in)"
+      "match": "\\b(for)\\s*\\(([$_\\p{L}][$0-9_\\p{L}]*|`[^`]+`)(?:\\s*,\\s*([$_\\p{L}][$0-9_\\p{L}]*|`[^`]+`))*\\s+(in)",
+      "name": ""
     },
     {
-      "captures": {
+      "begin": "\\b(new)\\s+(?=[$_\\p{L}][$0-9_\\p{L}]*|`[^`]+`)",
+      "beginCaptures": {
         "1": {
           "name": "keyword.control.pkl"
-        },
-        "2": {
-          "name": "entity.name.type.pkl"
         }
       },
-      "match": "\\b(new)\\s+([$_\\p{L}][$0-9_\\p{L}]*\\s*(?:<[^>]*>)?\\s*(?:\\([^)]*\\))?\\s*\\??\\s*(\\|\\s*[$_\\p{L}][$0-9_\\p{L}]*\\s*(?:<[^>]*>)?\\s*(?:\\([^)]*\\))?\\s*\\??)*)"
+      "contentName": "",
+      "end": "(?<=[\"$)0-9>?_`\\p{L}])(?<!->)(?=\\s*(?:[^-(<?|\\s]|\\?\\?|-(?!>)|$))|^[\\t ]*$",
+      "name": "",
+      "patterns": [
+        {
+          "include": "#type"
+        }
+      ]
     },
     {
       "captures": {
@@ -79,24 +122,59 @@
           "name": "keyword.pkl"
         },
         "2": {
-          "name": "variable.other.property.pkl"
+          "name": "variable.function.pkl"
+        },
+        "3": {
+          "name": "",
+          "patterns": [
+            {
+              "match": "\\b(?:in|out)(?=\\s+(?:[$_\\p{L}][$0-9_\\p{L}]*|`[^`]+`))",
+              "name": "storage.modifier.pkl"
+            },
+            {
+              "match": "(?:[$_\\p{L}][$0-9_\\p{L}]*|`[^`]+`)|[<>]",
+              "name": "entity.name.type.pkl"
+            }
+          ]
         }
       },
-      "match": "\\b(function)\\s+([$_\\p{L}][$0-9_\\p{L}]*)"
+      "match": "\\b(function)\\s+([$_\\p{L}][$0-9_\\p{L}]*|`[^`]+`)\\s*(<[^>]*>)?",
+      "name": ""
     },
     {
-      "captures": {
+      "begin": "\\b([ai]s)\\s+(?=[$_\\p{L}][$0-9_\\p{L}]*|`[^`]+`)",
+      "beginCaptures": {
         "1": {
           "name": "keyword.pkl"
-        },
-        "2": {
-          "name": "entity.name.type.pkl"
         }
       },
-      "match": "\\b(as)\\s+([$_\\p{L}][$0-9_\\p{L}]*\\s*(?:<[^>]*>)?\\s*(?:\\([^)]*\\))?\\s*\\??\\s*(\\|\\s*[$_\\p{L}][$0-9_\\p{L}]*\\s*(?:<[^>]*>)?\\s*(?:\\([^)]*\\))?\\s*\\??)*)"
+      "contentName": "",
+      "end": "(?<=[\"$)0-9>?_`\\p{L}])(?<!->)(?=\\s*(?:[^-(<?|\\s]|\\?\\?|-(?!>)|$))|^[\\t ]*$",
+      "name": "",
+      "patterns": [
+        {
+          "include": "#type"
+        }
+      ]
     },
     {
-      "match": "\\b(true|false|null)\\b",
+      "begin": "\\b(extends)\\s+(?=[$_\\p{L}][$0-9_\\p{L}]*|`[^`]+`)",
+      "beginCaptures": {
+        "1": {
+          "name": "storage.modifier.pkl"
+        }
+      },
+      "contentName": "",
+      "end": "(?<=[\"$)0-9>?_`\\p{L}])(?<!->)(?=\\s*(?:[^-(<?|\\s]|\\?\\?|-(?!>)|$))|^[\\t ]*$",
+      "name": "",
+      "patterns": [
+        {
+          "include": "#type"
+        }
+      ]
+    },
+    {
+      "match": "\\b(false|true|null)(?!\\w)",
       "name": "constant.character.language.pkl"
     },
     {
@@ -105,26 +183,13 @@
     },
     {
       "begin": "/\\*",
+      "contentName": "",
       "end": "\\*/",
       "name": "comment.block.pkl"
     },
     {
-      "begin": "((?:\\b|\\s*)[$_\\p{L}][$0-9_\\p{L}]*|`[^`]+`)\\s*(:)\\s*([$_\\p{L}][$0-9_\\p{L}]*\\s*(?:<[^>]*>)?\\s*(?:\\([^)]*\\))?\\s*\\??\\s*(\\|\\s*[$_\\p{L}][$0-9_\\p{L}]*\\s*(?:<[^>]*>)?\\s*(?:\\([^)]*\\))?\\s*\\??)*)",
-      "captures": {
-        "1": {
-          "name": "variable.other.property.pkl"
-        },
-        "2": {
-          "name": "punctuation.pkl"
-        },
-        "3": {
-          "name": "entity.name.type.pkl"
-        }
-      },
-      "end": "\\s*=|[),]|^[\\t ]*$"
-    },
-    {
-      "captures": {
+      "begin": "((?:\\b|\\s*)(?:[$_\\p{L}][$0-9_\\p{L}]*|`[^`]+`))\\s*(:)\\s*(?=[\"$(_`\\p{L}])",
+      "beginCaptures": {
         "1": {
           "name": "variable.other.property.pkl"
         },
@@ -132,18 +197,87 @@
           "name": "punctuation.pkl"
         }
       },
-      "match": "(\\b[$_\\p{L}][$0-9_\\p{L}]*|`[^`]+`)\\s*(=)(?!=)"
+      "contentName": "",
+      "end": "\\s*(=)|[),]|(?<=[\"$)0-9>?_`\\p{L}])(?<!->)(?=\\s*(?:[^-(<?|\\s]|\\?\\?|-(?!>)|$))|^[\\t ]*$",
+      "endCaptures": {
+        "1": {
+          "name": "keyword.operator.pkl"
+        }
+      },
+      "name": "",
+      "patterns": [
+        {
+          "include": "#type"
+        }
+      ]
     },
     {
       "captures": {
         "1": {
-          "name": "punctuation.pkl"
+          "name": "variable.other.property.pkl"
         },
         "2": {
-          "name": "entity.name.type.pkl"
+          "name": "keyword.operator.pkl"
         }
       },
-      "match": "(:)\\s*([$_\\p{L}][$0-9_\\p{L}]*\\s*(?:<[^>]*>)?\\s*(?:\\([^)]*\\))?\\s*\\??\\s*(\\|\\s*[$_\\p{L}][$0-9_\\p{L}]*\\s*(?:<[^>]*>)?\\s*(?:\\([^)]*\\))?\\s*\\??)*)"
+      "match": "(?<![$0-9_\\p{L}])([$_\\p{L}][$0-9_\\p{L}]*|`[^`]+`)\\s*(=)(?!=)",
+      "name": ""
+    },
+    {
+      "begin": "(:)\\s*(?=[\"$(_`\\p{L}])",
+      "beginCaptures": {
+        "1": {
+          "name": "punctuation.pkl"
+        }
+      },
+      "contentName": "",
+      "end": "(?<=[\"$)0-9>?_`\\p{L}])(?<!->)(?=\\s*(?:[^-(<?|\\s]|\\?\\?|-(?!>)|$))|^[\\t ]*$",
+      "name": "",
+      "patterns": [
+        {
+          "include": "#type"
+        }
+      ]
+    },
+    {
+      "begin": "((?:(?:[$_\\p{L}][$0-9_\\p{L}]*|`[^`]+`)\\s*\\??\\.\\s*)*)(?!(?:if|else|when|for|let|in|is|as|throw|trace|read|import|new|function)(?![$0-9_\\p{L}]))([$_\\p{L}][$0-9_\\p{L}]*|`[^`]+`)(?=\\s*(?:<(?:[$,.0-9<>?_|\\p{L}\\s]|\"[^\"]*\"|`[^`]+`)*>\\s*)?\\()",
+      "beginCaptures": {
+        "1": {
+          "name": "",
+          "patterns": [
+            {
+              "include": "$self"
+            }
+          ]
+        },
+        "2": {
+          "name": "variable.function.pkl"
+        }
+      },
+      "contentName": "",
+      "end": "(?<=\\))",
+      "name": "meta.function-call.pkl",
+      "patterns": [
+        {
+          "begin": "<",
+          "captures": {
+            "0": {
+              "name": "entity.name.type.pkl"
+            }
+          },
+          "contentName": "",
+          "end": ">|(?=[={}])|^[\\t ]*$",
+          "name": "",
+          "patterns": [
+            {
+              "include": "#type"
+            }
+          ]
+        },
+        {
+          "include": "#parentheses"
+        }
+      ]
     },
     {
       "captures": {
@@ -151,18 +285,19 @@
           "name": "variable.other.property.pkl"
         }
       },
-      "match": "^\\s*([$_\\p{L}][$0-9_\\p{L}]*)\\s*\\{"
+      "match": "^\\s*([$_\\p{L}][$0-9_\\p{L}]*|`[^`]+`)\\s*\\{",
+      "name": ""
     },
     {
-      "match": "\\b(hidden|local|abstract|external|open|in|out|amends|extends|fixed|const)\\b",
+      "match": "\\b(abstract|external|extends|hidden|amends|local|fixed|const|open|out|in)(?!\\w)",
       "name": "storage.modifier.pkl"
     },
     {
-      "match": "\\b(amends|as|extends|function|is|let|read\\???|import|throw|trace)\\b",
+      "match": "\\b(function|import\\*|extends|amends|read\\*|read\\?|import|throw|trace|read|let|as|is)(?!\\w)",
       "name": "keyword.pkl"
     },
     {
-      "match": "\\b(if|else|when|for|import|new)\\b",
+      "match": "\\b(import|else|when|for|new|if)(?!\\w)",
       "name": "keyword.control.pkl"
     },
     {
@@ -190,11 +325,11 @@
       "name": "keyword.operator.pkl"
     },
     {
-      "match": "\\b(this|module|outer|super)\\b",
+      "match": "\\b(module|outer|super|this)(?!\\w)",
       "name": "variable.language.pkl"
     },
     {
-      "match": "\\b(unknown|never)\\b",
+      "match": "\\b(unknown|never)(?!\\w)",
       "name": "support.type.pkl"
     },
     {
@@ -202,367 +337,794 @@
       "name": "meta.brace.pkl"
     },
     {
-      "match": "\\b(class|typealias)\\b",
+      "match": "\\b(typealias|class)(?!\\w)",
       "name": "keyword.class.pkl"
     },
     {
-      "match": "\\.\\?|[.:;]",
+      "match": "\\?\\.|[.:;]",
       "name": "punctuation.pkl"
     },
     {
-      "match": "@[$_\\p{L}][$0-9_\\p{L}]*",
+      "match": "@(?:[$_\\p{L}][$0-9_\\p{L}]*|`[^`]+`)",
       "name": "entity.name.type.pkl"
     },
     {
-      "begin": "(\"\"\")",
+      "include": "#strings"
+    },
+    {
+      "match": "[$_\\p{L}][$0-9_\\p{L}]*|`[^`]+`",
+      "name": "variable.other.property.pkl"
+    }
+  ],
+  "repository": {
+    "generic-type": {
+      "begin": "(?:[$_\\p{L}][$0-9_\\p{L}]*|`[^`]+`)\\s*<",
       "captures": {
-        "1": {
-          "name": "punctuation.delimiter.pkl"
+        "0": {
+          "name": "entity.name.type.pkl"
         }
       },
-      "end": "(\"\"\")",
-      "name": "string.quoted.triple.0.pkl",
+      "contentName": "",
+      "end": ">\\??|(?=[={}])|^[\\t ]*$",
+      "name": "",
       "patterns": [
         {
-          "captures": {
-            "1": {
-              "name": "invalid.illegal.unrecognized-string-escape.pkl"
-            }
-          },
-          "match": "\\\\(?:[\"\\\\nrt]|u\\{[A-Fa-f\\d]+}|\\(.+?\\))|(\\\\.)",
-          "name": "constant.character.escape.0.pkl"
+          "include": "#type"
         }
       ]
     },
-    {
-      "begin": "(\")",
-      "beginCaptures": {
-        "1": {
-          "name": "punctuation.delimiter.pkl"
-        }
-      },
-      "end": "(\")|(.?)$",
-      "endCaptures": {
-        "1": {
-          "name": "punctuation.delimimter.pkl"
-        },
-        "2": {
-          "name": "invalid.illegal.newline.pkl"
-        }
-      },
-      "name": "string.quoted.double.0.pkl",
-      "patterns": [
-        {
-          "captures": {
-            "1": {
-              "name": "invalid.illegal.unrecognized-string-escape.pkl"
-            }
-          },
-          "match": "\\\\(?:[\"\\\\nrt]|u\\{[A-Fa-f\\d]+}|\\(.+?\\))|(\\\\.)",
-          "name": "constant.character.escape.0.pkl"
-        }
-      ]
-    },
-    {
-      "begin": "(#\"\"\")",
+    "parentheses": {
+      "begin": "\\(",
       "captures": {
-        "1": {
-          "name": "punctuation.delimiter.pkl"
+        "0": {
+          "name": "meta.brace.pkl"
         }
       },
-      "end": "(\"\"\"#)",
-      "name": "string.quoted.triple.1.pkl",
+      "contentName": "",
+      "end": "\\)",
+      "name": "",
       "patterns": [
         {
-          "captures": {
-            "1": {
-              "name": "invalid.illegal.unrecognized-string-escape.pkl"
-            }
-          },
-          "match": "\\\\#(?:[\"\\\\nrt]|u\\{[A-Fa-f\\d]+}|\\(.+?\\))|(\\\\#.)",
-          "name": "constant.character.escape.1.pkl"
-        }
-      ]
-    },
-    {
-      "begin": "(#\")",
-      "beginCaptures": {
-        "1": {
-          "name": "punctuation.delimiter.pkl"
-        }
-      },
-      "end": "(\"#)|(.?)$",
-      "endCaptures": {
-        "1": {
-          "name": "punctuation.delimimter.pkl"
+          "include": "#parentheses"
         },
-        "2": {
-          "name": "invalid.illegal.newline.pkl"
-        }
-      },
-      "name": "string.quoted.double.1.pkl",
-      "patterns": [
         {
-          "captures": {
-            "1": {
-              "name": "invalid.illegal.unrecognized-string-escape.pkl"
-            }
-          },
-          "match": "\\\\#(?:[\"\\\\nrt]|u\\{[A-Fa-f\\d]+}|\\(.+?\\))|(\\\\#.)",
-          "name": "constant.character.escape.1.pkl"
+          "include": "$self"
         }
       ]
     },
-    {
-      "begin": "(##\"\"\")",
-      "captures": {
-        "1": {
-          "name": "punctuation.delimiter.pkl"
-        }
-      },
-      "end": "(\"\"\"##)",
-      "name": "string.quoted.triple.2.pkl",
+    "strings": {
       "patterns": [
         {
+          "begin": "(\"\"\")",
           "captures": {
             "1": {
-              "name": "invalid.illegal.unrecognized-string-escape.pkl"
+              "name": "punctuation.delimiter.pkl"
             }
           },
-          "match": "\\\\##(?:[\"\\\\nrt]|u\\{[A-Fa-f\\d]+}|\\(.+?\\))|(\\\\##.)",
-          "name": "constant.character.escape.2.pkl"
-        }
-      ]
-    },
-    {
-      "begin": "(##\")",
-      "beginCaptures": {
-        "1": {
-          "name": "punctuation.delimiter.pkl"
-        }
-      },
-      "end": "(\"##)|(.?)$",
-      "endCaptures": {
-        "1": {
-          "name": "punctuation.delimimter.pkl"
+          "contentName": "",
+          "end": "(\"\"\")",
+          "name": "string.quoted.triple.0.pkl",
+          "patterns": [
+            {
+              "match": "\\\\(?=\\r?$)",
+              "name": "constant.character.escape.0.pkl"
+            },
+            {
+              "begin": "\\\\\\(",
+              "captures": {
+                "0": {
+                  "name": "constant.character.escape.0.pkl"
+                }
+              },
+              "contentName": "meta.interpolation.pkl",
+              "end": "\\)",
+              "name": "",
+              "patterns": [
+                {
+                  "include": "#parentheses"
+                },
+                {
+                  "include": "$self"
+                }
+              ]
+            },
+            {
+              "captures": {
+                "1": {
+                  "name": "invalid.illegal.unrecognized-string-escape.pkl"
+                }
+              },
+              "match": "\\\\(?:[\"\\\\nrt]|u\\{[A-Fa-f\\d]+})|(\\\\.)",
+              "name": "constant.character.escape.0.pkl"
+            }
+          ]
         },
-        "2": {
-          "name": "invalid.illegal.newline.pkl"
-        }
-      },
-      "name": "string.quoted.double.2.pkl",
-      "patterns": [
         {
-          "captures": {
+          "begin": "(\")",
+          "beginCaptures": {
             "1": {
-              "name": "invalid.illegal.unrecognized-string-escape.pkl"
+              "name": "punctuation.delimiter.pkl"
             }
           },
-          "match": "\\\\##(?:[\"\\\\nrt]|u\\{[A-Fa-f\\d]+}|\\(.+?\\))|(\\\\##.)",
-          "name": "constant.character.escape.2.pkl"
-        }
-      ]
-    },
-    {
-      "begin": "(###\"\"\")",
-      "captures": {
-        "1": {
-          "name": "punctuation.delimiter.pkl"
-        }
-      },
-      "end": "(\"\"\"###)",
-      "name": "string.quoted.triple.3.pkl",
-      "patterns": [
-        {
-          "captures": {
+          "contentName": "",
+          "end": "(\")|(.?)$",
+          "endCaptures": {
             "1": {
-              "name": "invalid.illegal.unrecognized-string-escape.pkl"
+              "name": "punctuation.delimimter.pkl"
+            },
+            "2": {
+              "name": "invalid.illegal.newline.pkl"
             }
           },
-          "match": "\\\\###(?:[\"\\\\nrt]|u\\{[A-Fa-f\\d]+}|\\(.+?\\))|(\\\\###.)",
-          "name": "constant.character.escape.3.pkl"
-        }
-      ]
-    },
-    {
-      "begin": "(###\")",
-      "beginCaptures": {
-        "1": {
-          "name": "punctuation.delimiter.pkl"
-        }
-      },
-      "end": "(\"###)|(.?)$",
-      "endCaptures": {
-        "1": {
-          "name": "punctuation.delimimter.pkl"
+          "name": "string.quoted.double.0.pkl",
+          "patterns": [
+            {
+              "begin": "\\\\\\(",
+              "captures": {
+                "0": {
+                  "name": "constant.character.escape.0.pkl"
+                }
+              },
+              "contentName": "meta.interpolation.pkl",
+              "end": "\\)",
+              "name": "",
+              "patterns": [
+                {
+                  "include": "#parentheses"
+                },
+                {
+                  "include": "$self"
+                }
+              ]
+            },
+            {
+              "captures": {
+                "1": {
+                  "name": "invalid.illegal.unrecognized-string-escape.pkl"
+                }
+              },
+              "match": "\\\\(?:[\"\\\\nrt]|u\\{[A-Fa-f\\d]+})|(\\\\.)",
+              "name": "constant.character.escape.0.pkl"
+            }
+          ]
         },
-        "2": {
-          "name": "invalid.illegal.newline.pkl"
-        }
-      },
-      "name": "string.quoted.double.3.pkl",
-      "patterns": [
         {
+          "begin": "(#\"\"\")",
           "captures": {
             "1": {
-              "name": "invalid.illegal.unrecognized-string-escape.pkl"
+              "name": "punctuation.delimiter.pkl"
             }
           },
-          "match": "\\\\###(?:[\"\\\\nrt]|u\\{[A-Fa-f\\d]+}|\\(.+?\\))|(\\\\###.)",
-          "name": "constant.character.escape.3.pkl"
-        }
-      ]
-    },
-    {
-      "begin": "(####\"\"\")",
-      "captures": {
-        "1": {
-          "name": "punctuation.delimiter.pkl"
-        }
-      },
-      "end": "(\"\"\"####)",
-      "name": "string.quoted.triple.4.pkl",
-      "patterns": [
-        {
-          "captures": {
-            "1": {
-              "name": "invalid.illegal.unrecognized-string-escape.pkl"
+          "contentName": "",
+          "end": "(\"\"\"#)",
+          "name": "string.quoted.triple.1.pkl",
+          "patterns": [
+            {
+              "match": "\\\\#(?=\\r?$)",
+              "name": "constant.character.escape.1.pkl"
+            },
+            {
+              "begin": "\\\\#\\(",
+              "captures": {
+                "0": {
+                  "name": "constant.character.escape.1.pkl"
+                }
+              },
+              "contentName": "meta.interpolation.pkl",
+              "end": "\\)",
+              "name": "",
+              "patterns": [
+                {
+                  "include": "#parentheses"
+                },
+                {
+                  "include": "$self"
+                }
+              ]
+            },
+            {
+              "captures": {
+                "1": {
+                  "name": "invalid.illegal.unrecognized-string-escape.pkl"
+                }
+              },
+              "match": "\\\\#(?:[\"\\\\nrt]|u\\{[A-Fa-f\\d]+})|(\\\\#.)",
+              "name": "constant.character.escape.1.pkl"
             }
-          },
-          "match": "\\\\####(?:[\"\\\\nrt]|u\\{[A-Fa-f\\d]+}|\\(.+?\\))|(\\\\####.)",
-          "name": "constant.character.escape.4.pkl"
-        }
-      ]
-    },
-    {
-      "begin": "(####\")",
-      "beginCaptures": {
-        "1": {
-          "name": "punctuation.delimiter.pkl"
-        }
-      },
-      "end": "(\"####)|(.?)$",
-      "endCaptures": {
-        "1": {
-          "name": "punctuation.delimimter.pkl"
+          ]
         },
-        "2": {
-          "name": "invalid.illegal.newline.pkl"
-        }
-      },
-      "name": "string.quoted.double.4.pkl",
-      "patterns": [
         {
-          "captures": {
+          "begin": "(#\")",
+          "beginCaptures": {
             "1": {
-              "name": "invalid.illegal.unrecognized-string-escape.pkl"
+              "name": "punctuation.delimiter.pkl"
             }
           },
-          "match": "\\\\####(?:[\"\\\\nrt]|u\\{[A-Fa-f\\d]+}|\\(.+?\\))|(\\\\####.)",
-          "name": "constant.character.escape.4.pkl"
-        }
-      ]
-    },
-    {
-      "begin": "(#####\"\"\")",
-      "captures": {
-        "1": {
-          "name": "punctuation.delimiter.pkl"
-        }
-      },
-      "end": "(\"\"\"#####)",
-      "name": "string.quoted.triple.5.pkl",
-      "patterns": [
-        {
-          "captures": {
+          "contentName": "",
+          "end": "(\"#)|(.?)$",
+          "endCaptures": {
             "1": {
-              "name": "invalid.illegal.unrecognized-string-escape.pkl"
+              "name": "punctuation.delimimter.pkl"
+            },
+            "2": {
+              "name": "invalid.illegal.newline.pkl"
             }
           },
-          "match": "\\\\#####(?:[\"\\\\nrt]|u\\{[A-Fa-f\\d]+}|\\(.+?\\))|(\\\\#####.)",
-          "name": "constant.character.escape.5.pkl"
-        }
-      ]
-    },
-    {
-      "begin": "(#####\")",
-      "beginCaptures": {
-        "1": {
-          "name": "punctuation.delimiter.pkl"
-        }
-      },
-      "end": "(\"#####)|(.?)$",
-      "endCaptures": {
-        "1": {
-          "name": "punctuation.delimimter.pkl"
+          "name": "string.quoted.double.1.pkl",
+          "patterns": [
+            {
+              "begin": "\\\\#\\(",
+              "captures": {
+                "0": {
+                  "name": "constant.character.escape.1.pkl"
+                }
+              },
+              "contentName": "meta.interpolation.pkl",
+              "end": "\\)",
+              "name": "",
+              "patterns": [
+                {
+                  "include": "#parentheses"
+                },
+                {
+                  "include": "$self"
+                }
+              ]
+            },
+            {
+              "captures": {
+                "1": {
+                  "name": "invalid.illegal.unrecognized-string-escape.pkl"
+                }
+              },
+              "match": "\\\\#(?:[\"\\\\nrt]|u\\{[A-Fa-f\\d]+})|(\\\\#.)",
+              "name": "constant.character.escape.1.pkl"
+            }
+          ]
         },
-        "2": {
-          "name": "invalid.illegal.newline.pkl"
-        }
-      },
-      "name": "string.quoted.double.5.pkl",
-      "patterns": [
         {
+          "begin": "(##\"\"\")",
           "captures": {
             "1": {
-              "name": "invalid.illegal.unrecognized-string-escape.pkl"
+              "name": "punctuation.delimiter.pkl"
             }
           },
-          "match": "\\\\#####(?:[\"\\\\nrt]|u\\{[A-Fa-f\\d]+}|\\(.+?\\))|(\\\\#####.)",
-          "name": "constant.character.escape.5.pkl"
-        }
-      ]
-    },
-    {
-      "begin": "(######\"\"\")",
-      "captures": {
-        "1": {
-          "name": "punctuation.delimiter.pkl"
-        }
-      },
-      "end": "(\"\"\"######)",
-      "name": "string.quoted.triple.6.pkl",
-      "patterns": [
-        {
-          "captures": {
-            "1": {
-              "name": "invalid.illegal.unrecognized-string-escape.pkl"
+          "contentName": "",
+          "end": "(\"\"\"##)",
+          "name": "string.quoted.triple.2.pkl",
+          "patterns": [
+            {
+              "match": "\\\\##(?=\\r?$)",
+              "name": "constant.character.escape.2.pkl"
+            },
+            {
+              "begin": "\\\\##\\(",
+              "captures": {
+                "0": {
+                  "name": "constant.character.escape.2.pkl"
+                }
+              },
+              "contentName": "meta.interpolation.pkl",
+              "end": "\\)",
+              "name": "",
+              "patterns": [
+                {
+                  "include": "#parentheses"
+                },
+                {
+                  "include": "$self"
+                }
+              ]
+            },
+            {
+              "captures": {
+                "1": {
+                  "name": "invalid.illegal.unrecognized-string-escape.pkl"
+                }
+              },
+              "match": "\\\\##(?:[\"\\\\nrt]|u\\{[A-Fa-f\\d]+})|(\\\\##.)",
+              "name": "constant.character.escape.2.pkl"
             }
-          },
-          "match": "\\\\######(?:[\"\\\\nrt]|u\\{[A-Fa-f\\d]+}|\\(.+?\\))|(\\\\######.)",
-          "name": "constant.character.escape.6.pkl"
-        }
-      ]
-    },
-    {
-      "begin": "(######\")",
-      "beginCaptures": {
-        "1": {
-          "name": "punctuation.delimiter.pkl"
-        }
-      },
-      "end": "(\"######)|(.?)$",
-      "endCaptures": {
-        "1": {
-          "name": "punctuation.delimimter.pkl"
+          ]
         },
-        "2": {
-          "name": "invalid.illegal.newline.pkl"
-        }
-      },
-      "name": "string.quoted.double.6.pkl",
-      "patterns": [
         {
-          "captures": {
+          "begin": "(##\")",
+          "beginCaptures": {
             "1": {
-              "name": "invalid.illegal.unrecognized-string-escape.pkl"
+              "name": "punctuation.delimiter.pkl"
             }
           },
-          "match": "\\\\######(?:[\"\\\\nrt]|u\\{[A-Fa-f\\d]+}|\\(.+?\\))|(\\\\######.)",
-          "name": "constant.character.escape.6.pkl"
+          "contentName": "",
+          "end": "(\"##)|(.?)$",
+          "endCaptures": {
+            "1": {
+              "name": "punctuation.delimimter.pkl"
+            },
+            "2": {
+              "name": "invalid.illegal.newline.pkl"
+            }
+          },
+          "name": "string.quoted.double.2.pkl",
+          "patterns": [
+            {
+              "begin": "\\\\##\\(",
+              "captures": {
+                "0": {
+                  "name": "constant.character.escape.2.pkl"
+                }
+              },
+              "contentName": "meta.interpolation.pkl",
+              "end": "\\)",
+              "name": "",
+              "patterns": [
+                {
+                  "include": "#parentheses"
+                },
+                {
+                  "include": "$self"
+                }
+              ]
+            },
+            {
+              "captures": {
+                "1": {
+                  "name": "invalid.illegal.unrecognized-string-escape.pkl"
+                }
+              },
+              "match": "\\\\##(?:[\"\\\\nrt]|u\\{[A-Fa-f\\d]+})|(\\\\##.)",
+              "name": "constant.character.escape.2.pkl"
+            }
+          ]
+        },
+        {
+          "begin": "(###\"\"\")",
+          "captures": {
+            "1": {
+              "name": "punctuation.delimiter.pkl"
+            }
+          },
+          "contentName": "",
+          "end": "(\"\"\"###)",
+          "name": "string.quoted.triple.3.pkl",
+          "patterns": [
+            {
+              "match": "\\\\###(?=\\r?$)",
+              "name": "constant.character.escape.3.pkl"
+            },
+            {
+              "begin": "\\\\###\\(",
+              "captures": {
+                "0": {
+                  "name": "constant.character.escape.3.pkl"
+                }
+              },
+              "contentName": "meta.interpolation.pkl",
+              "end": "\\)",
+              "name": "",
+              "patterns": [
+                {
+                  "include": "#parentheses"
+                },
+                {
+                  "include": "$self"
+                }
+              ]
+            },
+            {
+              "captures": {
+                "1": {
+                  "name": "invalid.illegal.unrecognized-string-escape.pkl"
+                }
+              },
+              "match": "\\\\###(?:[\"\\\\nrt]|u\\{[A-Fa-f\\d]+})|(\\\\###.)",
+              "name": "constant.character.escape.3.pkl"
+            }
+          ]
+        },
+        {
+          "begin": "(###\")",
+          "beginCaptures": {
+            "1": {
+              "name": "punctuation.delimiter.pkl"
+            }
+          },
+          "contentName": "",
+          "end": "(\"###)|(.?)$",
+          "endCaptures": {
+            "1": {
+              "name": "punctuation.delimimter.pkl"
+            },
+            "2": {
+              "name": "invalid.illegal.newline.pkl"
+            }
+          },
+          "name": "string.quoted.double.3.pkl",
+          "patterns": [
+            {
+              "begin": "\\\\###\\(",
+              "captures": {
+                "0": {
+                  "name": "constant.character.escape.3.pkl"
+                }
+              },
+              "contentName": "meta.interpolation.pkl",
+              "end": "\\)",
+              "name": "",
+              "patterns": [
+                {
+                  "include": "#parentheses"
+                },
+                {
+                  "include": "$self"
+                }
+              ]
+            },
+            {
+              "captures": {
+                "1": {
+                  "name": "invalid.illegal.unrecognized-string-escape.pkl"
+                }
+              },
+              "match": "\\\\###(?:[\"\\\\nrt]|u\\{[A-Fa-f\\d]+})|(\\\\###.)",
+              "name": "constant.character.escape.3.pkl"
+            }
+          ]
+        },
+        {
+          "begin": "(####\"\"\")",
+          "captures": {
+            "1": {
+              "name": "punctuation.delimiter.pkl"
+            }
+          },
+          "contentName": "",
+          "end": "(\"\"\"####)",
+          "name": "string.quoted.triple.4.pkl",
+          "patterns": [
+            {
+              "match": "\\\\####(?=\\r?$)",
+              "name": "constant.character.escape.4.pkl"
+            },
+            {
+              "begin": "\\\\####\\(",
+              "captures": {
+                "0": {
+                  "name": "constant.character.escape.4.pkl"
+                }
+              },
+              "contentName": "meta.interpolation.pkl",
+              "end": "\\)",
+              "name": "",
+              "patterns": [
+                {
+                  "include": "#parentheses"
+                },
+                {
+                  "include": "$self"
+                }
+              ]
+            },
+            {
+              "captures": {
+                "1": {
+                  "name": "invalid.illegal.unrecognized-string-escape.pkl"
+                }
+              },
+              "match": "\\\\####(?:[\"\\\\nrt]|u\\{[A-Fa-f\\d]+})|(\\\\####.)",
+              "name": "constant.character.escape.4.pkl"
+            }
+          ]
+        },
+        {
+          "begin": "(####\")",
+          "beginCaptures": {
+            "1": {
+              "name": "punctuation.delimiter.pkl"
+            }
+          },
+          "contentName": "",
+          "end": "(\"####)|(.?)$",
+          "endCaptures": {
+            "1": {
+              "name": "punctuation.delimimter.pkl"
+            },
+            "2": {
+              "name": "invalid.illegal.newline.pkl"
+            }
+          },
+          "name": "string.quoted.double.4.pkl",
+          "patterns": [
+            {
+              "begin": "\\\\####\\(",
+              "captures": {
+                "0": {
+                  "name": "constant.character.escape.4.pkl"
+                }
+              },
+              "contentName": "meta.interpolation.pkl",
+              "end": "\\)",
+              "name": "",
+              "patterns": [
+                {
+                  "include": "#parentheses"
+                },
+                {
+                  "include": "$self"
+                }
+              ]
+            },
+            {
+              "captures": {
+                "1": {
+                  "name": "invalid.illegal.unrecognized-string-escape.pkl"
+                }
+              },
+              "match": "\\\\####(?:[\"\\\\nrt]|u\\{[A-Fa-f\\d]+})|(\\\\####.)",
+              "name": "constant.character.escape.4.pkl"
+            }
+          ]
+        },
+        {
+          "begin": "(#####\"\"\")",
+          "captures": {
+            "1": {
+              "name": "punctuation.delimiter.pkl"
+            }
+          },
+          "contentName": "",
+          "end": "(\"\"\"#####)",
+          "name": "string.quoted.triple.5.pkl",
+          "patterns": [
+            {
+              "match": "\\\\#####(?=\\r?$)",
+              "name": "constant.character.escape.5.pkl"
+            },
+            {
+              "begin": "\\\\#####\\(",
+              "captures": {
+                "0": {
+                  "name": "constant.character.escape.5.pkl"
+                }
+              },
+              "contentName": "meta.interpolation.pkl",
+              "end": "\\)",
+              "name": "",
+              "patterns": [
+                {
+                  "include": "#parentheses"
+                },
+                {
+                  "include": "$self"
+                }
+              ]
+            },
+            {
+              "captures": {
+                "1": {
+                  "name": "invalid.illegal.unrecognized-string-escape.pkl"
+                }
+              },
+              "match": "\\\\#####(?:[\"\\\\nrt]|u\\{[A-Fa-f\\d]+})|(\\\\#####.)",
+              "name": "constant.character.escape.5.pkl"
+            }
+          ]
+        },
+        {
+          "begin": "(#####\")",
+          "beginCaptures": {
+            "1": {
+              "name": "punctuation.delimiter.pkl"
+            }
+          },
+          "contentName": "",
+          "end": "(\"#####)|(.?)$",
+          "endCaptures": {
+            "1": {
+              "name": "punctuation.delimimter.pkl"
+            },
+            "2": {
+              "name": "invalid.illegal.newline.pkl"
+            }
+          },
+          "name": "string.quoted.double.5.pkl",
+          "patterns": [
+            {
+              "begin": "\\\\#####\\(",
+              "captures": {
+                "0": {
+                  "name": "constant.character.escape.5.pkl"
+                }
+              },
+              "contentName": "meta.interpolation.pkl",
+              "end": "\\)",
+              "name": "",
+              "patterns": [
+                {
+                  "include": "#parentheses"
+                },
+                {
+                  "include": "$self"
+                }
+              ]
+            },
+            {
+              "captures": {
+                "1": {
+                  "name": "invalid.illegal.unrecognized-string-escape.pkl"
+                }
+              },
+              "match": "\\\\#####(?:[\"\\\\nrt]|u\\{[A-Fa-f\\d]+})|(\\\\#####.)",
+              "name": "constant.character.escape.5.pkl"
+            }
+          ]
+        },
+        {
+          "begin": "(######\"\"\")",
+          "captures": {
+            "1": {
+              "name": "punctuation.delimiter.pkl"
+            }
+          },
+          "contentName": "",
+          "end": "(\"\"\"######)",
+          "name": "string.quoted.triple.6.pkl",
+          "patterns": [
+            {
+              "match": "\\\\######(?=\\r?$)",
+              "name": "constant.character.escape.6.pkl"
+            },
+            {
+              "begin": "\\\\######\\(",
+              "captures": {
+                "0": {
+                  "name": "constant.character.escape.6.pkl"
+                }
+              },
+              "contentName": "meta.interpolation.pkl",
+              "end": "\\)",
+              "name": "",
+              "patterns": [
+                {
+                  "include": "#parentheses"
+                },
+                {
+                  "include": "$self"
+                }
+              ]
+            },
+            {
+              "captures": {
+                "1": {
+                  "name": "invalid.illegal.unrecognized-string-escape.pkl"
+                }
+              },
+              "match": "\\\\######(?:[\"\\\\nrt]|u\\{[A-Fa-f\\d]+})|(\\\\######.)",
+              "name": "constant.character.escape.6.pkl"
+            }
+          ]
+        },
+        {
+          "begin": "(######\")",
+          "beginCaptures": {
+            "1": {
+              "name": "punctuation.delimiter.pkl"
+            }
+          },
+          "contentName": "",
+          "end": "(\"######)|(.?)$",
+          "endCaptures": {
+            "1": {
+              "name": "punctuation.delimimter.pkl"
+            },
+            "2": {
+              "name": "invalid.illegal.newline.pkl"
+            }
+          },
+          "name": "string.quoted.double.6.pkl",
+          "patterns": [
+            {
+              "begin": "\\\\######\\(",
+              "captures": {
+                "0": {
+                  "name": "constant.character.escape.6.pkl"
+                }
+              },
+              "contentName": "meta.interpolation.pkl",
+              "end": "\\)",
+              "name": "",
+              "patterns": [
+                {
+                  "include": "#parentheses"
+                },
+                {
+                  "include": "$self"
+                }
+              ]
+            },
+            {
+              "captures": {
+                "1": {
+                  "name": "invalid.illegal.unrecognized-string-escape.pkl"
+                }
+              },
+              "match": "\\\\######(?:[\"\\\\nrt]|u\\{[A-Fa-f\\d]+})|(\\\\######.)",
+              "name": "constant.character.escape.6.pkl"
+            }
+          ]
+        }
+      ]
+    },
+    "type": {
+      "patterns": [
+        {
+          "match": "//.*",
+          "name": "comment.line.pkl"
+        },
+        {
+          "begin": "/\\*",
+          "contentName": "",
+          "end": "\\*/",
+          "name": "comment.block.pkl"
+        },
+        {
+          "match": "\\|",
+          "name": "keyword.operator.pkl"
+        },
+        {
+          "include": "#generic-type"
+        },
+        {
+          "match": "(?:[$_\\p{L}][$0-9_\\p{L}]*|`[^`]+`)\\??",
+          "name": "entity.name.type.pkl"
+        },
+        {
+          "begin": "(?<=[$)0-9>?_`\\p{L}])\\(",
+          "captures": {
+            "0": {
+              "name": "meta.brace.pkl"
+            }
+          },
+          "contentName": "",
+          "end": "\\)",
+          "name": "",
+          "patterns": [
+            {
+              "include": "#parentheses"
+            },
+            {
+              "include": "$self"
+            }
+          ]
+        },
+        {
+          "begin": "\\(",
+          "captures": {
+            "0": {
+              "name": "meta.brace.pkl"
+            }
+          },
+          "contentName": "",
+          "end": "\\)",
+          "name": "",
+          "patterns": [
+            {
+              "include": "#type"
+            }
+          ]
+        },
+        {
+          "match": "->",
+          "name": "keyword.operator.pkl"
+        },
+        {
+          "match": "\\?(?!\\?)",
+          "name": "entity.name.type.pkl"
+        },
+        {
+          "include": "#strings"
         }
       ]
     }
-  ],
+  },
   "scopeName": "source.pkl"
 }

@@ -18,6 +18,9 @@
       "include": "#types_block_definition"
     },
     {
+      "include": "#capabilities_block_definition"
+    },
+    {
       "include": "#namespace_block_definition"
     },
     {
@@ -28,6 +31,9 @@
     },
     {
       "include": "#enum_block_definition"
+    },
+    {
+      "include": "#generic_mixin_block_definition"
     },
     {
       "include": "#type_definition"
@@ -49,6 +55,9 @@
       },
       "name": "source.prisma.array",
       "patterns": [
+        {
+          "include": "#double_comment_inline"
+        },
         {
           "include": "#value"
         }
@@ -106,6 +115,9 @@
       "name": "source.prisma.attribute.with_arguments",
       "patterns": [
         {
+          "include": "#double_comment_inline"
+        },
+        {
           "include": "#named_argument"
         },
         {
@@ -113,9 +125,82 @@
         }
       ]
     },
+    "backtick_escape": {
+      "match": "\\\\[\\\\`]",
+      "name": "constant.character.escape.prisma"
+    },
+    "backtick_string": {
+      "begin": "`",
+      "beginCaptures": {
+        "0": {
+          "name": "string.quoted.backtick.start.prisma"
+        }
+      },
+      "end": "`",
+      "endCaptures": {
+        "0": {
+          "name": "string.quoted.backtick.end.prisma"
+        }
+      },
+      "name": "string.quoted.backtick.prisma",
+      "patterns": [
+        {
+          "include": "#backtick_escape"
+        }
+      ]
+    },
     "boolean": {
       "match": "\\b(true|false)\\b",
       "name": "constant.language.boolean.prisma"
+    },
+    "capabilities_block_definition": {
+      "begin": "^\\s*(capabilities)(?:\\s+(mixin)\\s+([A-Z_a-z]\\w*))?\\s*(\\{)",
+      "beginCaptures": {
+        "1": {
+          "name": "storage.type.capabilities.prisma"
+        },
+        "2": {
+          "name": "storage.modifier.mixin.prisma"
+        },
+        "3": {
+          "name": "entity.name.type.mixin.prisma"
+        },
+        "4": {
+          "name": "punctuation.definition.tag.prisma"
+        }
+      },
+      "end": "\\s*}",
+      "endCaptures": {
+        "0": {
+          "name": "punctuation.definition.tag.prisma"
+        }
+      },
+      "name": "source.prisma.embedded.source",
+      "patterns": [
+        {
+          "include": "#triple_comment"
+        },
+        {
+          "include": "#double_comment"
+        },
+        {
+          "include": "#multi_line_comment"
+        },
+        {
+          "include": "#mixin_inclusion"
+        },
+        {
+          "include": "#capability_key"
+        }
+      ]
+    },
+    "capability_key": {
+      "captures": {
+        "1": {
+          "name": "variable.other.enummember.prisma"
+        }
+      },
+      "match": "(?:^|(?<=\\{)|(?<=\\*/))[\\t ]*([A-Z_a-z]\\w*(?:[\\t ]*\\.[\\t ]*[A-Z_a-z]\\w*)*)"
     },
     "config_block_definition": {
       "begin": "^\\s*(generator|datasource)\\s+([A-Za-z]\\w*)\\s+(\\{)",
@@ -148,6 +233,9 @@
           "include": "#multi_line_comment"
         },
         {
+          "include": "#mixin_inclusion"
+        },
+        {
           "include": "#assignment"
         }
       ]
@@ -168,7 +256,7 @@
           "name": "string.quoted.double.start.prisma"
         }
       },
-      "end": "\"",
+      "end": "\"|$",
       "endCaptures": {
         "0": {
           "name": "string.quoted.double.end.prisma"
@@ -180,21 +268,28 @@
           "include": "#string_interpolation"
         },
         {
-          "match": "([-%./:=?@\\\\_\\w]+)",
+          "match": "\\\\.",
+          "name": "constant.character.escape.prisma"
+        },
+        {
+          "match": "([-%./:=?@_\\w]+)",
           "name": "string.quoted.double.prisma"
         }
       ]
     },
     "enum_block_definition": {
-      "begin": "^\\s*(enum)\\s+([A-Za-z]\\w*)\\s+(\\{)",
+      "begin": "^\\s*(enum)\\s+(?:(mixin)\\s+)?([A-Za-z]\\w*)\\s*(\\{)",
       "beginCaptures": {
         "1": {
           "name": "storage.type.enum.prisma"
         },
         "2": {
-          "name": "entity.name.type.enum.prisma"
+          "name": "storage.modifier.mixin.prisma"
         },
         "3": {
+          "name": "entity.name.type.enum.prisma"
+        },
+        "4": {
           "name": "punctuation.definition.tag.prisma"
         }
       },
@@ -214,6 +309,9 @@
         },
         {
           "include": "#multi_line_comment"
+        },
+        {
+          "include": "#mixin_inclusion"
         },
         {
           "include": "#enum_value_definition"
@@ -294,7 +392,57 @@
       "name": "source.prisma.functional",
       "patterns": [
         {
+          "include": "#double_comment_inline"
+        },
+        {
           "include": "#value"
+        }
+      ]
+    },
+    "generic_mixin_block_definition": {
+      "begin": "^\\s*((?!(?:namespace|types|capabilities)\\b)[A-Z_a-z]\\w*)\\s+(mixin)\\s+([A-Z_a-z]\\w*)\\s*(\\{)",
+      "beginCaptures": {
+        "1": {
+          "name": "storage.type.config.prisma"
+        },
+        "2": {
+          "name": "storage.modifier.mixin.prisma"
+        },
+        "3": {
+          "name": "entity.name.type.mixin.prisma"
+        },
+        "4": {
+          "name": "punctuation.definition.tag.prisma"
+        }
+      },
+      "end": "\\s*}",
+      "endCaptures": {
+        "0": {
+          "name": "punctuation.definition.tag.prisma"
+        }
+      },
+      "name": "source.prisma.embedded.source",
+      "patterns": [
+        {
+          "include": "#triple_comment"
+        },
+        {
+          "include": "#double_comment"
+        },
+        {
+          "include": "#multi_line_comment"
+        },
+        {
+          "include": "#mixin_inclusion"
+        },
+        {
+          "include": "#assignment"
+        },
+        {
+          "include": "#attribute_with_arguments"
+        },
+        {
+          "include": "#attribute"
         }
       ]
     },
@@ -319,6 +467,12 @@
           "include": "#double_quoted_string"
         },
         {
+          "include": "#single_quoted_string"
+        },
+        {
+          "include": "#backtick_string"
+        },
+        {
           "include": "#identifier"
         }
       ]
@@ -339,16 +493,30 @@
         }
       ]
     },
+    "mixin_inclusion": {
+      "captures": {
+        "1": {
+          "name": "keyword.operator.mixin.prisma"
+        },
+        "2": {
+          "name": "entity.name.type.mixin.prisma"
+        }
+      },
+      "match": "(\\+)[\\t ]*([A-Z_a-z]\\w*(?:[\\t ]*\\.[\\t ]*[A-Z_a-z]\\w*)*)"
+    },
     "model_block_definition": {
-      "begin": "^\\s*(model|type|view)\\s+([A-Za-z]\\w*)\\s*(\\{)",
+      "begin": "^\\s*(model|type|view)\\s+(?:(mixin)\\s+)?([A-Za-z]\\w*)\\s*(\\{)",
       "beginCaptures": {
         "1": {
           "name": "storage.type.model.prisma"
         },
         "2": {
-          "name": "entity.name.type.model.prisma"
+          "name": "storage.modifier.mixin.prisma"
         },
         "3": {
+          "name": "entity.name.type.model.prisma"
+        },
+        "4": {
           "name": "punctuation.definition.tag.prisma"
         }
       },
@@ -368,6 +536,9 @@
         },
         {
           "include": "#multi_line_comment"
+        },
+        {
+          "include": "#mixin_inclusion"
         },
         {
           "include": "#field_definition"
@@ -427,6 +598,12 @@
           "include": "#enum_block_definition"
         },
         {
+          "include": "#capabilities_block_definition"
+        },
+        {
+          "include": "#generic_mixin_block_definition"
+        },
+        {
           "include": "#type_definition"
         }
       ]
@@ -434,6 +611,27 @@
     "number": {
       "match": "((0([Xx])\\h*)|([-+])?\\b(([0-9]+\\.?[0-9]*)|(\\.[0-9]+))(([Ee])([-+])?[0-9]+)?)([DFLUdfglu]|UL|ul)?\\b",
       "name": "constant.numeric.prisma"
+    },
+    "single_quoted_string": {
+      "begin": "'",
+      "beginCaptures": {
+        "0": {
+          "name": "string.quoted.single.start.prisma"
+        }
+      },
+      "end": "'|$",
+      "endCaptures": {
+        "0": {
+          "name": "string.quoted.single.end.prisma"
+        }
+      },
+      "name": "string.quoted.single.prisma",
+      "patterns": [
+        {
+          "match": "\\\\.",
+          "name": "constant.character.escape.prisma"
+        }
+      ]
     },
     "string_interpolation": {
       "patterns": [
@@ -458,6 +656,155 @@
           ]
         }
       ]
+    },
+    "tagged_literal": {
+      "patterns": [
+        {
+          "include": "#tagged_literal_sql_backtick"
+        },
+        {
+          "include": "#tagged_literal_json_backtick"
+        },
+        {
+          "include": "#tagged_literal_sql_quoted"
+        },
+        {
+          "include": "#tagged_literal_json_single_quoted"
+        },
+        {
+          "include": "#tagged_literal_other"
+        }
+      ]
+    },
+    "tagged_literal_json_backtick": {
+      "begin": "\\b((?:[A-Z_a-z]\\w*\\.)?jsonb?)\\b([\\t ]*)(`)",
+      "beginCaptures": {
+        "1": {
+          "name": "entity.name.function.tagged-template.prisma"
+        },
+        "3": {
+          "name": "punctuation.definition.string.begin.prisma"
+        }
+      },
+      "contentName": "meta.embedded.block.json",
+      "end": "`",
+      "endCaptures": {
+        "0": {
+          "name": "punctuation.definition.string.end.prisma"
+        }
+      },
+      "patterns": [
+        {
+          "include": "#backtick_escape"
+        },
+        {
+          "include": "source.json"
+        }
+      ]
+    },
+    "tagged_literal_json_single_quoted": {
+      "captures": {
+        "1": {
+          "name": "entity.name.function.tagged-template.prisma"
+        },
+        "3": {
+          "name": "punctuation.definition.string.begin.prisma"
+        },
+        "4": {
+          "name": "meta.embedded.block.json",
+          "patterns": [
+            {
+              "match": "\\\\.",
+              "name": "constant.character.escape.prisma"
+            },
+            {
+              "include": "source.json"
+            }
+          ]
+        },
+        "5": {
+          "name": "punctuation.definition.string.end.prisma"
+        }
+      },
+      "match": "\\b((?:[A-Z_a-z]\\w*\\.)?jsonb?)\\b([\\t ]*)(')((?:\\\\.|[^'])*)(')"
+    },
+    "tagged_literal_other": {
+      "captures": {
+        "1": {
+          "name": "entity.name.function.tagged-template.prisma"
+        }
+      },
+      "match": "\\b([A-Z_a-z]\\w*(?:\\.[A-Z_a-z]\\w*)?)\\b(?=[\\t ]*[\"'`])"
+    },
+    "tagged_literal_sql_backtick": {
+      "begin": "\\b((?:[A-Z_a-z]\\w*\\.)?sql)\\b([\\t ]*)(`)",
+      "beginCaptures": {
+        "1": {
+          "name": "entity.name.function.tagged-template.prisma"
+        },
+        "3": {
+          "name": "punctuation.definition.string.begin.prisma"
+        }
+      },
+      "contentName": "meta.embedded.block.sql",
+      "end": "`",
+      "endCaptures": {
+        "0": {
+          "name": "punctuation.definition.string.end.prisma"
+        }
+      },
+      "patterns": [
+        {
+          "include": "#backtick_escape"
+        },
+        {
+          "captures": {
+            "1": {
+              "name": "punctuation.definition.comment.sql"
+            }
+          },
+          "match": "(--)(?:\\\\.|[^\\\\`])*",
+          "name": "comment.line.double-dash.sql"
+        },
+        {
+          "begin": "\\$(\\w*)\\$",
+          "end": "\\$\\1\\$",
+          "name": "string.quoted.other.sql"
+        },
+        {
+          "match": "[Ee]'(?:\\\\.|''|[^'\\\\])*'",
+          "name": "string.quoted.single.sql"
+        },
+        {
+          "include": "source.sql"
+        }
+      ]
+    },
+    "tagged_literal_sql_quoted": {
+      "captures": {
+        "1": {
+          "name": "entity.name.function.tagged-template.prisma"
+        },
+        "3": {
+          "name": "punctuation.definition.string.begin.prisma"
+        },
+        "4": {
+          "name": "meta.embedded.block.sql",
+          "patterns": [
+            {
+              "match": "\\\\.",
+              "name": "constant.character.escape.prisma"
+            },
+            {
+              "include": "source.sql"
+            }
+          ]
+        },
+        "5": {
+          "name": "punctuation.definition.string.end.prisma"
+        }
+      },
+      "match": "\\b((?:[A-Z_a-z]\\w*\\.)?sql)\\b([\\t ]*)([\"'])((?:(?:\\\\|(?!\\3)).)*)(\\3)"
     },
     "triple_comment": {
       "begin": "///",
@@ -547,6 +894,9 @@
     "value": {
       "name": "source.prisma.value",
       "patterns": [
+        {
+          "include": "#tagged_literal"
+        },
         {
           "include": "#array"
         },

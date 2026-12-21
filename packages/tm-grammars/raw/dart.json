@@ -260,8 +260,8 @@
           "match": "(\\[.*?\\])"
         },
         {
-          "begin": "^\\s*///\\s*(```)",
-          "end": "^\\s*///\\s*(```)|^(?!\\s*///)",
+          "begin": "^\\s*///\\s*(`{3,})",
+          "end": "^\\s*///\\s*(?=\\1)`*|^(?!\\s*///)",
           "patterns": [
             {
               "include": "#dartdoc-codeblock-triple"
@@ -269,8 +269,8 @@
           ]
         },
         {
-          "begin": "^\\s*\\*\\s*(```)",
-          "end": "^\\s*\\*\\s*(```)|^(?=\\s*\\*/)",
+          "begin": "^\\s*\\*\\s*(`{3,})",
+          "end": "^\\s*\\*\\s*(?=\\1)`*|^(?=\\s*\\*/)",
           "patterns": [
             {
               "include": "#dartdoc-codeblock-block"
@@ -287,17 +287,17 @@
               "name": "variable.other.source.dart"
             }
           },
-          "match": "(?:\\*|\\/\\/)\\s{4,}(.*?)(?=($|\\*\\/))"
+          "match": "(?:\\*|\\/\\/)\\s{5,}(.*?)(?=($|\\*\\/))"
         }
       ]
     },
     "dartdoc-codeblock-block": {
-      "begin": "^\\s*\\*\\s*(?!(\\s*```|/))",
+      "begin": "^\\s*\\*\\s*",
       "contentName": "variable.other.source.dart",
       "end": "$"
     },
     "dartdoc-codeblock-triple": {
-      "begin": "^\\s*///\\s*(?!\\s*```)",
+      "begin": "^\\s*///\\s*",
       "contentName": "variable.other.source.dart",
       "end": "$"
     },
@@ -603,5 +603,5 @@
     }
   },
   "scopeName": "source.dart",
-  "version": "https://github.com/dart-lang/dart-syntax-highlight/commit/b308b4b3502c8639149e63d74844da51031b5f47"
+  "version": "https://github.com/dart-lang/dart-syntax-highlight/commit/122ddbf14fa40d617a8d547140bf8f3114212273"
 }
