@@ -14,6 +14,8 @@ const sampleDir = fileURLToPath(new URL('../samples', import.meta.url))
 const JS_ENGINE_EXPECT_FAIL: string[] = []
 
 const JS_ENGINE_INDEPENDENT_SNAPSHOT: string[] = [
+  // Constructor and record-field signature types differ between the engines.
+  'agda',
   'pascal',
   'sparql',
   'splunk',
