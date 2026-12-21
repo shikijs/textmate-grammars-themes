@@ -447,7 +447,7 @@ export const sourcesCommunity: GrammarSource[] = [
   {
     name: 'apl',
     displayName: 'APL',
-    source: 'https://github.com/kimmolinna/vscode-apl-language/blob/master/syntaxes/apl.tmLanguage.json',
+    source: 'https://github.com/Alhadis/language-apl/blob/master/grammars/apl.cson',
   },
   {
     name: 'applescript',

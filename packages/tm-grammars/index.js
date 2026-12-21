@@ -197,7 +197,7 @@ export const grammars = [
     sourceApi: 'https://api.github.com/repos/forcedotcom/apex-tmLanguage/contents/grammars/apex.tmLanguage?ref=611becc66c4553876ac6fd0287f57135581e2e59',
   },
   {
-    byteSize: 23233,
+    byteSize: 32898,
     displayName: 'APL',
     embedded: [
       'html',
@@ -208,13 +208,15 @@ export const grammars = [
     ],
     funding: [
     ],
-    hash: 'Y9Gj7bIUEWvf2tQC6Y-qzkNJZfEHzgzUeNZPvUKL88U',
-    lastUpdate: '2019-05-06T11:54:42Z',
+    hash: 'IeSreMXrjIOd7MlUl118FHzfT2lWtYMhvqRfJym5-pA',
+    lastUpdate: '2026-11-26T13:14:11Z',
+    license: 'ISC',
+    licenseUrl: 'https://raw.githubusercontent.com/Alhadis/language-apl/master/LICENSE.md',
     name: 'apl',
     scopeName: 'source.apl',
-    sha: '13541242d9ffae225e89ebba23f9abaa4c60697e',
-    source: 'https://github.com/kimmolinna/vscode-apl-language/blob/13541242d9ffae225e89ebba23f9abaa4c60697e/syntaxes/apl.tmLanguage.json',
-    sourceApi: 'https://api.github.com/repos/kimmolinna/vscode-apl-language/contents/syntaxes/apl.tmLanguage.json?ref=13541242d9ffae225e89ebba23f9abaa4c60697e',
+    sha: '92ccbfb4445be7165bf96642cfe50a835a85992c',
+    source: 'https://github.com/Alhadis/language-apl/blob/92ccbfb4445be7165bf96642cfe50a835a85992c/grammars/apl.cson',
+    sourceApi: 'https://api.github.com/repos/Alhadis/language-apl/contents/grammars/apl.cson?ref=92ccbfb4445be7165bf96642cfe50a835a85992c',
   },
   {
     byteSize: 28463,
