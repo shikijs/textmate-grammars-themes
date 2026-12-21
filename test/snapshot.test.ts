@@ -35,12 +35,16 @@ for (const g of grammars) {
   it(g.name, async () => {
     using shikiWasm = await createHighlighterCore({
       themes: [theme as any],
-      langs: [() => import(`../packages/tm-grammars/grammars/${g.name}.json`)],
+      langs: [
+        () => import(`../packages/tm-grammars/grammars/${g.name}.json`),
+      ],
       engine: createOnigurumaEngine(() => import('@shikijs/engine-oniguruma/wasm-inlined')),
     })
     using shikiJs = await createHighlighterCore({
       themes: [theme as any],
-      langs: [() => import(`../packages/tm-grammars/grammars/${g.name}.json`)],
+      langs: [
+        () => import(`../packages/tm-grammars/grammars/${g.name}.json`),
+      ],
       engine: createJavaScriptRegexEngine(),
     })
 
