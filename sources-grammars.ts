@@ -1083,6 +1083,13 @@ export const sourcesCommunity: GrammarSource[] = [
     source: 'https://github.com/zhuanhao-wu/vscode-riscv-support/blob/master/syntaxes/riscv.tmLanguage',
   },
   {
+    name: 'routeros',
+    displayName: 'RouterOS Script',
+    aliases: ['rsc', 'mikrotik'],
+    source: 'https://github.com/cperezabo/vscode-language-routeros/blob/main/syntaxes/routeros.tmLanguage.json',
+    categories: ['scripting'],
+  },
+  {
     name: 'sas',
     displayName: 'SAS',
     source: 'https://github.com/rpardee/sas/blob/master/syntaxes/sas.tmLanguage',

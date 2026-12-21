@@ -3893,6 +3893,28 @@ export const grammars = [
     sourceApi: 'https://api.github.com/repos/jtbandes/ros-tmlanguage/contents/ROS%20Interface.tmLanguage.yaml?ref=d8ae27bc0d04498c01cb8dc77bfe2884474d9aba',
   },
   {
+    aliases: [
+      'rsc',
+      'mikrotik',
+    ],
+    byteSize: 11628,
+    categories: [
+      'scripting',
+    ],
+    displayName: 'RouterOS Script',
+    funding: [
+    ],
+    hash: 'S24fioM4v0sfzPjT_Nopk8tA8pcDcQQLXKuBGbh3dck',
+    lastUpdate: '2026-11-13T19:31:45Z',
+    license: 'MIT',
+    licenseUrl: 'https://raw.githubusercontent.com/cperezabo/vscode-language-routeros/main/LICENSE',
+    name: 'routeros',
+    scopeName: 'source.routeros',
+    sha: 'a04cc709c1bdb212bd72354a89a31204c439d18f',
+    source: 'https://github.com/cperezabo/vscode-language-routeros/blob/a04cc709c1bdb212bd72354a89a31204c439d18f/syntaxes/routeros.tmLanguage.json',
+    sourceApi: 'https://api.github.com/repos/cperezabo/vscode-language-routeros/contents/syntaxes/routeros.tmLanguage.json?ref=a04cc709c1bdb212bd72354a89a31204c439d18f',
+  },
+  {
     byteSize: 9291,
     categories: [
       'markup',
