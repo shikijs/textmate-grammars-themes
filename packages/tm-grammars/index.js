@@ -149,6 +149,24 @@ export const grammars = [
     sourceApi: 'https://api.github.com/repos/thqby/vscode-autohotkey2-lsp/contents/syntaxes/ahk2.tmLanguage.json?ref=9dcfd5dfd3eb8a35edbb0e086fb319659d7fd719',
   },
   {
+    byteSize: 4767,
+    categories: [
+      'general',
+    ],
+    displayName: 'AL',
+    funding: [
+    ],
+    hash: '4av5O9survGNdTyJpPjcIiECxCWsp_WqgzzBTiupH0M',
+    lastUpdate: '2025-12-07T14:20:18Z',
+    license: 'MIT',
+    licenseUrl: 'https://raw.githubusercontent.com/microsoft/AL/master/LICENSE.TXT',
+    name: 'al',
+    scopeName: 'source.al',
+    sha: '9aec85d2c7cc27dd7623e2989bd75f76ac353b06',
+    source: 'https://github.com/microsoft/AL/blob/9aec85d2c7cc27dd7623e2989bd75f76ac353b06/grammar/alsyntax.tmlanguage',
+    sourceApi: 'https://api.github.com/repos/microsoft/AL/contents/grammar/alsyntax.tmlanguage?ref=9aec85d2c7cc27dd7623e2989bd75f76ac353b06',
+  },
+  {
     byteSize: 701,
     categories: [
       'web',
