@@ -37,6 +37,9 @@
       "include": "#newcommand-macro"
     },
     {
+      "include": "#new-document-command-macro"
+    },
+    {
       "include": "#text-font-macro"
     },
     {
@@ -47,6 +50,9 @@
     },
     {
       "include": "#label-macro"
+    },
+    {
+      "include": "#regexp-macro"
     },
     {
       "include": "#verb-macro"
@@ -437,6 +443,49 @@
         }
       ]
     },
+    "basic-unbalanced-latex-rules": {
+      "patterns": [
+        {
+          "include": "#documentclass-usepackage-macro"
+        },
+        {
+          "include": "#unbalanced-env"
+        },
+        {
+          "include": "#input-macro"
+        },
+        {
+          "include": "#sections-macro"
+        },
+        {
+          "include": "#hyperref-macro"
+        },
+        {
+          "include": "#text-font-macro"
+        },
+        {
+          "include": "#citation-macro"
+        },
+        {
+          "include": "#references-macro"
+        },
+        {
+          "include": "#label-macro"
+        },
+        {
+          "include": "#verb-macro"
+        },
+        {
+          "include": "#all-other-macro"
+        },
+        {
+          "include": "#display-math"
+        },
+        {
+          "include": "#inline-math"
+        }
+      ]
+    },
     "braces": {
       "begin": "(?<!\\\\)\\{",
       "beginCaptures": {
@@ -475,6 +524,26 @@
         },
         {
           "include": "#braces"
+        }
+      ]
+    },
+    "braces-verbatim": {
+      "begin": "(?<!\\\\)\\{",
+      "beginCaptures": {
+        "0": {
+          "name": "punctuation.group.begin.latex"
+        }
+      },
+      "end": "(?<!\\\\)}",
+      "endCaptures": {
+        "0": {
+          "name": "punctuation.group.end.latex"
+        }
+      },
+      "name": "meta.group.braces.latex",
+      "patterns": [
+        {
+          "include": "#braces-verbatim"
         }
       ]
     },
@@ -615,11 +684,11 @@
               ]
             }
           },
-          "match": "(\\s*\\\\begin\\{document})",
-          "name": "meta.function.begin-document.latex"
+          "match": "(\\s*\\\\begin\\{document})"
         },
         {
-          "captures": {
+          "begin": "^\\s*(\\\\end\\{document})",
+          "beginCaptures": {
             "1": {
               "patterns": [
                 {
@@ -628,8 +697,8 @@
               ]
             }
           },
-          "match": "(\\s*\\\\end\\{document})",
-          "name": "meta.function.end-document.latex"
+          "contentName": "comment.line.percentage.tex",
+          "end": "(?!)"
         }
       ]
     },
@@ -1052,7 +1121,7 @@
               ]
             },
             {
-              "begin": "(?:\\G|(?<=]))(\\{)([A-Za-z]*)(})",
+              "begin": "(?:\\G|(?<=]))(?:(\\{)([A-Za-z]*)(}))?",
               "beginCaptures": {
                 "1": {
                   "name": "punctuation.definition.arguments.begin.latex"
@@ -3501,6 +3570,27 @@
               ]
             }
           ]
+        },
+        {
+          "begin": "((\\\\)sys_get_shell:nnN(?:TF)?\\s?)(\\{)",
+          "beginCaptures": {
+            "1": {
+              "name": "support.function.verb.latex"
+            },
+            "2": {
+              "name": "punctuation.definition.function.latex"
+            },
+            "3": {
+              "name": "punctuation.definition.arguments.begin.latex"
+            }
+          },
+          "contentName": "markup.raw.verb.latex",
+          "end": "}",
+          "endCaptures": {
+            "0": {
+              "name": "punctuation.definition.arguments.end.latex"
+            }
+          }
         }
       ]
     },
@@ -3559,7 +3649,7 @@
       ]
     },
     "input-macro": {
-      "begin": "((\\\\)in(?:clude|put))(\\{)",
+      "begin": "((\\\\)in(?:cludeonly|clude|put))(\\{)",
       "beginCaptures": {
         "1": {
           "name": "keyword.control.include.latex"
@@ -3676,49 +3766,19 @@
       "name": "meta.parameter.latex",
       "patterns": [
         {
-          "include": "#documentclass-usepackage-macro"
-        },
-        {
-          "include": "#input-macro"
-        },
-        {
-          "include": "#sections-macro"
-        },
-        {
-          "include": "#hyperref-macro"
-        },
-        {
           "include": "#newcommand-macro"
         },
         {
-          "include": "#text-font-macro"
-        },
-        {
-          "include": "#citation-macro"
-        },
-        {
-          "include": "#references-macro"
-        },
-        {
-          "include": "#label-macro"
-        },
-        {
-          "include": "#verb-macro"
+          "include": "#regexp-macro"
         },
         {
           "include": "#inline-code-macro"
         },
         {
-          "include": "#all-other-macro"
-        },
-        {
-          "include": "#display-math"
-        },
-        {
-          "include": "#inline-math"
-        },
-        {
           "include": "#column-specials"
+        },
+        {
+          "include": "#basic-unbalanced-latex-rules"
         },
         {
           "include": "#braces"
@@ -3769,8 +3829,71 @@
         }
       ]
     },
+    "new-document-command-macro": {
+      "begin": "((\\\\)(?:New|ReNew|Provide|Declare)Document(?:Command|Environment))(\\{)?((\\\\)?[@\\p{Alphabetic}]+\\*?)(})?(\\{)[^}]*(})\\s*(\\{)",
+      "beginCaptures": {
+        "1": {
+          "name": "storage.type.function.latex"
+        },
+        "2": {
+          "name": "punctuation.definition.function.latex"
+        },
+        "3": {
+          "name": "punctuation.definition.begin.latex"
+        },
+        "4": {
+          "name": "support.function.general.latex"
+        },
+        "5": {
+          "name": "punctuation.definition.function.latex"
+        },
+        "6": {
+          "name": "punctuation.definition.end.latex"
+        },
+        "7": {
+          "name": "punctuation.definition.arguments.begin.latex"
+        },
+        "8": {
+          "name": "punctuation.definition.arguments.end.latex"
+        },
+        "9": {
+          "name": "punctuation.definition.arguments.begin.latex"
+        }
+      },
+      "end": "}",
+      "endCaptures": {
+        "0": {
+          "name": "punctuation.definition.arguments.end.latex"
+        }
+      },
+      "name": "meta.parameter.newcommand.latex",
+      "patterns": [
+        {
+          "include": "#newcommand-definition-rules"
+        }
+      ]
+    },
+    "newcommand-definition-rules": {
+      "patterns": [
+        {
+          "include": "#regexp-macro"
+        },
+        {
+          "include": "#macro-with-args-tokenizer"
+        },
+        {
+          "include": "#basic-unbalanced-latex-rules"
+        },
+        {
+          "include": "#braces"
+        },
+        {
+          "include": "text.tex"
+        }
+      ]
+    },
     "newcommand-macro": {
-      "begin": "((\\\\)(?:newcommand|renewcommand|(?:re)?newrobustcmd|DeclareRobustCommand)\\*?)(\\{)((\\\\)\\p{Alphabetic}+\\*?)(})(?:(\\[)[^]]*(])){0,2}(\\{)",
+      "begin": "((\\\\)(?:newcommand|renewcommand|providecommand|(?:re)?newrobustcmd|DeclareRobustCommand|newenvironment|renewenvironment)\\*?)(\\{)?((\\\\)?[@\\p{Alphabetic}]+\\*?)(})?(?:(\\[)[^]]*(])){0,2}\\s*(\\{)",
       "beginCaptures": {
         "1": {
           "name": "storage.type.function.latex"
@@ -3809,58 +3932,7 @@
       "name": "meta.parameter.newcommand.latex",
       "patterns": [
         {
-          "include": "#documentclass-usepackage-macro"
-        },
-        {
-          "include": "#unbalanced-env"
-        },
-        {
-          "include": "#input-macro"
-        },
-        {
-          "include": "#sections-macro"
-        },
-        {
-          "include": "#hyperref-macro"
-        },
-        {
-          "include": "#text-font-macro"
-        },
-        {
-          "include": "#citation-macro"
-        },
-        {
-          "include": "#references-macro"
-        },
-        {
-          "include": "#label-macro"
-        },
-        {
-          "include": "#verb-macro"
-        },
-        {
-          "include": "#inline-code-macro"
-        },
-        {
-          "include": "#macro-with-args-tokenizer"
-        },
-        {
-          "include": "#all-other-macro"
-        },
-        {
-          "include": "#display-math"
-        },
-        {
-          "include": "#inline-math"
-        },
-        {
-          "include": "#column-specials"
-        },
-        {
-          "include": "#braces"
-        },
-        {
-          "include": "text.tex"
+          "include": "#newcommand-definition-rules"
         }
       ]
     },
@@ -4034,6 +4106,33 @@
               "name": "constant.other.reference.citation.latex"
             }
           ]
+        }
+      ]
+    },
+    "regexp-macro": {
+      "begin": "((\\\\)regexp)(\\{)",
+      "beginCaptures": {
+        "1": {
+          "name": "support.function.regex.latex"
+        },
+        "2": {
+          "name": "punctuation.definition.keyword.latex"
+        },
+        "3": {
+          "name": "punctuation.definition.arguments.begin.latex"
+        }
+      },
+      "contentName": "string.regexp.find.perl",
+      "end": "(?<!\\\\)}",
+      "endCaptures": {
+        "0": {
+          "name": "punctuation.definition.arguments.end.latex"
+        }
+      },
+      "name": "meta.function.regex.latex",
+      "patterns": [
+        {
+          "include": "#braces-verbatim"
         }
       ]
     },

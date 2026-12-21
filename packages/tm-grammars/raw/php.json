@@ -1738,7 +1738,7 @@
           ]
         },
         {
-          "begin": "(?=<<<\\s*'([a-zA-Z_]+[a-zA-Z0-9_]*)'\\s*$)",
+          "begin": "(?i)(?=<<<\\s*'([a-z_\\x{7f}-\\x{10ffff}][a-z0-9_\\x{7f}-\\x{10ffff}]*)'\\s*$)",
           "end": "(?!\\G)",
           "name": "string.unquoted.nowdoc.php",
           "patterns": [
@@ -2248,7 +2248,7 @@
           "name": "constant.character.escape.php"
         },
         {
-          "begin": "{(?=\\$.*?})",
+          "begin": "{(?=\\$)",
           "beginCaptures": {
             "0": {
               "name": "punctuation.definition.variable.php"
@@ -4190,5 +4190,5 @@
     }
   },
   "scopeName": "source.php",
-  "version": "https://github.com/KapitanOczywisty/language-php/commit/cd607a522b79c457fe78bf7a1b04511d1c49f693"
+  "version": "https://github.com/KapitanOczywisty/language-php/commit/14d55df14b9123d2f361bd010aa72b746e8cf843"
 }

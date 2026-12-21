@@ -1733,7 +1733,7 @@
           ]
         },
         {
-          "begin": "(?=<<<\\s*'([A-Z_a-z]+[0-9A-Z_a-z]*)'\\s*$)",
+          "begin": "(?i)(?=<<<\\s*'([_a-z\\x7F-\\x{10FFFF}][0-9_a-z\\x7F-\\x{10FFFF}]*)'\\s*$)",
           "end": "(?!\\G)",
           "name": "string.unquoted.nowdoc.php",
           "patterns": [
@@ -2243,7 +2243,7 @@
           "name": "constant.character.escape.php"
         },
         {
-          "begin": "\\{(?=\\$.*?})",
+          "begin": "\\{(?=\\$)",
           "beginCaptures": {
             "0": {
               "name": "punctuation.definition.variable.php"

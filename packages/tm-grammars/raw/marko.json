@@ -152,9 +152,19 @@
       },
       "comment": "Attribute value",
       "contentName": "source.ts",
-      "end": "(?=[,;\\]]|/>|(?<=[^=>])>|(?<!^|[!~*%&^|?:]|[!~*%&^|?/<>+=-]=|[=>]>|[^.]\\.|[^-]-|[^+]\\+|[a-zA-Z0-9%).<\\]}]\\s/|[^.$\\w]await|[^.$\\w]async|[^.$\\w]class|[^.$\\w]function|[^.$\\w]keyof|[^.$\\w]new|[^.$\\w]readonly|[^.$\\w]infer|[^.$\\w]typeof|[^.$\\w]void)\\s+(?![\\n{(+!~*%&^|?:]|[<>/=-]=|[=>]>|\\.[^.]|-[^-]|/[^>]|(?:in|instanceof|satisfies|as|extends)\\s+[^:=/,;>]))",
+      "end": "(?=[,;\\]]|/>|(?<=[^=>])(?:(?<!\\s)>|>(?!=))|(?<!^|[~*%&^|?:]|^!|^!!|[^\\w$)\\]\\\"'`!\\s]\\s?!|[^\\w$)\\]\\\"'`!]!!|[^.$\\w]await\\s?!|[^.$\\w]async\\s?!|[^.$\\w]class\\s?!|[^.$\\w]function\\s?!|[^.$\\w]keyof\\s?!|[^.$\\w]new\\s?!|[^.$\\w]readonly\\s?!|[^.$\\w]infer\\s?!|[^.$\\w]typeof\\s?!|[^.$\\w]void\\s?!|[^.$\\w]delete\\s?!|[^.$\\w]in\\s?!|[^.$\\w]instanceof\\s?!|[!~*%&^|?/<>+=-]=|[=>]>|[^.]\\.|[^-]-|[^+]\\+|[a-zA-Z0-9%).<\\]}]\\s/|[^.$\\w]await|[^.$\\w]async|[^.$\\w]class|[^.$\\w]function|[^.$\\w]keyof|[^.$\\w]new|[^.$\\w]readonly|[^.$\\w]infer|[^.$\\w]typeof|[^.$\\w]void|[^.$\\w]delete)\\s+(?![\\n{(+!~*%&^|?:]|[<>/=-]=|[=>]>|\\.[^.]|-[^-]|/[^>]|(?:in|instanceof|satisfies|as|extends)\\s+[^:=/,;>]))",
       "name": "meta.embedded.ts",
       "patterns": [
+        {
+          "begin": "\\G(?=/[*/])",
+          "comment": "Leading comments do not end the value, eg `x=/* note */ 1`",
+          "end": "(?=[^\\s/]|/[^*/])|$",
+          "patterns": [
+            {
+              "include": "#javascript-comments"
+            }
+          ]
+        },
         {
           "include": "#javascript-expression"
         }
@@ -164,6 +174,11 @@
       "patterns": [
         {
           "include": "#javascript-comments"
+        },
+        {
+          "comment": "The async modifier, which only applies when a method follows it",
+          "match": "\\basync(?=(?:[ \\t]+[a-zA-Z0-9_$][a-zA-Z0-9_$-]*|[ \\t]*)[ \\t]*(?:<[^<>]*>)?[ \\t]*\\([^()]*\\)[ \\t]*\\{)",
+          "name": "storage.modifier.async.marko"
         },
         {
           "applyEndPatternLast": 1,
@@ -203,7 +218,7 @@
           },
           "comment": "A ...spread attribute",
           "contentName": "source.ts",
-          "end": "(?=[,;\\]]|/>|(?<=[^=>])>|(?<!^|[!~*%&^|?:]|[!~*%&^|?/<>+=-]=|[=>]>|[^.]\\.|[^-]-|[^+]\\+|[a-zA-Z0-9%).<\\]}]\\s/|[^.$\\w]await|[^.$\\w]async|[^.$\\w]class|[^.$\\w]function|[^.$\\w]keyof|[^.$\\w]new|[^.$\\w]readonly|[^.$\\w]infer|[^.$\\w]typeof|[^.$\\w]void)\\s+(?![\\n{(+!~*%&^|?:]|[<>/=-]=|[=>]>|\\.[^.]|-[^-]|/[^>]|(?:in|instanceof|satisfies|as|extends)\\s+[^:=/,;>]))",
+          "end": "(?=[,;\\]]|/>|(?<=[^=>])(?:(?<!\\s)>|>(?!=))|(?<!^|[~*%&^|?:]|^!|^!!|[^\\w$)\\]\\\"'`!\\s]\\s?!|[^\\w$)\\]\\\"'`!]!!|[^.$\\w]await\\s?!|[^.$\\w]async\\s?!|[^.$\\w]class\\s?!|[^.$\\w]function\\s?!|[^.$\\w]keyof\\s?!|[^.$\\w]new\\s?!|[^.$\\w]readonly\\s?!|[^.$\\w]infer\\s?!|[^.$\\w]typeof\\s?!|[^.$\\w]void\\s?!|[^.$\\w]delete\\s?!|[^.$\\w]in\\s?!|[^.$\\w]instanceof\\s?!|[!~*%&^|?/<>+=-]=|[=>]>|[^.]\\.|[^-]-|[^+]\\+|[a-zA-Z0-9%).<\\]}]\\s/|[^.$\\w]await|[^.$\\w]async|[^.$\\w]class|[^.$\\w]function|[^.$\\w]keyof|[^.$\\w]new|[^.$\\w]readonly|[^.$\\w]infer|[^.$\\w]typeof|[^.$\\w]void|[^.$\\w]delete)\\s+(?![\\n{(+!~*%&^|?:]|[<>/=-]=|[=>]>|\\.[^.]|-[^-]|/[^>]|(?:in|instanceof|satisfies|as|extends)\\s+[^:=/,;>]))",
           "name": "meta.marko-spread-attribute",
           "patterns": [
             {
@@ -397,8 +412,8 @@
           "include": "#concise-semi-eol"
         },
         {
-          "begin": "(?!^)[, \\t]",
-          "comment": "Matches unenclosed concise mode attributes.",
+          "begin": "(?!^)[, \\t]|\\G(?=\\[)",
+          "comment": "Matches unenclosed concise mode attributes, or an attribute group starting a line with an empty tag name.",
           "end": "(?=--)|(?=\\n)",
           "patterns": [
             {
@@ -628,6 +643,16 @@
           "include": "#scriptlet"
         },
         {
+          "begin": "^(?=\\s*;)",
+          "comment": "A line starting with a semicolon is empty.",
+          "end": "$",
+          "patterns": [
+            {
+              "include": "#concise-semi-eol"
+            }
+          ]
+        },
+        {
           "include": "#javascript-comments"
         },
         {
@@ -754,7 +779,7 @@
               "while": "(?=^(?:\\s*[})\\]`]|\\*/|\\s*$|\\1\\s+(\\S|$)))"
             },
             {
-              "begin": "^([ \\t]*)(?=[a-zA-Z0-9_$@.#])",
+              "begin": "^([ \\t]*)(?=[a-zA-Z0-9_$@.#\\[]|-[a-zA-Z0-9_$])",
               "comment": "Normal concise tag",
               "patterns": [
                 {
@@ -975,7 +1000,7 @@
         }
       },
       "comment": "HTML comment",
-      "end": "\\2>",
+      "end": "\\2>|(?<=<!--)->",
       "endCaptures": {
         "0": {
           "name": "punctuation.definition.comment.marko"
@@ -1069,7 +1094,7 @@
           },
           "comment": "We must match the some expressions ourselves since otherwise the js grammar can overstep.",
           "contentName": "source.ts",
-          "match": "(?:\\s*\\b(?:as|await|extends|in|instanceof|satisfies|keyof|new|typeof|void))+\\s+(?![:=/,;>])[a-zA-Z0-9_$@#]*"
+          "match": "(?:\\s*\\b(?:as|await|delete|extends|in|instanceof|satisfies|keyof|new|typeof|void))+\\s+(?![:=,;>]|/[>/*])[a-zA-Z0-9_$@#]*"
         },
         {
           "applyEndPatternLast": 1,
@@ -1245,10 +1270,19 @@
                 }
               },
               "comment": "Match type",
-              "end": "(?=[,;\\](]|/>|(?<=[^=>])>|(?<!^|[!~*%&^|?:]|[!~*%&^|?/<>+=-]=|[=>]>|[^.]\\.|[^-]-|[^+]\\+|[a-zA-Z0-9%).<\\]}]\\s/|[^.$\\w]await|[^.$\\w]async|[^.$\\w]class|[^.$\\w]function|[^.$\\w]keyof|[^.$\\w]new|[^.$\\w]readonly|[^.$\\w]infer|[^.$\\w]typeof|[^.$\\w]void)\\s+(?![\\n{+!~*%&^|?:]|[<>/=-]=|[=>]>|\\.[^.]|-[^-]|/[^>]|(?:in|instanceof|satisfies|as|extends)\\s+[^:=/,;>]))",
+              "end": "(?=[,;\\](]|/>|(?<=[^=>])(?:(?<!\\s)>|>(?!=))|(?<!^|[~*%&^|?:]|^!|^!!|[^\\w$)\\]\\\"'`!\\s]\\s?!|[^\\w$)\\]\\\"'`!]!!|[^.$\\w]await\\s?!|[^.$\\w]async\\s?!|[^.$\\w]class\\s?!|[^.$\\w]function\\s?!|[^.$\\w]keyof\\s?!|[^.$\\w]new\\s?!|[^.$\\w]readonly\\s?!|[^.$\\w]infer\\s?!|[^.$\\w]typeof\\s?!|[^.$\\w]in\\s?!|[^.$\\w]instanceof\\s?!|[!~*%&^|?/<>+=-]=|[=>]>|[^.]\\.|[^-]-|[^+]\\+|[a-zA-Z0-9%).<\\]}]\\s/|[^.$\\w]await|[^.$\\w]async|[^.$\\w]class|[^.$\\w]function|[^.$\\w]keyof|[^.$\\w]new|[^.$\\w]readonly|[^.$\\w]infer|[^.$\\w]typeof)\\s+(?![\\n{+!~*%&^|?:]|[<>/=-]=|[=>]>|\\.[^.]|-[^-]|/[^>]|(?:in|instanceof|satisfies|as|extends)\\s+[^:=/,;>]))",
               "patterns": [
                 {
                   "include": "source.ts#type"
+                },
+                {
+                  "captures": {
+                    "1": {
+                      "name": "support.type.primitive.ts"
+                    }
+                  },
+                  "comment": "In a type `void` is the void type, so unlike the operator it takes no operand",
+                  "match": "\\s*\\b(void)\\b"
                 },
                 {
                   "include": "#javascript-expression"
@@ -1721,7 +1755,7 @@
       "patterns": [
         {
           "applyEndPatternLast": 1,
-          "begin": "\\G(style)\\b(\\.[a-zA-Z0-9$_-]+(?:\\.[a-zA-Z0-9$_-]+)*)|([a-zA-Z0-9_@](?:[a-zA-Z0-9_@-]+|:(?!=))*)",
+          "begin": "\\G(style)\\b(\\.[a-zA-Z0-9$_-]+(?:\\.[a-zA-Z0-9$_-]+)*)|(-?[a-zA-Z0-9_@](?:[a-zA-Z0-9_@-]+|:(?!=))*)",
           "beginCaptures": {
             "1": {
               "name": "support.type.builtin.marko"
