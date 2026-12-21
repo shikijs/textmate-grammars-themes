@@ -594,6 +594,15 @@ export const sourcesCommunity: GrammarSource[] = [
     source: 'https://github.com/Pure-D/code-d/blob/master/syntaxes/d.json',
   },
   {
+    name: 'd2',
+    displayName: 'D2',
+    aliases: ['d2lang'],
+    source: 'https://github.com/d2lang/d2-vscode/blob/master/syntaxes/d2.tmLanguage.json',
+    categories: ['dsl'],
+    license: 'BSD-3-Clause',
+    licenseUrl: 'https://raw.githubusercontent.com/d2lang/d2-vscode/master/LICENSE.txt',
+  },
+  {
     name: 'dax',
     displayName: 'DAX',
     source: 'https://github.com/huyza/dax-language/blob/master/syntaxes/dax.grammer.json',
