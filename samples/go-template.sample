@@ -1,0 +1,23 @@
+{{/* Define a reusable greeting template */}}
+{{define "greet"}}
+  {{- $greeting := "Hello" -}}
+  {{if .Name}}
+    {{printf "%s, %s!\n" $greeting .Name}}
+  {{else}}
+    {{printf "%s, guest!\n" $greeting}}
+  {{end}}
+{{end}}
+
+{{/* Render items using with, range, pipelines, and builtins */}}
+{{with .User}}
+  {{template "greet" .}}
+  {{if gt (len .Items) 0}}
+    {{range $index, $item := .Items}}
+      {{$index}}: {{$item.Label | printf `item=%q`}}
+    {{else}}
+      (empty)
+    {{end}}
+  {{end}}
+{{end}}
+
+{{/* From https://pkg.go.dev/text/template */}}

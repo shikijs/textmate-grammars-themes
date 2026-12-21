@@ -1,0 +1,126 @@
+#DBD7CACC      {{
+#758575DD      /* Define a reusable greeting template */
+#DBD7CACC      }}
+#DBD7CACC      {{
+#4D9375        define
+#DBD7CACC       
+#C98A7D77      "
+#C98A7D        greet
+#C98A7D77      "
+#DBD7CACC      }}
+#DBD7CACC        {{- 
+#BD976A        $greeting
+#DBD7CACC       
+#444444        :=
+#DBD7CACC       
+#C98A7D77      "
+#C98A7D        Hello
+#C98A7D77      "
+#DBD7CACC       -}}
+#DBD7CACC        {{
+#4D9375        if
+#DBD7CACC       
+#BD976A        .Name
+#DBD7CACC      }}
+#DBD7CACC          {{
+#B8A965        printf
+#DBD7CACC       
+#C98A7D77      "
+#C99076        %s
+#C98A7D        , 
+#C99076        %s
+#C98A7D        !
+#C99076        \n
+#C98A7D77      "
+#DBD7CACC       
+#BD976A        $greeting
+#DBD7CACC       
+#BD976A        .Name
+#DBD7CACC      }}
+#DBD7CACC        {{
+#4D9375        else
+#DBD7CACC      }}
+#DBD7CACC          {{
+#B8A965        printf
+#DBD7CACC       
+#C98A7D77      "
+#C99076        %s
+#C98A7D        , guest!
+#C99076        \n
+#C98A7D77      "
+#DBD7CACC       
+#BD976A        $greeting
+#DBD7CACC      }}
+#DBD7CACC        {{
+#4D9375        end
+#DBD7CACC      }}
+#DBD7CACC      {{
+#4D9375        end
+#DBD7CACC      }}
+#DBD7CACC      {{
+#758575DD      /* Render items using with, range, pipelines, and builtins */
+#DBD7CACC      }}
+#DBD7CACC      {{
+#4D9375        with
+#DBD7CACC       
+#BD976A        .User
+#DBD7CACC      }}
+#DBD7CACC        {{
+#4D9375        template
+#DBD7CACC       
+#C98A7D77      "
+#C98A7D        greet
+#C98A7D77      "
+#DBD7CACC       
+#BD976A        .
+#DBD7CACC      }}
+#DBD7CACC        {{
+#4D9375        if
+#DBD7CACC       
+#B8A965        gt
+#DBD7CACC       (
+#B8A965        len
+#DBD7CACC       
+#BD976A        .Items
+#DBD7CACC      ) 0}}
+#DBD7CACC          {{
+#4D9375        range
+#DBD7CACC       
+#BD976A        $index
+#DBD7CACC      , 
+#BD976A        $item
+#DBD7CACC       
+#444444        :=
+#DBD7CACC       
+#BD976A        .Items
+#DBD7CACC      }}
+#DBD7CACC            {{
+#BD976A        $index
+#DBD7CACC      }}: {{
+#BD976A        $item.Label
+#DBD7CACC       
+#CB7676        |
+#DBD7CACC       
+#B8A965        printf
+#DBD7CACC       
+#C98A7D77      `
+#C98A7D        item=
+#C99076        %q
+#C98A7D77      `
+#DBD7CACC      }}
+#DBD7CACC          {{
+#4D9375        else
+#DBD7CACC      }}
+#DBD7CACC            (empty)
+#DBD7CACC          {{
+#4D9375        end
+#DBD7CACC      }}
+#DBD7CACC        {{
+#4D9375        end
+#DBD7CACC      }}
+#DBD7CACC      {{
+#4D9375        end
+#DBD7CACC      }}
+#DBD7CACC      {{
+#758575DD      /* From https://pkg.go.dev/text/template */
+#DBD7CACC      }}
