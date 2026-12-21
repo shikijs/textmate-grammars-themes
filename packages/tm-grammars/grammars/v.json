@@ -3,7 +3,8 @@
   "fileTypes": [
     ".v",
     ".vh",
-    ".vsh"
+    ".vsh",
+    ".vv"
   ],
   "name": "v",
   "patterns": [
@@ -77,9 +78,6 @@
       "include": "#storage"
     },
     {
-      "include": "#numbers"
-    },
-    {
       "include": "#strings"
     },
     {
@@ -90,6 +88,12 @@
     },
     {
       "include": "#variable-assign"
+    },
+    {
+      "include": "#identifier"
+    },
+    {
+      "include": "#numbers"
     },
     {
       "include": "#function-decl"
@@ -245,7 +249,7 @@
                   "name": "storage.type.$1.v"
                 }
               },
-              "match": "(bool|byte|byteptr|charptr|voidptr|string|rune|size_t|[iu]size)(?=\\s*\\()",
+              "match": "(bool|byteptr|charptr|voidptr|string|rune|size_t|[iu]size)(?=\\s*\\()",
               "name": "meta.expr.bool.cast.v"
             }
           ]
@@ -310,21 +314,89 @@
         "1": {
           "name": "storage.modifier.v"
         },
-        "2": {
-          "name": "keyword.fn.v"
-        },
-        "3": {
-          "name": "entity.name.function.v"
-        },
-        "4": {
+        "10": {
           "patterns": [
             {
               "include": "#generic"
             }
           ]
+        },
+        "14": {
+          "patterns": [
+            {
+              "include": "#illegal-name"
+            },
+            {
+              "match": "[!\\&?]",
+              "name": "keyword.operator.optional.v"
+            },
+            {
+              "include": "#types"
+            },
+            {
+              "match": "\\w+",
+              "name": "entity.name.type.v"
+            }
+          ]
+        },
+        "2": {
+          "name": "keyword.fn.v"
+        },
+        "3": {
+          "name": "punctuation.definition.bracket.round.begin.v"
+        },
+        "4": {
+          "patterns": [
+            {
+              "include": "#brackets"
+            },
+            {
+              "include": "#storage"
+            },
+            {
+              "include": "#generic"
+            },
+            {
+              "include": "#types"
+            },
+            {
+              "include": "#punctuation"
+            }
+          ]
+        },
+        "5": {
+          "name": "punctuation.definition.bracket.round.end.v"
+        },
+        "6": {
+          "name": "entity.name.function.v"
+        },
+        "7": {
+          "name": "punctuation.definition.bracket.round.begin.v"
+        },
+        "8": {
+          "patterns": [
+            {
+              "include": "#brackets"
+            },
+            {
+              "include": "#storage"
+            },
+            {
+              "include": "#generic"
+            },
+            {
+              "include": "#types"
+            },
+            {
+              "include": "#punctuation"
+            }
+          ]
+        },
+        "9": {
+          "name": "punctuation.definition.bracket.round.end.v"
         }
       },
-      "match": "^(\\bpub\\b\\s+)?\\b(fn)\\b\\s+(?:\\([^)]+\\)\\s+)?(?:C\\.)?(\\w+)\\s*((?<=[+\\w\\s])(<)(\\w+)(>))?",
+      "match": "^(\\bpub\\b\\s+)?\\b(fn)\\b\\s+(?:(\\()([^)]*)(\\))\\s+)?(?:C\\.)?(\\w+)\\s*(?:(\\()([^)]*)(\\)))?((?<=[+\\w\\s])(<)(\\w+(?:\\s*,\\s*\\w+)*)(>))?(\\s+([!\\&?]?[^({\\s][^{\\s]*))?",
       "name": "meta.definition.function.v"
     },
     "function-exist": {
@@ -351,13 +423,31 @@
           ]
         }
       },
-      "match": "(\\w+)((?<=[+\\w\\s])(<)(\\w+)(>))?(?=\\s*\\()",
+      "match": "(\\w+)((?<=[+\\w\\s])(<)(\\w+(?:\\s*,\\s*\\w+)*)(>))?(?=\\s*\\()",
       "name": "meta.support.function.v"
     },
     "function-extend-decl": {
       "captures": {
         "1": {
           "name": "storage.modifier.v"
+        },
+        "11": {
+          "patterns": [
+            {
+              "include": "#illegal-name"
+            },
+            {
+              "match": "[!\\&?]",
+              "name": "keyword.operator.optional.v"
+            },
+            {
+              "include": "#types"
+            },
+            {
+              "match": "\\w+",
+              "name": "entity.name.type.v"
+            }
+          ]
         },
         "2": {
           "name": "keyword.fn.v"
@@ -406,7 +496,7 @@
           ]
         }
       },
-      "match": "^\\s*(pub)?\\s*(fn)\\s*(\\()([^)]*)(\\))\\s*(?:C\\.)?(\\w+)\\s*((?<=[+\\w\\s])(<)(\\w+)(>))?",
+      "match": "^\\s*(pub)?\\s*(fn)\\s*(\\()([^)]*)(\\))\\s*(?:C\\.)?(\\w+)\\s*((?<=[+\\w\\s])(<)(\\w+(?:\\s*,\\s*\\w+)*)(>))?(?:\\([^)]*\\))?(\\s+[!\\&?]?[^({\\s][^{\\s]*)?",
       "name": "meta.definition.function.v"
     },
     "function-limited-overload-decl": {
@@ -511,7 +601,7 @@
               "name": "punctuation.definition.bracket.angle.end.v"
             }
           },
-          "match": "(?<=[+\\w\\s])(<)(\\w+)(>)",
+          "match": "(?<=[+\\w\\s])(<)(\\w+(?:\\s*,\\s*\\w+)*)(>)",
           "name": "meta.definition.generic.v"
         }
       ]
@@ -520,6 +610,10 @@
       "begin": "^\\s*(#)",
       "end": "$",
       "name": "markup.bold.v"
+    },
+    "identifier": {
+      "match": "\\b[A-Z_a-z]\\w*\\b",
+      "name": "variable.other.v"
     },
     "illegal-name": {
       "match": "\\d\\w+",
@@ -597,11 +691,11 @@
     "numbers": {
       "patterns": [
         {
-          "match": "([0-9]+(_?))+(\\.)([0-9]+[Ee][-+]?[0-9]+)",
+          "match": "[0-9](?:_?[0-9])*(?:\\.[0-9](?:_?[0-9])*)?[Ee][-+]?[0-9](?:_?[0-9])*",
           "name": "constant.numeric.exponential.v"
         },
         {
-          "match": "([0-9]+(_?))+(\\.)([0-9]+)",
+          "match": "[0-9](?:_?[0-9])*\\.[0-9](?:_?[0-9])*",
           "name": "constant.numeric.float.v"
         },
         {
@@ -617,7 +711,7 @@
           "name": "constant.numeric.hex.v"
         },
         {
-          "match": "(?:[0-9]+_?)+",
+          "match": "[0-9](?:_?[0-9])*",
           "name": "constant.numeric.integer.v"
         }
       ]
@@ -727,6 +821,12 @@
               "include": "#operators"
             },
             {
+              "include": "#brackets"
+            },
+            {
+              "include": "#punctuation"
+            },
+            {
               "include": "#numbers"
             },
             {
@@ -779,6 +879,9 @@
           "name": "string.quoted.raw.v",
           "patterns": [
             {
+              "include": "#string-interpolation"
+            },
+            {
               "include": "#string-placeholder"
             }
           ]
@@ -793,6 +896,9 @@
           "end": "\"",
           "name": "string.quoted.raw.v",
           "patterns": [
+            {
+              "include": "#string-interpolation"
+            },
             {
               "include": "#string-placeholder"
             }
@@ -985,11 +1091,11 @@
     "types": {
       "patterns": [
         {
-          "match": "(?<!\\.)\\b(i(8|16|nt|64|128)|u(8|16|32|64|128)|f(32|64))\\b",
+          "match": "(?<!\\.)\\b(i(8|16|32|64|128|nt)|u(8|16|32|64|128)|f(32|64))\\b",
           "name": "storage.type.numeric.v"
         },
         {
-          "match": "(?<!\\.)\\b(bool|byte|byteptr|charptr|voidptr|string|ustring|rune)\\b",
+          "match": "(?<!\\.)\\b(bool|byteptr|charptr|voidptr|string|ustring|rune)\\b",
           "name": "storage.type.$1.v"
         }
       ]

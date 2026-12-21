@@ -274,18 +274,25 @@
           }
         },
         "heading": {
-          "captures": {
-            "2": {
-              "name": "string.quoted.other.heading.wikitext",
-              "patterns": [
-                {
-                  "include": "$self"
-                }
-              ]
+          "begin": "^(={1,6})\\s*(?=.+?\\s*\\1(?:\\s|<!--.*?-->)*(?:<!--(?!.*-->).*)?$)",
+          "beginCapture": {
+            "1": {
+              "name": "punctuation.definition.heading.wikitext"
             }
           },
-          "match": "^(={1,6})\\s*(.+?)\\s*(\\1)$",
-          "name": "markup.heading.wikitext"
+          "contentName": "string.quoted.other.heading.wikitext",
+          "end": "\\s*(\\1)(?=(?:\\s|<!--.*?-->)*(?:<!--(?!.*-->).*)?$)",
+          "endCapture": {
+            "1": {
+              "name": "punctuation.definition.heading.wikitext"
+            }
+          },
+          "name": "markup.heading.wikitext",
+          "patterns": [
+            {
+              "include": "$self"
+            }
+          ]
         },
         "internal-link": {
           "TODO": "SINGLE LINE",

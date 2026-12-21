@@ -617,13 +617,26 @@
           "name": "keyword.operator.modifier.beancount"
         },
         "2": {
-          "name": "constant.numeric.currency.beancount"
+          "patterns": [
+            {
+              "match": "\\d+(?:,\\d{3})*(?:\\.\\d*)?",
+              "name": "constant.numeric.currency.beancount"
+            },
+            {
+              "match": "[-*+/]",
+              "name": "keyword.operator.arithmetic.beancount"
+            },
+            {
+              "match": "[()]",
+              "name": "punctuation.section.parens.beancount"
+            }
+          ]
         },
         "3": {
           "name": "entity.name.type.commodity.beancount"
         }
       },
-      "match": "([-+|]?)(\\d+(?:,\\d{3})*(?:\\.\\d*)?)\\s*([A-Z][-'.0-9A-Z_]{0,22}[0-9A-Z])",
+      "match": "(?![0-9]{4}[-/][0-9]{2}[-/][0-9]{2})(?:([-+|])\\s*)?((?:[-(+]\\s*)*\\d+(?:,\\d{3})*(?:\\.\\d*)?(?:[)\\s]*[-*+/]\\s*(?:[-(+]\\s*)*\\d+(?:,\\d{3})*(?:\\.\\d*)?)*[)\\s]*)([A-Z][-'.0-9A-Z_]{0,22}[0-9A-Z])",
       "name": "meta.amount.beancount"
     },
     "bool": {
@@ -779,8 +792,8 @@
       "match": "([-+|]?)(\\d+(?:,\\d{3})*(?:\\.\\d*)?)"
     },
     "posting": {
-      "begin": "^\\s+(?=([!A-Z]))",
-      "end": "(?=^(\\s*$|\\S|\\s*[A-Z]))",
+      "begin": "^\\s+(?=([!A-Z]|[#%\\&*?]\\s))",
+      "end": "(?=^(\\s*$|\\S|\\s*([!A-Z]|[#%\\&*?]\\s)))",
       "name": "meta.posting.beancount",
       "patterns": [
         {
