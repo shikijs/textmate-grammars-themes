@@ -11,7 +11,7 @@
 #DBD7CACC       
 #BD976A        site_table
 #DBD7CACC       
-#4D9375        =
+#CB7676        =
 #DBD7CACC       
 #444444        [
 #DBD7CACC          
@@ -78,7 +78,7 @@
 #DBD7CACC       
 #BD976A        query_prefix
 #DBD7CACC       
-#4D9375        =
+#CB7676        =
 #DBD7CACC       
 #C98A7D77      "
 #C98A7D        https://api.github.com/search/issues?q=repo:nushell/
@@ -88,22 +88,22 @@
 #DBD7CACC       
 #BD976A        query_date
 #DBD7CACC       
-#4D9375        =
+#CB7676        =
 #DBD7CACC       
 #444444        (
-#4D9375        seq date
+#B8A965        seq date
 #DBD7CACC       
-#4D9375        --
+#444444        --
 #BD976A        days
 #DBD7CACC       
 #4C9A91        7
 #DBD7CACC       
-#4D9375        -
+#444444        -
 #BD976A        r
 #DBD7CACC       
 #4D9375        |
 #DBD7CACC       
-#4D9375        get
+#B8A965        get
 #DBD7CACC       
 #4C9A91        6
 #444444        )
@@ -112,7 +112,7 @@
 #DBD7CACC       
 #BD976A        per_page
 #DBD7CACC       
-#4D9375        =
+#CB7676        =
 #DBD7CACC       
 #C98A7D77      "
 #C98A7D        100
@@ -122,7 +122,7 @@
 #DBD7CACC       
 #BD976A        page_num
 #DBD7CACC       
-#4D9375        =
+#CB7676        =
 #DBD7CACC       
 #C98A7D77      "
 #C98A7D        1
@@ -134,7 +134,7 @@
 #DBD7CACC       
 #BD976A        colon
 #DBD7CACC       
-#4D9375        =
+#CB7676        =
 #DBD7CACC       
 #C98A7D77      "
 #C98A7D        %3A
@@ -144,7 +144,7 @@
 #DBD7CACC       
 #BD976A        gt
 #DBD7CACC       
-#4D9375        =
+#CB7676        =
 #DBD7CACC       
 #C98A7D77      "
 #C98A7D        %3E
@@ -154,7 +154,7 @@
 #DBD7CACC       
 #BD976A        eq
 #DBD7CACC       
-#4D9375        =
+#CB7676        =
 #DBD7CACC       
 #C98A7D77      "
 #C98A7D        %3D
@@ -164,7 +164,7 @@
 #DBD7CACC       
 #BD976A        amp
 #DBD7CACC       
-#4D9375        =
+#CB7676        =
 #DBD7CACC       
 #C98A7D77      "
 #C98A7D        %26
@@ -174,7 +174,7 @@
 #DBD7CACC       
 #BD976A        query_suffix
 #DBD7CACC       
-#4D9375        =
+#CB7676        =
 #DBD7CACC       
 #C98A7D77      $"
 #C98A7D        +is
@@ -212,7 +212,7 @@
 #DBD7CACC       
 #BD976A        query_string
 #DBD7CACC       
-#4D9375        =
+#CB7676        =
 #DBD7CACC       
 #C98A7D77      $"
 #444444        (
@@ -228,19 +228,19 @@
 #DBD7CACC       
 #BD976A        site_json
 #DBD7CACC       
-#4D9375        =
+#CB7676        =
 #DBD7CACC       
 #444444        (
 #DBD7CACC            
-#4D9375        http get
+#B8A965        http get
 #DBD7CACC       
-#4D9375        -
+#444444        -
 #BD976A        u
 #DBD7CACC       
 #C99076        $env
 #BD976A        .GITHUB_USERNAME
 #DBD7CACC       
-#4D9375        -
+#444444        -
 #BD976A        p
 #DBD7CACC       
 #C99076        $env
@@ -250,13 +250,13 @@
 #DBD7CACC              
 #4D9375        |
 #DBD7CACC       
-#4D9375        get
+#B8A965        get
 #DBD7CACC       
 #C98A7D        items
 #DBD7CACC              
 #4D9375        |
 #DBD7CACC       
-#4D9375        select
+#B8A965        select
 #DBD7CACC       
 #C98A7D        html_url
 #DBD7CACC       
@@ -268,40 +268,46 @@
 #DBD7CACC          
 #4D9375        if
 #DBD7CACC       
-#4D9375        not
+#CB7676        not
 #DBD7CACC       
 #444444        (
 #BD976A        $site_json
 #DBD7CACC       
 #4D9375        |
 #DBD7CACC       
-#4D9375        all
+#B8A965        all
 #DBD7CACC       
 #444444        {
-#DBD7CACC       |
+#DBD7CACC       
+#444444        |
 #BD976A        it
-#DBD7CACC      | 
+#444444        |
+#DBD7CACC       
 #BD976A        $it
 #DBD7CACC       
 #4D9375        |
 #DBD7CACC       
-#4D9375        is-empty
+#B8A965        is-empty
 #DBD7CACC       
 #444444        })
 #DBD7CACC       
 #444444        {
 #DBD7CACC            
-#4D9375        print
+#B8A965        print
 #DBD7CACC       
 #C98A7D77      $"
 #444444        (
-#4D9375        char nl
+#B8A965        char
+#C98A7D         
+#C98A7D        nl
 #444444        )
 #C98A7D        ## 
 #444444        (
 #C98A7D        $repo.site
 #444444        )(
-#4D9375        char nl
+#B8A965        char
+#C98A7D         
+#C98A7D        nl
 #444444        )
 #C98A7D77      "
 #DBD7CACC            
@@ -316,13 +322,13 @@
 #DBD7CACC       
 #4D9375        |
 #DBD7CACC       
-#4D9375        group-by
+#B8A965        group-by
 #DBD7CACC       
 #C98A7D        user_login
 #DBD7CACC       
 #4D9375        |
 #DBD7CACC       
-#4D9375        transpose
+#B8A965        transpose
 #DBD7CACC       
 #C98A7D        user
 #DBD7CACC       
@@ -335,7 +341,7 @@
 #DBD7CACC       
 #BD976A        user_name
 #DBD7CACC       
-#4D9375        =
+#CB7676        =
 #DBD7CACC       
 #BD976A        $user.user
 #DBD7CACC              
@@ -343,19 +349,19 @@
 #DBD7CACC       
 #BD976A        pr_count
 #DBD7CACC       
-#4D9375        =
+#CB7676        =
 #DBD7CACC       
 #444444        (
 #BD976A        $user.prs
 #DBD7CACC       
 #4D9375        |
 #DBD7CACC       
-#4D9375        length
+#B8A965        length
 #444444        )
 #DBD7CACC              
-#4D9375        print
+#B8A965        print
 #DBD7CACC       
-#4D9375        -
+#444444        -
 #BD976A        n
 #DBD7CACC       
 #C98A7D77      $"
@@ -377,7 +383,7 @@
 #DBD7CACC       
 #4D9375        |
 #DBD7CACC       
-#4D9375        enumerate
+#B8A965        enumerate
 #444444        )
 #DBD7CACC       
 #444444        {
@@ -386,21 +392,21 @@
 #DBD7CACC       
 #BD976A        $pr_count
 #DBD7CACC       
-#4D9375        ==
+#CB7676        ==
 #DBD7CACC       
 #444444        (
 #BD976A        $pr.index
 #DBD7CACC       
-#4D9375        +
+#CB7676        +
 #DBD7CACC       
 #4C9A91        1
 #444444        )
 #DBD7CACC       
 #444444        {
 #DBD7CACC                  
-#4D9375        print
+#B8A965        print
 #DBD7CACC       
-#4D9375        -
+#444444        -
 #BD976A        n
 #DBD7CACC       
 #C98A7D77      $"
@@ -410,11 +416,15 @@
 #444444        )
 #C98A7D        ]
 #444444        (
-#4D9375        char lparen
+#B8A965        char
+#C98A7D         
+#C98A7D        lparen
 #444444        )(
 #C98A7D        $pr.item.html_url
 #444444        )(
-#4D9375        char rparen
+#B8A965        char
+#C98A7D         
+#C98A7D        rparen
 #444444        )
 #C98A7D77      "
 #DBD7CACC                
@@ -424,9 +434,9 @@
 #DBD7CACC       
 #444444        {
 #DBD7CACC                  
-#4D9375        print
+#B8A965        print
 #DBD7CACC       
-#4D9375        -
+#444444        -
 #BD976A        n
 #DBD7CACC       
 #C98A7D77      $"
@@ -436,11 +446,15 @@
 #444444        )
 #C98A7D        ]
 #444444        (
-#4D9375        char lparen
+#B8A965        char
+#C98A7D         
+#C98A7D        lparen
 #444444        )(
 #C98A7D        $pr.item.html_url
 #444444        )(
-#4D9375        char rparen
+#B8A965        char
+#C98A7D         
+#C98A7D        rparen
 #444444        )
 #C98A7D        , and 
 #C98A7D77      "
@@ -449,7 +463,7 @@
 #DBD7CACC              
 #444444        }
 #DBD7CACC              
-#4D9375        print
+#B8A965        print
 #DBD7CACC       
 #C98A7D77      ""
 #DBD7CACC            
@@ -464,40 +478,42 @@
 #DBD7CACC       
 #BD976A        week_num
 #DBD7CACC       
-#4D9375        =
+#CB7676        =
 #DBD7CACC       
 #444444        ((
-#4D9375        seq date
+#B8A965        seq date
 #DBD7CACC       
-#4D9375        -
+#444444        -
 #BD976A        b
 #DBD7CACC       
 #C98A7D77      '
 #C98A7D        2019-08-23
 #C98A7D77      '
 #DBD7CACC       
-#4D9375        -
+#444444        -
 #BD976A        n
 #DBD7CACC       
 #4C9A91        7
 #DBD7CACC       
 #4D9375        |
 #DBD7CACC       
-#4D9375        length
+#B8A965        length
 #444444        )
 #DBD7CACC       
-#4D9375        -
+#CB7676        -
 #DBD7CACC       
 #4C9A91        1
 #444444        )
-#4D9375        print
+#B8A965        print
 #DBD7CACC       
 #C98A7D77      $"
 #C98A7D        # This week in Nushell #
 #444444        (
 #C98A7D        $week_num
 #444444        )(
-#4D9375        char nl
+#B8A965        char
+#C98A7D         
+#C98A7D        nl
 #444444        )
 #C98A7D77      "
 #4D9375        if
@@ -507,34 +523,34 @@
 #DBD7CACC       
 #4D9375        |
 #DBD7CACC       
-#4D9375        select
+#B8A965        select
 #DBD7CACC       
 #C98A7D        GITHUB_USERNAME
 #DBD7CACC       
 #4D9375        |
 #DBD7CACC       
-#4D9375        is-empty
+#B8A965        is-empty
 #444444        )
 #DBD7CACC       
-#4D9375        or
+#CB7676        or
 #DBD7CACC       
 #444444        (
 #C99076        $env
 #DBD7CACC       
 #4D9375        |
 #DBD7CACC       
-#4D9375        select
+#B8A965        select
 #DBD7CACC       
 #C98A7D        GITHUB_PASSWORD
 #DBD7CACC       
 #4D9375        |
 #DBD7CACC       
-#4D9375        is-empty
+#B8A965        is-empty
 #444444        )
 #DBD7CACC       
 #444444        {
 #DBD7CACC        
-#4D9375        print
+#B8A965        print
 #DBD7CACC       
 #C98A7D77      '
 #C98A7D        Please set GITHUB_USERNAME and GITHUB_PASSWORD in $env to use this script
@@ -545,6 +561,6 @@
 #DBD7CACC       
 #444444        {
 #DBD7CACC        
-#5DA994        query-week-span
+#80A665        query-week-span
 #444444        }
 #758575DD      # From https://github.com/nushell/nu_scripts/blob/main/make_release/this_week_in_nu_weekly.nu

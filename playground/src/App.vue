@@ -97,7 +97,9 @@ async function run(fetchInput = true) {
         themeObject,
       ],
       langs: await Promise.all(Array.from(langs.values())),
-      engine: engine.value === 'js' ? jsEngine.value : wasmEngine,
+      engine: engine.value === 'js'
+        ? jsEngine.value
+        : wasmEngine,
     })
 
     highlight()
@@ -170,14 +172,21 @@ function share() {
 }
 
 watch(
-  [theme, grammar, engine, engineJsForgiving],
+  [
+    theme,
+    grammar,
+    engine,
+    engineJsForgiving,
+  ],
   (n, o) => {
     params.theme = theme.value
     params.grammar = grammar.value
     const grammarChanged = o[1] !== n[1]
     const isFirstTime = !o[0]
     // Fetch example when grammar changes, or the first load without params
-    run(isFirstTime ? !input.value : grammarChanged)
+    run(isFirstTime
+      ? !input.value
+      : grammarChanged)
   },
   { immediate: true },
 )

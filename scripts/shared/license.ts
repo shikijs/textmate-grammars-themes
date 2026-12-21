@@ -107,7 +107,9 @@ The following files/folders contain third party software:
 
   const limit = pLimit(25)
   await Promise.all(
-    [...licenses.keys()].map(url => limit(async () => {
+    [
+      ...licenses.keys(),
+    ].map(url => limit(async () => {
       console.log(badge + c.yellow(` fetching ${url}`))
       const content = await getLicenseContent(url)
       licenses.get(url)!.content = content
