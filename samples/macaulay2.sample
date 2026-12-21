@@ -1,0 +1,65 @@
+newPackage("Example",
+    Version => "0.1",
+    Headline => "an example package",
+    Authors => {{Name => "Jane Doe", Email => "jdoe@example.com"}},
+    PackageExports => {"Elimination"})
+
+export {"double", "Scale"}
+
+-* A block comment,
+   spanning lines. *-
+
+double = method(Options => {Scale => 2})
+double ZZ := opts -> n -> opts.Scale * n
+
+-- Numbers, strings, and rings
+h = 0x1F + 0o17 + 0b1011 + 3.14159 + 1.5e-3 + 1.0p100e10
+s = "a string with \"escapes\" and a -- that is not a comment"
+t = ///a raw string, where "quotes" and \ are literal///
+k = ZZ/101
+R = k[x_0..x_3, MonomialOrder => Lex]
+I := ideal(x_0^2 - x_1, x_1^3 - x_2^2)
+M = matrix {{x_0, x_1}, {x_2, x_3}} ** id_(R^2)
+gens gb I
+
+-- Control flow
+for i from 1 to 10 when i < 5 list i^2
+while n > 0 do n = n // 2
+if n === 0 then "zero" else if n =!= 1 then "other" else "one"
+scan(3, i -> if odd i then continue else break)
+m = new MutableHashTable from {"key" => 1}
+
+beginDocumentation()
+
+doc ///
+  Key
+    double
+    (double, ZZ)
+    [double, Scale]
+  Headline
+    double an integer
+  Usage
+    m = double n
+  Inputs
+    n:ZZ -- the number to double
+    Scale => ZZ -- what to multiply by
+  Outputs
+    m:ZZ
+      twice {\tt n}
+  Description
+    Text
+      {\em Doubling} is multiplication by $2$. See @TO "Macaulay2Doc :: ZZ"@.
+    Example
+      double(3, Scale => 3)
+  SeeAlso
+    (symbol *, ZZ, ZZ)
+///
+
+TEST ///
+  assert(double 2 == 4)
+  assert(double(2, Scale => 3) === 6)
+///
+
+end--
+
+-- Adapted from https://github.com/Macaulay2/language-macaulay2/tree/master/test/samples
