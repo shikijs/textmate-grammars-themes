@@ -3,10 +3,34 @@
   "displayName": "MoonBit",
   "fileTypes": [
     "mbt",
+    "mbti",
     "mbtx"
   ],
   "name": "moonbit",
   "patterns": [
+    {
+      "begin": "\\A---[ \\t]*$",
+      "captures": {
+        "0": {
+          "name": "punctuation.definition.frontmatter.moonbit"
+        }
+      },
+      "end": "^---[ \\t]*$",
+      "name": "meta.frontmatter.moonbit",
+      "patterns": [
+        {
+          "match": "\\*",
+          "name": "keyword.operator.import-all.moonbit"
+        },
+        {
+          "include": "source.moonbit.config"
+        }
+      ]
+    },
+    {
+      "match": "^\\s*package\\b(?=\\s*\")",
+      "name": "keyword.moonbit"
+    },
     {
       "include": "#strings"
     },
@@ -173,6 +197,31 @@
     "functions": {
       "patterns": [
         {
+          "begin": "\\b(fn)\\s*\\[",
+          "beginCaptures": {
+            "1": {
+              "name": "keyword.moonbit"
+            }
+          },
+          "end": "\\]\\s*(?:([A-Z][A-Za-z0-9_]*)::)?([a-z_][A-Za-z0-9_]*)?",
+          "endCaptures": {
+            "1": {
+              "name": "entity.name.type.moonbit"
+            },
+            "2": {
+              "name": "entity.name.function.moonbit"
+            }
+          },
+          "patterns": [
+            {
+              "include": "#type-parameter-brackets"
+            },
+            {
+              "include": "$self"
+            }
+          ]
+        },
+        {
           "captures": {
             "1": {
               "name": "keyword.moonbit"
@@ -197,7 +246,7 @@
               "name": "punctuation.brackets.round.moonbit"
             }
           },
-          "comment": "function/method calls, chaining",
+          "comment": "Function and method calls, including legacy f!(...), f?(...), and f!!(...) spellings.",
           "end": "\\)",
           "endCaptures": {
             "0": {
@@ -288,10 +337,12 @@
           "name": "keyword.control.moonbit.async"
         },
         {
-          "match": "\\b(guard|if|while|break|continue|return|try|catch|except|raise|noraise|nocancel|nobreak|match|lexmatch|lexscan|using|else|as|in|is|loop|for|async|defer|errdefer)\\b",
+          "comment": "Keep highlighting functional loop syntax for older source.",
+          "match": "\\b(guard|if|while|break|continue|return|try|catch|raise|noraise|nocancel|nobreak|match|lexmatch|lexscan|using|else|as|in|is|loop|for|async|defer|errdefer)\\b",
           "name": "keyword.control.moonbit"
         },
         {
+          "comment": "Keep type! and trailing derive for older source. FIXME: Give reserved spellings such as recur a consistent scope distinct from active keywords.",
           "match": "\\b(type!|(type|let|const|enum|extenum|struct|import|trait|derive|test|impl|with|recur|suberror|letrec|and|where|declare)\\b)",
           "name": "keyword.moonbit"
         },
@@ -308,20 +359,24 @@
           "name": "storage.type.function.arrow.moonbit"
         },
         {
-          "match": "=",
-          "name": "keyword.operator.assignment.moonbit"
-        },
-        {
           "match": "\\|>",
           "name": "keyword.operator.other.moonbit"
         },
         {
-          "match": "(===|==|!=|>=|<=|(?<!-)(?<!\\|)>(?!>)|<(?!<))",
+          "match": "(==|!=|>=|<=|(?<!-)(?<!\\|)>(?!>)|<(?!<))",
           "name": "keyword.operator.comparison.moonbit"
         },
         {
-          "match": "(\\bnot\\b|&&|\\|\\|)",
+          "match": "=",
+          "name": "keyword.operator.assignment.moonbit"
+        },
+        {
+          "match": "(!|&&|\\|\\|)",
           "name": "keyword.operator.logical.moonbit"
+        },
+        {
+          "match": "\\[\\||\\|\\]",
+          "name": "punctuation.brackets.iterator.moonbit"
         },
         {
           "match": "(\\|(?!\\|)(?!>)|&(?!&)|\\^|<<|>>)",
@@ -382,6 +437,33 @@
           ]
         },
         {
+          "begin": "\\breb?\"",
+          "end": "\"|$",
+          "name": "string.regexp.moonbit",
+          "patterns": [
+            {
+              "include": "#interpolation"
+            },
+            {
+              "match": "\\\\.",
+              "name": "constant.character.escape.moonbit"
+            }
+          ]
+        },
+        {
+          "begin": "\\bb\"",
+          "end": "\"|$",
+          "name": "string.quoted.double.bytes.moonbit",
+          "patterns": [
+            {
+              "include": "#escape"
+            },
+            {
+              "include": "#interpolation"
+            }
+          ]
+        },
+        {
           "begin": "\"",
           "end": "\"",
           "name": "string.quoted.double.moonbit",
@@ -401,6 +483,18 @@
         {
           "match": "\\b(Eq|Compare|Hash|Show|Default|ToJson|FromJson)\\b",
           "name": "support.class.moonbit"
+        }
+      ]
+    },
+    "type-parameter-brackets": {
+      "begin": "\\[",
+      "end": "\\]",
+      "patterns": [
+        {
+          "include": "#type-parameter-brackets"
+        },
+        {
+          "include": "$self"
         }
       ]
     },

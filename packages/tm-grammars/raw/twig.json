@@ -228,7 +228,7 @@
       "include": "#embedded-code"
     },
     {
-      "begin": "(?:^\\s+)?(<)((?i:style))\\b(?![^>]*/>)",
+      "begin": "(?:^\\s+)?(<)((?i:style|mj-style))\\b(?![^>]*/>)",
       "captures": {
         "1": {
           "name": "punctuation.definition.tag.html"
@@ -240,7 +240,7 @@
           "name": "punctuation.definition.tag.html"
         }
       },
-      "end": "(</)((?i:style))(>)(?:\\s*\\n)?",
+      "end": "(</)((?i:style|mj-style))(>)(?:\\s*\\n)?",
       "name": "source.css.embedded.html",
       "patterns": [
         {
@@ -253,7 +253,7 @@
               "name": "punctuation.definition.tag.html"
             }
           },
-          "end": "(?=</(?i:style))",
+          "end": "(?=</(?i:style|mj-style))",
           "patterns": [
             {
               "include": "#embedded-code"
@@ -1039,7 +1039,7 @@
           "name": "support.function.twig"
         }
       },
-      "match": "(?<=is\\s)(?:(not)\\s+)?(defined|empty|even|iterable|odd|null|same\\s+as)"
+      "match": "(?<=[^a-zA-Z0-9_\\x{7f}-\\x{ff}.$]is\\s|[^a-zA-Z0-9_\\x{7f}-\\x{ff}.$]is\\snot\\s)(?:(not)\\s+)?(same\\s+as|divisible\\s+by|has\\s+(?:every|some)|[a-zA-Z_\\x{7f}-\\x{ff}][a-zA-Z0-9_\\x{7f}-\\x{ff}]*)"
     },
     "twig-functions-warg": {
       "begin": "(?<=[\\s\\(\\[\\{:,])(attribute|block|constant|cycle|date|divisible by|dump|include|max|min|parent|random|range|same as|source|template_from_string)(\\()",

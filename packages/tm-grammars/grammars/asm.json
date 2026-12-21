@@ -236,7 +236,13 @@
           "include": "#mnemonics-sha"
         },
         {
+          "include": "#mnemonics-sha512"
+        },
+        {
           "include": "#mnemonics-avx512"
+        },
+        {
+          "include": "#mnemonics-avx10"
         },
         {
           "include": "#mnemonics-system"
@@ -270,6 +276,9 @@
         },
         {
           "include": "#mnemonics-speculation"
+        },
+        {
+          "include": "#mnemonics-apx"
         },
         {
           "include": "#mnemonics-intel-manual-listing"
@@ -319,8 +328,28 @@
     "mnemonics-amx": {
       "patterns": [
         {
-          "match": "(?i)\\b((ld|st)tilecfg|tdpb(f16ps|[su]{2}d)|tile(loadd(t1)?|release|stored|zero))\\b",
+          "match": "(?i)\\b((ld|st)tilecfg|tdp(b(f16ps|[su]{2}d)|fp16ps)|tcmm(rl|im)fp16ps|tile(loadd(t1)?|release|stored|zero))\\b",
           "name": "keyword.operator.word.mnemonic.amx"
+        }
+      ]
+    },
+    "mnemonics-apx": {
+      "patterns": [
+        {
+          "match": "(?i)\\b(c(cmp|test)(n?[bl]e?|[ft]|n?[osz]))\\b",
+          "name": "keyword.operator.word.mnemonic.apx.ccmp_test"
+        },
+        {
+          "match": "(?i)\\b(cfcmovn?([bl]e?|[opsz]))\\b",
+          "name": "keyword.operator.word.mnemonic.apx.cfcmov"
+        },
+        {
+          "match": "(?i)\\b(cmpn?([bl]e?|[opsz])xadd)\\b",
+          "name": "keyword.operator.word.mnemonic.apx.cmpxadd"
+        },
+        {
+          "match": "(?i)\\b(jmpabs|(p(?:ush|op))2p?)\\b",
+          "name": "keyword.operator.word.mnemonic.apx.other"
         }
       ]
     },
@@ -417,6 +446,46 @@
         {
           "match": "(?i)\\b(vf(?:n?m((add|sub)(132|213|231)[ps][ds])|m((addsub|subadd)(132|213|231)p[ds])))\\b",
           "name": "keyword.operator.word.mnemonic.fma"
+        }
+      ]
+    },
+    "mnemonics-avx10": {
+      "patterns": [
+        {
+          "match": "(?i)\\b(v(?:b(cstne(bf16|sh)2ps)|cvtne([eo])?(bf16|ph)2ps))\\b",
+          "name": "keyword.operator.word.mnemonic.avx10.ne-convert"
+        },
+        {
+          "match": "(?i)\\bv(add|div|max|min|mul|sub)bf16\\b",
+          "name": "keyword.operator.word.mnemonic.avx10.bf16.arithmetic"
+        },
+        {
+          "match": "(?i)\\bv(cmp|comis|fpclass|get(exp|mant)|rcp|reduce|rndscale|rsqrt|scalef|sqrt)bf16\\b",
+          "name": "keyword.operator.word.mnemonic.avx10.bf16.misc"
+        },
+        {
+          "match": "(?i)\\bvf(n?m(add|sub))(132|213|231)bf16\\b",
+          "name": "keyword.operator.word.mnemonic.avx10.bf16.fma"
+        },
+        {
+          "match": "(?i)\\bvminmax([ps][dhs]|bf16)\\b",
+          "name": "keyword.operator.word.mnemonic.avx10.minmax"
+        },
+        {
+          "match": "(?i)\\bvu?comxs[dhs]\\b",
+          "name": "keyword.operator.word.mnemonic.avx10.compare"
+        },
+        {
+          "match": "(?:(?i)\\bvcvt(2|bias)?ph2([bh])f8s?|\\bvcvthf82ph|\\bvcvt2ps2phx)\\b",
+          "name": "keyword.operator.word.mnemonic.avx10.fp8-convert"
+        },
+        {
+          "match": "(?i)\\bvcvt(t?(bf16|ph|ps)2i(u)?bs|tp[ds]2u?([dq]q)s|ts[ds]2u?sis)\\b",
+          "name": "keyword.operator.word.mnemonic.avx10.sat-convert"
+        },
+        {
+          "match": "(?i)\\bvdpphps\\b",
+          "name": "keyword.operator.word.mnemonic.avx10.vnni"
         }
       ]
     },
@@ -692,27 +761,68 @@
     "mnemonics-future-intel": {
       "patterns": [
         {
-          "include": "#mnemonics-future-intel-apx"
+          "include": "#mnemonics-future-intel-rao"
+        },
+        {
+          "include": "#mnemonics-future-intel-movrs"
+        },
+        {
+          "include": "#mnemonics-future-intel-amx"
+        },
+        {
+          "include": "#mnemonics-future-intel-avx10"
         }
       ]
     },
-    "mnemonics-future-intel-apx": {
+    "mnemonics-future-intel-amx": {
       "patterns": [
         {
-          "match": "(?i)\\b(c(cmp|test)(n?[bl]e?|[ft]|n?[osz]))\\b",
-          "name": "keyword.operator.word.mnemonic.apx.ccmp_test"
+          "match": "(?i)\\b(t(?:cvtrow(d2ps|ps2(bf16|ph)[hl])|dp([bh]|bh|hb)f8ps|ileloaddrs(t1)?|ilemovrow))\\b",
+          "name": "keyword.operator.word.mnemonic.future.amx"
+        }
+      ]
+    },
+    "mnemonics-future-intel-avx10": {
+      "patterns": [
+        {
+          "match": "(?i)\\bvcvt((bias|ro)?ps2([bh])f8s?|([bh])f82(ps|bf16|bf4s|([bh])f6s)|([bh])f62hf8|bf42hf8|(2|bias)?(ph|bf16)2(([bhu])f8s?|bf4s|([su])ns))\\b",
+          "name": "keyword.operator.word.mnemonic.future.avx10.convert"
         },
         {
-          "match": "(?i)\\b(cfcmovn?([bl]e?|[opsz]))\\b",
-          "name": "keyword.operator.word.mnemonic.apx.cfcmov"
+          "match": "(?i)\\b(v(?:unpackb|pmovssdb))\\b",
+          "name": "keyword.operator.word.mnemonic.future.avx10.mov"
         },
         {
-          "match": "(?i)\\b(cmpn?([bl]e?|[opsz])xadd)\\b",
-          "name": "keyword.operator.word.mnemonic.apx.cmpxadd"
+          "match": "(?i)\\bvpinterleave[hl][bw]\\b",
+          "name": "keyword.operator.word.mnemonic.future.avx10.shuffle"
         },
         {
-          "match": "(?i)\\b(jmpabs|(p(?:ush|op))2p?)\\b",
-          "name": "keyword.operator.word.mnemonic.apx.other"
+          "match": "(?i)\\bvbmacxor16x16x16\\b",
+          "name": "keyword.operator.word.mnemonic.future.avx10.bmm"
+        },
+        {
+          "match": "(?i)\\btop(1p[ds]|2phps|4mxb(ss|su|us|uu)ps|8fmx(n(ss|su|us|uu)|bf4)ps)\\b",
+          "name": "keyword.operator.word.mnemonic.future.ace.outer-product"
+        }
+      ]
+    },
+    "mnemonics-future-intel-movrs": {
+      "patterns": [
+        {
+          "match": "(?i)\\b((v?movrs[bdqw]?|prefetchrst2))\\b",
+          "name": "keyword.operator.word.mnemonic.future.movrs"
+        }
+      ]
+    },
+    "mnemonics-future-intel-rao": {
+      "patterns": [
+        {
+          "match": "(?i)\\b(a(add|and|or|xor))\\b",
+          "name": "keyword.operator.word.mnemonic.future.rao"
+        },
+        {
+          "match": "(?i)\\b(vpmldsabflydq)\\b",
+          "name": "keyword.operator.word.mnemonic.future.pqc"
         }
       ]
     },
@@ -799,7 +909,7 @@
     "mnemonics-intel-isa-keylocker": {
       "patterns": [
         {
-          "match": "(?i)\\b(aes(enc|dec)(wide)?(128|256)kl|encodekey(128|256)|loadiwkey)\\b",
+          "match": "(?i)\\b(aes(enc|dec)(wide)?(128|256)kl|encodekey(128|256)|loadiwkey|pbndkb)\\b",
           "name": "keyword.operator.word.mnemonic.keylocker"
         }
       ]
@@ -891,7 +1001,7 @@
           "name": "keyword.operator.word.mnemonic.other.vpc"
         },
         {
-          "match": "(?i)\\bvp(dp(bu|ws)sds?)\\b",
+          "match": "(?i)\\bvp((dp[bw][su][su]ds?))\\b",
           "name": "keyword.operator.word.mnemonic.other.vpd"
         },
         {
@@ -1042,11 +1152,11 @@
           "name": "support.constant.sgx1.user"
         },
         {
-          "match": "(?i)\\be(aug|mod(pr|t))\\b",
+          "match": "(?i)\\be(aug|deccssa|mod(pr|t)|updatesvn)\\b",
           "name": "support.constant.sgx2.supervisor"
         },
         {
-          "match": "(?i)\\be(accept(copy)?|modpe)\\b",
+          "match": "(?i)\\be(accept(copy)?|modpe|verifyreport2)\\b",
           "name": "support.constant.sgx2.user"
         }
       ]
@@ -1056,6 +1166,14 @@
         {
           "match": "(?i)\\b(sha(1rnds4|256rnds2|1nexte|(1|256)msg[12]))\\b",
           "name": "keyword.operator.word.mnemonic.sha"
+        }
+      ]
+    },
+    "mnemonics-sha512": {
+      "patterns": [
+        {
+          "match": "(?i)\\b(v((s(?:ha512|m3))(msg[12]|rnds2)|sm4(key4|rnds4)))\\b",
+          "name": "keyword.operator.word.mnemonic.sha512"
         }
       ]
     },
@@ -1118,7 +1236,7 @@
           "name": "keyword.operator.word.mnemonic.sse.cacheability-control"
         },
         {
-          "match": "(?i)\\b(prefetch(nta|t[012]|w(t1)?))\\b",
+          "match": "(?i)\\b(prefetch(nta|t[012]|w(t1)?|it[01]))\\b",
           "name": "keyword.operator.word.mnemonic.sse.prefetch"
         }
       ]
@@ -1230,8 +1348,16 @@
           "name": "keyword.operator.word.mnemonic.supplemental.amd.general-purpose"
         },
         {
-          "match": "(?i)\\b(clgi|int3|invlpga|iretw|skinit|stgi|vm(load|mcall|run|save)|monitorx|mwaitx)\\b",
+          "match": "(?i)\\b(clgi|int3|invlpga|iretw|skinit|stgi|vm(load|mcall|run|save)|monitorx|mwaitx|invlpgb|tlbsync|vmgexit)\\b",
           "name": "keyword.operator.word.mnemonic.supplemental.amd.system"
+        },
+        {
+          "match": "(?i)\\b(psmash|pvalidate|rmp(adjust|chkd|opt|query|read|update))\\b",
+          "name": "keyword.operator.word.mnemonic.supplemental.amd.sev-snp"
+        },
+        {
+          "match": "(?i)\\b(vb(?:itrev|macor16x16x16))\\b",
+          "name": "keyword.operator.word.mnemonic.supplemental.amd.avx512"
         },
         {
           "match": "(?i)\\b([ls]lwpcb|lwp(ins|val))\\b",
@@ -1242,7 +1368,7 @@
           "name": "keyword.operator.word.mnemonic.supplemental.amd.memory-management"
         },
         {
-          "match": "(?i)\\b(prefetch|clzero)\\b",
+          "match": "(?i)\\b(mcommit|prefetch|clzero)\\b",
           "name": "keyword.operator.word.mnemonic.supplemental.amd.cache-management"
         },
         {
@@ -1302,11 +1428,11 @@
     "mnemonics-system": {
       "patterns": [
         {
-          "match": "(?i)\\b((cl|st)ac|[ls]([gil]dt|tr|msw)|clts|arpl|lar|lsl|ver[rw]|inv(d|lpg|pcid)|wbinvd)\\b",
+          "match": "(?i)\\b((cl|st)ac|[ls]([gil]dt|tr|msw)|clts|arpl|lar|lsl|ver[rw]|inv(d|lpg|pcid)|wbinvd|lkgs)\\b",
           "name": "keyword.operator.word.mnemonic.system"
         },
         {
-          "match": "(?i)\\b(lock|hlt|rsm|(rd|wr)(msr|pkru|[fg]sbase)|rd(pmc|tscp?)|sys(e(?:nter|xit)))\\b",
+          "match": "(?i)\\b(lock|hlt|rsm|(rdmsr(list)?|wrmsr(ns|list)?|urdmsr|uwrmsr)|(rd|wr)(pkru|[fg]sbase)|rd(pru|pmc|tscp?)|sys(e(?:nter|xit)))\\b",
           "name": "keyword.operator.word.mnemonic.system"
         },
         {
@@ -1326,7 +1452,7 @@
     "mnemonics-uirq": {
       "patterns": [
         {
-          "match": "(?i)\\b((cl|st|test)ui|senduipi|uiret)\\b",
+          "match": "(?i)\\b((cl|st|test)ui|senduipi|uiret|eret[su])\\b",
           "name": "keyword.operator.word.mnemonic.uirq"
         }
       ]
@@ -1334,7 +1460,7 @@
     "mnemonics-undocumented": {
       "patterns": [
         {
-          "match": "(?i)\\b(ret[fn]|icebp|int1|int03|smi|ud1)\\b",
+          "match": "(?i)\\b(ret[fn]|icebp|int1|int03|smi|ud1|salc)\\b",
           "name": "keyword.operator.word.mnemonic.undocumented"
         }
       ]
@@ -1342,7 +1468,7 @@
     "mnemonics-vmx": {
       "patterns": [
         {
-          "match": "(?i)\\b(vm(ptr(ld|st)|clear|read|write|launch|resume|xo(ff|n)|call|func)|inv(ept|vpid))\\b",
+          "match": "(?i)\\b(vm(ptr(ld|st)|clear|read|write|launch|resume|xo(ff|n)|call|func)|inv(ept|vpid)|seamcall|tdcall)\\b",
           "name": "keyword.operator.word.mnemonic.vmx"
         }
       ]
@@ -1497,12 +1623,20 @@
           "name": "constant.language.register.mmx.asm.x86_64"
         },
         {
-          "match": "(?i)\\b(?:[xy]mm(?:[0-9]|1[0-5])|mxcsr)\\b",
+          "match": "(?i)\\b(?:[xy]mm(?:[0-9]|1[0-9]|2[0-9]|3[01])|mxcsr)\\b",
           "name": "constant.language.register.sse_avx.asm.x86_64"
         },
         {
           "match": "(?i)\\bzmm(?:[12]?[0-9]|30|31)\\b",
           "name": "constant.language.register.avx512.asm.x86_64"
+        },
+        {
+          "match": "(?i)\\bk[0-7]\\b",
+          "name": "constant.language.register.avx512.opmask.asm.x86_64"
+        },
+        {
+          "match": "(?i)\\btmm[0-7]\\b",
+          "name": "constant.language.register.amx.asm.x86_64"
         },
         {
           "match": "(?i)\\bbnd(?:[0-3]|cfg[su]|status)\\b",
@@ -1523,10 +1657,6 @@
         {
           "match": "(?i)\\b(?:db[0-367]|t[67]|tr[3-7]|st)\\b",
           "name": "invalid.deprecated.constant.language.register.asm.x86_64"
-        },
-        {
-          "match": "(?i)\\b[xy]mm(?:1[6-9]|2[0-9]|3[01])\\b",
-          "name": "constant.language.register.general-purpose.alias.asm.x86_64"
         }
       ]
     },

@@ -31,7 +31,10 @@ export async function run() {
   const oldMeta = process.argv.includes('--force')
     ? []
     : await import('../../packages/tm-grammars/index.js')
-        .then(m => [...m.grammars, ...m.injections])
+        .then(m => [
+          ...m.grammars,
+          ...m.injections,
+        ])
         .catch(() => [] as GrammarInfo[])
 
   let changed = false
@@ -173,16 +176,38 @@ export async function generateREADME(resolved: GrammarInfo[]) {
 
   function createTable(items: GrammarInfo[]) {
     return [
-      formatTableRow(['Name', 'Alias', 'Source', 'License', 'Sponsor', 'Deps On', 'File Size']),
-      formatTableRow(['----', '-----', '------', '-------', '-------', '-------', '---------']),
+      formatTableRow([
+        'Name',
+        'Alias',
+        'Source',
+        'License',
+        'Sponsor',
+        'Deps On',
+        'File Size',
+      ]),
+      formatTableRow([
+        '----',
+        '-----',
+        '------',
+        '-------',
+        '-------',
+        '-------',
+        '---------',
+      ]),
       ...items.map(info =>
         formatTableRow([
           `\`${info.name}\``,
           info.aliases?.map(i => `\`${i}\``).join(' ') || '',
-          (typeof info.source === 'string' ? `[${[parseGitHubUrl(info.source).repo]}](${info.source})` : '-'),
-          info.licenseUrl ? `[${info.license}](${info.licenseUrl})` : '',
+          (typeof info.source === 'string'
+            ? `[${[parseGitHubUrl(info.source).repo]}](${info.source})`
+            : '-'),
+          info.licenseUrl
+            ? `[${info.license}](${info.licenseUrl})`
+            : '',
           (info.funding ?? [])
-            .map(({ name, handle, url }) => `[${name}${handle ? `: **${handle}**` : ''}](${url})`)
+            .map(({ name, handle, url }) => `[${name}${handle
+              ? `: **${handle}**`
+              : ''}](${url})`)
             .join(' '),
           info.embedded?.map(i => `\`${i}\``).join(' ') || '',
           fileSizeToHuman(info.byteSize),

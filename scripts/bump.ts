@@ -1,18 +1,28 @@
 import fs from 'node:fs/promises'
 import process from 'node:process'
 import semver from 'semver'
-import Git from 'simple-git'
+import { simpleGit } from 'simple-git'
 
-const git = Git()
+const git = simpleGit()
 
 await git.add(['.'])
 
 const result = await git.status()
 
 const currentSHA = (await git.log(['-n', '1', '--pretty=format:%h'])).latest?.hash
-const lastReleaseSHA = (await git.log(['-n', '1', '--pretty=format:%h', '--grep', 'ci skip'])).latest?.hash
-const diff = lastReleaseSHA ? (await git.diffSummary([lastReleaseSHA!, 'HEAD'])) : undefined
-const createdDiffRaw = lastReleaseSHA ? await git.diff([lastReleaseSHA, 'HEAD', '--summary']) : ''
+const lastReleaseSHA = (await git.log([
+  '-n',
+  '1',
+  '--pretty=format:%h',
+  '--grep',
+  'ci skip',
+])).latest?.hash
+const diff = lastReleaseSHA
+  ? (await git.diffSummary([lastReleaseSHA!, 'HEAD']))
+  : undefined
+const createdDiffRaw = lastReleaseSHA
+  ? await git.diff([lastReleaseSHA, 'HEAD', '--summary'])
+  : ''
 
 const filesCreated = Array.from(createdDiffRaw.match(/create mode \d+ (.+)/g) || []).map(i => i.replace(/create mode \d+ /, '')).filter(Boolean)
 
@@ -71,7 +81,9 @@ if ((grammarsChanged.length || themesChanged.length)) {
         ...grammarsChanged.length
           ? [
               '## Grammar Changes',
-              ...grammarsChanged.map(i => `- [${i}](https://github.com/shikijs/textmate-grammars-themes/blob/${currentSHA}/${i}) ${filesCreated.includes(i) ? '🆕' : ''}`),
+              ...grammarsChanged.map(i => `- [${i}](https://github.com/shikijs/textmate-grammars-themes/blob/${currentSHA}/${i}) ${filesCreated.includes(i)
+                ? '🆕'
+                : ''}`),
               '',
               `🚀 Released as \`v${grammarsVersion}\``,
             ]
@@ -80,7 +92,9 @@ if ((grammarsChanged.length || themesChanged.length)) {
         ...themesChanged.length
           ? [
               '## Theme Changes',
-              ...themesChanged.map(i => `- [${i}](https://github.com/shikijs/textmate-grammars-themes/blob/${currentSHA}/${i}) ${filesCreated.includes(i) ? '🆕' : ''}`),
+              ...themesChanged.map(i => `- [${i}](https://github.com/shikijs/textmate-grammars-themes/blob/${currentSHA}/${i}) ${filesCreated.includes(i)
+                ? '🆕'
+                : ''}`),
               '',
               `🚀 Released as \`v${themesVersion}\``,
             ]
