@@ -1388,6 +1388,14 @@ export const sourcesCommunity: GrammarSource[] = [
     source: 'https://github.com/mshr-h/vscode-verilog-hdl-support/blob/main/syntaxes/verilog.tmLanguage.json',
   },
   {
+    name: 'verse',
+    displayName: 'Verse',
+    source: 'https://github.com/simnJS/verse-grammar/blob/main/grammars/verse.tmLanguage.json',
+    categories: ['general'],
+    license: 'MIT',
+    licenseUrl: 'https://raw.githubusercontent.com/simnJS/verse-grammar/main/LICENSE',
+  },
+  {
     name: 'veryl',
     displayName: 'Veryl',
     source: 'https://github.com/veryl-lang/veryl/blob/master/support/vscode/syntaxes/veryl.tmLanguage.json',

@@ -11,7 +11,10 @@ import theme from '../packages/tm-themes/themes/vitesse-black.json'
 
 const sampleDir = fileURLToPath(new URL('../samples', import.meta.url))
 
-const JS_ENGINE_EXPECT_FAIL: string[] = []
+const JS_ENGINE_EXPECT_FAIL: string[] = [
+  // 3 overlapping-recursion rules in simnJS/verse-grammar are unsupported by the JS regex engine.
+  'verse',
+]
 
 const JS_ENGINE_INDEPENDENT_SNAPSHOT: string[] = [
   // Constructor and record-field signature types differ between the engines.
