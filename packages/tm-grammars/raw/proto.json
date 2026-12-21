@@ -1,8 +1,6 @@
 {
-  "displayName": "Protocol Buffer 3",
-  "fileTypes": [
-    "proto"
-  ],
+  "$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
+  "displayName": "Protocol Buffers",
   "name": "proto",
   "patterns": [
     {
@@ -12,13 +10,16 @@
       "include": "#syntax"
     },
     {
+      "include": "#edition"
+    },
+    {
       "include": "#package"
     },
     {
       "include": "#import"
     },
     {
-      "include": "#optionStmt"
+      "include": "#option"
     },
     {
       "include": "#message"
@@ -28,91 +29,342 @@
     },
     {
       "include": "#service"
+    },
+    {
+      "include": "#extend"
+    },
+    {
+      "include": "#reserved"
+    },
+    {
+      "include": "#extensions"
+    },
+    {
+      "include": "#oneof"
+    },
+    {
+      "include": "#map"
+    },
+    {
+      "include": "#group"
+    },
+    {
+      "include": "#field"
+    },
+    {
+      "include": "#rpc"
+    },
+    {
+      "include": "#strings"
+    },
+    {
+      "include": "#numbers"
+    },
+    {
+      "include": "#constants"
+    },
+    {
+      "include": "#types"
     }
   ],
   "repository": {
-    "comments": {
+    "celExpressionContent": {
       "patterns": [
         {
-          "begin": "/\\*",
-          "end": "\\*/",
-          "name": "comment.block.proto"
+          "match": "\\\\.",
+          "name": "constant.character.escape.proto"
         },
         {
-          "begin": "//",
-          "end": "$\\n?",
-          "name": "comment.line.double-slash.proto"
+          "comment": "CEL this keyword",
+          "match": "\\bthis\\b",
+          "name": "variable.language.this.cel.proto"
+        },
+        {
+          "captures": {
+            "1": {
+              "name": "variable.other.property.cel.proto"
+            }
+          },
+          "comment": "CEL field access after this",
+          "match": "(?<=this\\.)([a-zA-Z_][a-zA-Z0-9_]*)"
+        },
+        {
+          "comment": "CEL built-in functions",
+          "match": "\\b(has|size|exists|all|exists_one|filter|map|type|dyn|int|uint|double|bool|string|bytes|list|timestamp|duration|matches|startsWith|endsWith|contains|getDate|getDayOfMonth|getDayOfWeek|getDayOfYear|getFullYear|getHours|getMilliseconds|getMinutes|getMonth|getSeconds|null_type)\\b",
+          "name": "support.function.cel.proto"
+        },
+        {
+          "comment": "CEL comparison operators",
+          "match": "==|!=|<=|>=|<|>",
+          "name": "keyword.operator.comparison.cel.proto"
+        },
+        {
+          "comment": "CEL logical operators",
+          "match": "\\|\\||&&|!",
+          "name": "keyword.operator.logical.cel.proto"
+        },
+        {
+          "comment": "CEL arithmetic operators",
+          "match": "\\+|-|\\*|/|%",
+          "name": "keyword.operator.arithmetic.cel.proto"
+        },
+        {
+          "comment": "CEL ternary operator",
+          "match": "\\?|:",
+          "name": "keyword.operator.ternary.cel.proto"
+        },
+        {
+          "comment": "CEL membership operator",
+          "match": "\\bin\\b",
+          "name": "keyword.operator.membership.cel.proto"
+        },
+        {
+          "comment": "CEL boolean literals",
+          "match": "\\b(true|false)\\b",
+          "name": "constant.language.boolean.cel.proto"
+        },
+        {
+          "comment": "CEL null literal",
+          "match": "\\bnull\\b",
+          "name": "constant.language.null.cel.proto"
+        },
+        {
+          "comment": "CEL hex integer literals (0x... or 0X...)",
+          "match": "\\b-?0[xX][0-9a-fA-F]+([uU])?\\b",
+          "name": "constant.numeric.hex.cel.proto"
+        },
+        {
+          "comment": "CEL unsigned integer literals (123u or 123U)",
+          "match": "\\b-?\\d+[uU]\\b",
+          "name": "constant.numeric.unsigned.cel.proto"
+        },
+        {
+          "comment": "CEL float literals with exponent",
+          "match": "\\b-?\\d*\\.\\d+([eE][+-]?\\d+)?\\b|\\b-?\\d+[eE][+-]?\\d+\\b",
+          "name": "constant.numeric.float.cel.proto"
+        },
+        {
+          "comment": "CEL integer literals",
+          "match": "\\b-?\\d+\\b",
+          "name": "constant.numeric.integer.cel.proto"
+        },
+        {
+          "comment": "CEL reserved words (cannot be used as identifiers)",
+          "match": "\\b(as|break|const|continue|else|for|function|if|import|let|loop|package|namespace|return|var|void|while)\\b",
+          "name": "keyword.reserved.cel.proto"
+        },
+        {
+          "comment": "CEL list literal brackets",
+          "match": "\\[|\\]",
+          "name": "punctuation.definition.brackets.cel.proto"
+        },
+        {
+          "comment": "CEL map/message literal braces",
+          "match": "\\{|\\}",
+          "name": "punctuation.definition.braces.cel.proto"
+        },
+        {
+          "comment": "CEL identifiers (variables, field names)",
+          "match": "\\b[a-zA-Z_][a-zA-Z0-9_]*\\b",
+          "name": "variable.other.cel.proto"
         }
       ]
     },
-    "constants": {
-      "match": "\\b(true|false|max|[A-Z_]+)\\b",
-      "name": "constant.language.proto"
-    },
-    "enum": {
-      "begin": "(enum)(\\s+)([A-Za-z][A-Za-z0-9_]*)(\\s*)(\\{)?",
-      "beginCaptures": {
-        "1": {
-          "name": "keyword.other.proto"
-        },
-        "3": {
-          "name": "entity.name.class.proto"
-        }
-      },
-      "end": "\\}",
+    "celExpressionString": {
       "patterns": [
         {
-          "include": "#reserved"
-        },
-        {
-          "include": "#optionStmt"
-        },
-        {
-          "include": "#comments"
-        },
-        {
-          "begin": "([A-Za-z][A-Za-z0-9_]*)\\s*(=)\\s*(-?0[xX][0-9a-fA-F]+|-?[0-9]+)",
-          "beginCaptures": {
-            "1": {
-              "name": "variable.other.proto"
-            },
-            "2": {
-              "name": "keyword.operator.assignment.proto"
-            },
-            "3": {
-              "name": "constant.numeric.proto"
-            }
-          },
-          "end": "(;)",
-          "endCaptures": {
-            "1": {
-              "name": "punctuation.terminator.proto"
-            }
-          },
+          "begin": "[rR]\"",
+          "comment": "CEL raw string literal (r\"...\" or R\"...\")",
+          "end": "\"",
+          "name": "string.quoted.double.raw.cel.proto",
           "patterns": [
             {
-              "include": "#fieldOptions"
+              "include": "#celExpressionContent"
+            }
+          ]
+        },
+        {
+          "begin": "\"\"\"",
+          "comment": "CEL triple-quoted string (\"\"\"...\"\"\")",
+          "end": "\"\"\"",
+          "name": "string.quoted.double.triple.cel.proto",
+          "patterns": [
+            {
+              "include": "#celExpressionContent"
+            }
+          ]
+        },
+        {
+          "begin": "'''",
+          "comment": "CEL triple-quoted string ('''...''')",
+          "end": "'''",
+          "name": "string.quoted.single.triple.cel.proto",
+          "patterns": [
+            {
+              "include": "#celExpressionContent"
+            }
+          ]
+        },
+        {
+          "begin": "[bB]\"",
+          "comment": "CEL bytes literal (b\"...\" or B\"...\")",
+          "end": "\"",
+          "name": "string.quoted.double.bytes.cel.proto",
+          "patterns": [
+            {
+              "include": "#celExpressionContent"
+            }
+          ]
+        },
+        {
+          "begin": "\"",
+          "end": "\"",
+          "name": "string.quoted.double.cel.proto",
+          "patterns": [
+            {
+              "include": "#celExpressionContent"
+            }
+          ]
+        },
+        {
+          "begin": "'",
+          "end": "'",
+          "name": "string.quoted.single.cel.proto",
+          "patterns": [
+            {
+              "match": "\\\\.",
+              "name": "constant.character.escape.proto"
             }
           ]
         }
       ]
     },
-    "field": {
-      "begin": "\\s*(optional|repeated|required)?\\s*(\\.?[\\w.]+)\\s+(\\w+)\\s*(=)\\s*(0[xX][0-9a-fA-F]+|[0-9]+)",
-      "beginCaptures": {
+    "celOptionBody": {
+      "patterns": [
+        {
+          "include": "#comments"
+        },
+        {
+          "begin": "\\b(expression)\\s*:\\s*",
+          "beginCaptures": {
+            "1": {
+              "name": "support.type.property-name.cel.proto"
+            }
+          },
+          "comment": "CEL option field with string value containing CEL expression",
+          "end": "(?=\\b(?:id|message|expression)\\s*:|\\})",
+          "patterns": [
+            {
+              "include": "#celExpressionString"
+            }
+          ]
+        },
+        {
+          "captures": {
+            "1": {
+              "name": "support.type.property-name.cel.proto"
+            }
+          },
+          "comment": "CEL option field names",
+          "match": "\\b(id|message)\\s*:"
+        },
+        {
+          "include": "#strings"
+        },
+        {
+          "include": "#numbers"
+        },
+        {
+          "include": "#constants"
+        }
+      ]
+    },
+    "comments": {
+      "patterns": [
+        {
+          "match": "//.*$",
+          "name": "comment.line.double-slash.proto"
+        },
+        {
+          "begin": "/\\*",
+          "end": "\\*/",
+          "name": "comment.block.proto"
+        }
+      ]
+    },
+    "constants": {
+      "match": "\\b(true|false|inf|nan|max)\\b",
+      "name": "constant.language.proto"
+    },
+    "edition": {
+      "captures": {
         "1": {
-          "name": "storage.modifier.proto"
+          "name": "keyword.control.edition.proto"
         },
         "2": {
-          "name": "storage.type.proto"
-        },
-        "3": {
-          "name": "variable.other.proto"
-        },
-        "4": {
           "name": "keyword.operator.assignment.proto"
         },
-        "5": {
+        "3": {
+          "name": "string.quoted.double.proto"
+        },
+        "4": {
+          "name": "punctuation.terminator.proto"
+        }
+      },
+      "match": "\\b(edition)\\s*(=)\\s*(\"[^\"]+\")\\s*(;)"
+    },
+    "enum": {
+      "begin": "\\b(?:(export|local)\\s+)?(enum)\\s+(\\w+)\\s*(\\{)?",
+      "beginCaptures": {
+        "1": {
+          "name": "keyword.control.visibility.proto"
+        },
+        "2": {
+          "name": "keyword.control.enum.proto"
+        },
+        "3": {
+          "name": "entity.name.type.enum.proto"
+        },
+        "4": {
+          "name": "punctuation.definition.block.proto"
+        }
+      },
+      "end": "\\}",
+      "endCaptures": {
+        "0": {
+          "name": "punctuation.definition.block.proto"
+        }
+      },
+      "patterns": [
+        {
+          "include": "#comments"
+        },
+        {
+          "include": "#option"
+        },
+        {
+          "include": "#enumValue"
+        },
+        {
+          "include": "#reserved"
+        },
+        {
+          "comment": "Opening brace on next line",
+          "match": "\\{",
+          "name": "punctuation.definition.block.proto"
+        }
+      ]
+    },
+    "enumValue": {
+      "begin": "\\b([A-Za-z_]\\w*)\\s*(=)\\s*(-?0[xX][0-9a-fA-F]+|-?\\d+)",
+      "beginCaptures": {
+        "1": {
+          "name": "variable.other.enummember.proto"
+        },
+        "2": {
+          "name": "keyword.operator.assignment.proto"
+        },
+        "3": {
           "name": "constant.numeric.proto"
         }
       },
@@ -128,84 +380,490 @@
         }
       ]
     },
-    "fieldOptions": {
-      "begin": "\\[",
-      "end": "\\]",
+    "extend": {
+      "begin": "\\b(extend)\\s+([\\w.]+)\\s*(\\{)?",
+      "beginCaptures": {
+        "1": {
+          "name": "keyword.control.extend.proto"
+        },
+        "2": {
+          "name": "entity.name.type.proto"
+        },
+        "3": {
+          "name": "punctuation.definition.block.proto"
+        }
+      },
+      "end": "\\}",
+      "endCaptures": {
+        "0": {
+          "name": "punctuation.definition.block.proto"
+        }
+      },
       "patterns": [
         {
-          "include": "#constants"
+          "include": "#comments"
         },
         {
-          "include": "#number"
+          "include": "#field"
         },
         {
-          "include": "#string"
-        },
-        {
-          "include": "#subMsgOption"
-        },
-        {
-          "include": "#optionName"
+          "comment": "Opening brace on next line",
+          "match": "\\{",
+          "name": "punctuation.definition.block.proto"
         }
       ]
     },
-    "ident": {
-      "match": "\\.?[A-Za-z][A-Za-z0-9_.]*",
-      "name": "entity.name.class.proto"
+    "extensions": {
+      "captures": {
+        "1": {
+          "name": "keyword.control.extensions.proto"
+        },
+        "2": {
+          "patterns": [
+            {
+              "include": "#numbers"
+            },
+            {
+              "match": "\\bto\\b",
+              "name": "keyword.control.to.proto"
+            },
+            {
+              "match": "\\bmax\\b",
+              "name": "keyword.control.max.proto"
+            }
+          ]
+        }
+      },
+      "match": "\\b(extensions)\\s+(.+);"
+    },
+    "field": {
+      "patterns": [
+        {
+          "begin": "\\b(optional|required|repeated)?\\s*([\\w.]+)\\s+(\\w+)\\s*=\\s*(\\d+)\\s*\\[\\s*(\\([\\w.]+\\)(?:\\.[\\w]+)*)\\s*=\\s*\\{",
+          "beginCaptures": {
+            "1": {
+              "name": "keyword.control.modifier.proto"
+            },
+            "2": {
+              "patterns": [
+                {
+                  "include": "#types"
+                },
+                {
+                  "match": "[\\w.]+",
+                  "name": "entity.name.type.proto"
+                }
+              ]
+            },
+            "3": {
+              "name": "variable.other.field.proto"
+            },
+            "4": {
+              "name": "constant.numeric.proto"
+            },
+            "5": {
+              "name": "variable.other.option.proto"
+            }
+          },
+          "comment": "Field with inline CEL validation option",
+          "end": "\\}\\s*\\]\\s*;",
+          "patterns": [
+            {
+              "include": "#celOptionBody"
+            }
+          ]
+        },
+        {
+          "begin": "\\b(optional|required|repeated)\\s+(\\.?[\\w.]+)\\s+(\\w+)\\s*(=)",
+          "beginCaptures": {
+            "1": {
+              "name": "keyword.control.modifier.proto"
+            },
+            "2": {
+              "patterns": [
+                {
+                  "include": "#types"
+                },
+                {
+                  "match": "\\.?[\\w.]+",
+                  "name": "entity.name.type.proto"
+                }
+              ]
+            },
+            "3": {
+              "name": "variable.other.field.proto"
+            },
+            "4": {
+              "name": "keyword.operator.assignment.proto"
+            }
+          },
+          "comment": "Multi-line field with modifier - matches 'modifier type name =' and continues to semicolon",
+          "end": "(;)",
+          "endCaptures": {
+            "1": {
+              "name": "punctuation.terminator.proto"
+            }
+          },
+          "patterns": [
+            {
+              "include": "#comments"
+            },
+            {
+              "include": "#fieldOptions"
+            },
+            {
+              "comment": "Field number (can appear anywhere before semicolon)",
+              "match": "\\b(0[xX][0-9a-fA-F]+|\\d+)\\b",
+              "name": "constant.numeric.proto"
+            }
+          ]
+        },
+        {
+          "begin": "(\\.\\w[\\w.]*)\\s+(\\w+)\\s*(=)",
+          "beginCaptures": {
+            "1": {
+              "name": "entity.name.type.proto"
+            },
+            "2": {
+              "name": "variable.other.field.proto"
+            },
+            "3": {
+              "name": "keyword.operator.assignment.proto"
+            }
+          },
+          "comment": "Multi-line field without modifier - absolute qualified type (.pkg.Type)",
+          "end": "(;)",
+          "endCaptures": {
+            "1": {
+              "name": "punctuation.terminator.proto"
+            }
+          },
+          "patterns": [
+            {
+              "include": "#comments"
+            },
+            {
+              "include": "#fieldOptions"
+            },
+            {
+              "comment": "Field number (can appear anywhere before semicolon)",
+              "match": "\\b(0[xX][0-9a-fA-F]+|\\d+)\\b",
+              "name": "constant.numeric.proto"
+            }
+          ]
+        },
+        {
+          "begin": "\\b([\\w.]+)\\s+(\\w+)\\s*(=)",
+          "beginCaptures": {
+            "1": {
+              "patterns": [
+                {
+                  "include": "#types"
+                },
+                {
+                  "match": "[\\w.]+",
+                  "name": "entity.name.type.proto"
+                }
+              ]
+            },
+            "2": {
+              "name": "variable.other.field.proto"
+            },
+            "3": {
+              "name": "keyword.operator.assignment.proto"
+            }
+          },
+          "comment": "Multi-line field without modifier - supports whitespace/newlines between tokens",
+          "end": "(;)",
+          "endCaptures": {
+            "1": {
+              "name": "punctuation.terminator.proto"
+            }
+          },
+          "patterns": [
+            {
+              "include": "#comments"
+            },
+            {
+              "include": "#fieldOptions"
+            },
+            {
+              "comment": "Field number (can appear anywhere before semicolon)",
+              "match": "\\b(0[xX][0-9a-fA-F]+|\\d+)\\b",
+              "name": "constant.numeric.proto"
+            }
+          ]
+        }
+      ]
+    },
+    "fieldOptions": {
+      "begin": "\\[",
+      "beginCaptures": {
+        "0": {
+          "name": "punctuation.definition.brackets.begin.proto"
+        }
+      },
+      "end": "\\]",
+      "endCaptures": {
+        "0": {
+          "name": "punctuation.definition.brackets.end.proto"
+        }
+      },
+      "patterns": [
+        {
+          "include": "#comments"
+        },
+        {
+          "include": "#optionName"
+        },
+        {
+          "include": "#optionValue"
+        },
+        {
+          "match": "(,)",
+          "name": "punctuation.separator.proto"
+        }
+      ]
+    },
+    "googleApiHttpBody": {
+      "patterns": [
+        {
+          "include": "#comments"
+        },
+        {
+          "captures": {
+            "1": {
+              "name": "keyword.control.http.method.proto"
+            }
+          },
+          "comment": "HTTP method keywords (get, post, put, delete, patch)",
+          "match": "\\b(get|post|put|delete|patch)\\s*:"
+        },
+        {
+          "begin": "\\b(custom)\\s*:\\s*\\{",
+          "beginCaptures": {
+            "1": {
+              "name": "keyword.control.http.method.proto"
+            }
+          },
+          "comment": "HTTP custom method block",
+          "end": "\\}",
+          "patterns": [
+            {
+              "include": "#comments"
+            },
+            {
+              "captures": {
+                "1": {
+                  "name": "support.type.property-name.http.proto"
+                }
+              },
+              "match": "\\b(kind|path)\\s*:"
+            },
+            {
+              "include": "#strings"
+            }
+          ]
+        },
+        {
+          "captures": {
+            "1": {
+              "name": "support.type.property-name.http.proto"
+            }
+          },
+          "comment": "HTTP body and response_body fields",
+          "match": "\\b(body|response_body)\\s*:"
+        },
+        {
+          "begin": "\\b(additional_bindings)\\s*\\{",
+          "beginCaptures": {
+            "1": {
+              "name": "support.type.property-name.http.proto"
+            }
+          },
+          "comment": "Additional bindings block",
+          "end": "\\}",
+          "patterns": [
+            {
+              "include": "#googleApiHttpBody"
+            }
+          ]
+        },
+        {
+          "captures": {
+            "0": {
+              "name": "variable.parameter.path.proto"
+            },
+            "1": {
+              "name": "variable.parameter.path.name.proto"
+            }
+          },
+          "comment": "HTTP path template variables",
+          "match": "\\{([^}]+)\\}"
+        },
+        {
+          "include": "#strings"
+        },
+        {
+          "include": "#numbers"
+        },
+        {
+          "include": "#constants"
+        }
+      ]
+    },
+    "googleApiResourceBody": {
+      "patterns": [
+        {
+          "include": "#comments"
+        },
+        {
+          "captures": {
+            "1": {
+              "name": "support.type.property-name.resource.proto"
+            }
+          },
+          "comment": "Resource property names",
+          "match": "\\b(type|pattern|name_field|plural|singular|history|style)\\s*:"
+        },
+        {
+          "comment": "Resource history enum values",
+          "match": "\\b(ORIGINALLY_SINGLE_PATTERN|FUTURE_MULTI_PATTERN)\\b",
+          "name": "constant.language.resource.history.proto"
+        },
+        {
+          "comment": "Resource style enum values",
+          "match": "\\b(DECLARATIVE_FRIENDLY)\\b",
+          "name": "constant.language.resource.style.proto"
+        },
+        {
+          "captures": {
+            "0": {
+              "name": "variable.parameter.resource.proto"
+            },
+            "1": {
+              "name": "variable.parameter.resource.name.proto"
+            }
+          },
+          "comment": "Resource pattern variables",
+          "match": "\\{([^}]+)\\}"
+        },
+        {
+          "include": "#strings"
+        },
+        {
+          "include": "#numbers"
+        },
+        {
+          "include": "#constants"
+        }
+      ]
+    },
+    "group": {
+      "comment": "Proto2 group field (deprecated but valid syntax)",
+      "patterns": [
+        {
+          "begin": "\\b(optional|required|repeated)\\s+(group)\\s+([A-Z]\\w*)\\s*(=)\\s*(\\d+)\\s*(\\{)",
+          "beginCaptures": {
+            "1": {
+              "name": "keyword.control.modifier.proto"
+            },
+            "2": {
+              "name": "keyword.control.group.proto"
+            },
+            "3": {
+              "name": "entity.name.type.group.proto"
+            },
+            "4": {
+              "name": "keyword.operator.assignment.proto"
+            },
+            "5": {
+              "name": "constant.numeric.proto"
+            },
+            "6": {
+              "name": "punctuation.definition.block.proto"
+            }
+          },
+          "comment": "Group with label (optional/required/repeated)",
+          "end": "\\}",
+          "patterns": [
+            {
+              "include": "#comments"
+            },
+            {
+              "include": "#option"
+            },
+            {
+              "include": "#field"
+            },
+            {
+              "include": "#group"
+            }
+          ]
+        },
+        {
+          "begin": "\\b(group)\\s+([A-Z]\\w*)\\s*(=)\\s*(\\d+)\\s*(\\{)",
+          "beginCaptures": {
+            "1": {
+              "name": "keyword.control.group.proto"
+            },
+            "2": {
+              "name": "entity.name.type.group.proto"
+            },
+            "3": {
+              "name": "keyword.operator.assignment.proto"
+            },
+            "4": {
+              "name": "constant.numeric.proto"
+            },
+            "5": {
+              "name": "punctuation.definition.block.proto"
+            }
+          },
+          "comment": "Group without label (nested inside another group)",
+          "end": "\\}",
+          "patterns": [
+            {
+              "include": "#comments"
+            },
+            {
+              "include": "#option"
+            },
+            {
+              "include": "#field"
+            },
+            {
+              "include": "#group"
+            }
+          ]
+        }
+      ]
     },
     "import": {
       "captures": {
         "1": {
-          "name": "keyword.other.proto"
+          "name": "keyword.control.import.proto"
         },
         "2": {
-          "name": "keyword.other.proto"
+          "name": "keyword.control.import.modifier.proto"
         },
         "3": {
-          "name": "string.quoted.double.proto.import"
+          "name": "string.quoted.double.proto"
         },
         "4": {
+          "name": "string.quoted.single.proto"
+        },
+        "5": {
           "name": "punctuation.terminator.proto"
         }
       },
-      "match": "\\s*(import)\\s+(weak|public)?\\s*(\"[^\"]+\")\\s*(;)"
+      "match": "\\b(import)\\s+(?:(weak|public|option)\\s+)?(?:(\"[^\"]+\")|('[^']+'))\\s*(;)"
     },
-    "kv": {
-      "begin": "(\\w+)\\s*(:)",
+    "map": {
+      "begin": "\\b(map)\\s*(<)\\s*(\\w+)\\s*(,)\\s*([\\w.]+)\\s*(>)\\s+(\\w+)\\s*(=)\\s*(0[xX][0-9a-fA-F]+|\\d+)",
       "beginCaptures": {
         "1": {
-          "name": "keyword.other.proto"
-        },
-        "2": {
-          "name": "punctuation.separator.key-value.proto"
-        }
-      },
-      "end": "(;)|,|(?=[}/_a-zA-Z])",
-      "endCaptures": {
-        "1": {
-          "name": "punctuation.terminator.proto"
-        }
-      },
-      "patterns": [
-        {
-          "include": "#constants"
-        },
-        {
-          "include": "#number"
-        },
-        {
-          "include": "#string"
-        },
-        {
-          "include": "#subMsgOption"
-        }
-      ]
-    },
-    "mapfield": {
-      "begin": "\\s*(map)\\s*(<)\\s*(\\.?[\\w.]+)\\s*,\\s*(\\.?[\\w.]+)\\s*(>)\\s+(\\w+)\\s*(=)\\s*(\\d+)",
-      "beginCaptures": {
-        "1": {
-          "name": "storage.type.proto"
+          "name": "keyword.control.map.proto"
         },
         "2": {
           "name": "punctuation.definition.typeparameters.begin.proto"
@@ -214,18 +872,29 @@
           "name": "storage.type.proto"
         },
         "4": {
-          "name": "storage.type.proto"
+          "name": "punctuation.separator.proto"
         },
         "5": {
-          "name": "punctuation.definition.typeparameters.end.proto"
+          "patterns": [
+            {
+              "include": "#types"
+            },
+            {
+              "match": "[\\w.]+",
+              "name": "entity.name.type.proto"
+            }
+          ]
         },
         "6": {
-          "name": "variable.other.proto"
+          "name": "punctuation.definition.typeparameters.end.proto"
         },
         "7": {
-          "name": "keyword.operator.assignment.proto"
+          "name": "variable.other.field.proto"
         },
         "8": {
+          "name": "keyword.operator.assignment.proto"
+        },
+        "9": {
           "name": "constant.numeric.proto"
         }
       },
@@ -242,265 +911,557 @@
       ]
     },
     "message": {
-      "begin": "(message|extend)(\\s+)([A-Za-z_][A-Za-z0-9_.]*)(\\s*)(\\{)?",
+      "begin": "\\b(?:(export|local)\\s+)?(message)\\s+(\\w+)\\s*(\\{)?",
       "beginCaptures": {
         "1": {
-          "name": "keyword.other.proto"
+          "name": "keyword.control.visibility.proto"
+        },
+        "2": {
+          "name": "keyword.control.message.proto"
         },
         "3": {
-          "name": "entity.name.class.message.proto"
+          "name": "entity.name.type.message.proto"
+        },
+        "4": {
+          "name": "punctuation.definition.block.proto"
         }
       },
       "end": "\\}",
+      "endCaptures": {
+        "0": {
+          "name": "punctuation.definition.block.proto"
+        }
+      },
       "patterns": [
         {
-          "include": "#reserved"
+          "include": "#comments"
         },
         {
-          "include": "$self"
+          "include": "#option"
+        },
+        {
+          "include": "#message"
         },
         {
           "include": "#enum"
         },
         {
-          "include": "#optionStmt"
-        },
-        {
-          "include": "#comments"
-        },
-        {
           "include": "#oneof"
         },
         {
+          "include": "#map"
+        },
+        {
+          "include": "#reserved"
+        },
+        {
+          "include": "#extensions"
+        },
+        {
+          "include": "#extend"
+        },
+        {
+          "include": "#group"
+        },
+        {
           "include": "#field"
         },
         {
-          "include": "#mapfield"
+          "comment": "Opening brace on next line",
+          "match": "\\{",
+          "name": "punctuation.definition.block.proto"
         }
       ]
     },
-    "method": {
-      "begin": "(rpc)\\s+([A-Za-z][A-Za-z0-9_]*)",
-      "beginCaptures": {
-        "1": {
-          "name": "keyword.other.proto"
-        },
-        "2": {
-          "name": "entity.name.function"
-        }
-      },
-      "end": "\\}|(;)",
-      "endCaptures": {
-        "1": {
-          "name": "punctuation.terminator.proto"
-        }
-      },
+    "numbers": {
       "patterns": [
         {
-          "include": "#comments"
+          "match": "\\b[+-]?0[xX][0-9a-fA-F]+\\b",
+          "name": "constant.numeric.hex.proto"
         },
         {
-          "include": "#optionStmt"
+          "match": "\\b0[0-7]+\\b",
+          "name": "constant.numeric.octal.proto"
         },
         {
-          "include": "#rpcKeywords"
+          "comment": "Float with decimal point and optional exponent",
+          "match": "[+-]?\\d+\\.\\d+([eE][+-]?\\d+)?\\b",
+          "name": "constant.numeric.float.proto"
         },
         {
-          "include": "#ident"
+          "comment": "Float with just decimal point (.5)",
+          "match": "[+-]?\\.\\d+([eE][+-]?\\d+)?\\b",
+          "name": "constant.numeric.float.proto"
+        },
+        {
+          "comment": "Integer with exponent (1e10)",
+          "match": "\\b[+-]?\\d+[eE][+-]?\\d+\\b",
+          "name": "constant.numeric.float.proto"
+        },
+        {
+          "match": "[+-]?\\d+\\b",
+          "name": "constant.numeric.integer.proto"
         }
       ]
     },
-    "number": {
-      "match": "\\b((0(x|X)[0-9a-fA-F]*)|(([0-9]+\\.?[0-9]*)|(\\.[0-9]+))((e|E)(\\+|-)?[0-9]+)?)\\b",
-      "name": "constant.numeric.proto"
-    },
     "oneof": {
-      "begin": "(oneof)\\s+([A-Za-z][A-Za-z0-9_]*)\\s*\\{?",
+      "begin": "\\b(oneof)\\s+(\\w+)\\s*(\\{)?",
       "beginCaptures": {
         "1": {
-          "name": "keyword.other.proto"
+          "name": "keyword.control.oneof.proto"
         },
         "2": {
-          "name": "variable.other.proto"
+          "name": "variable.other.oneof.proto"
+        },
+        "3": {
+          "name": "punctuation.definition.block.proto"
         }
       },
       "end": "\\}",
+      "endCaptures": {
+        "0": {
+          "name": "punctuation.definition.block.proto"
+        }
+      },
       "patterns": [
-        {
-          "include": "#optionStmt"
-        },
         {
           "include": "#comments"
         },
         {
+          "include": "#option"
+        },
+        {
           "include": "#field"
+        },
+        {
+          "comment": "Opening brace on next line",
+          "match": "\\{",
+          "name": "punctuation.definition.block.proto"
+        }
+      ]
+    },
+    "option": {
+      "patterns": [
+        {
+          "begin": "\\b(option)\\s*(\\(google\\.api\\.http\\))\\s*=\\s*\\{",
+          "beginCaptures": {
+            "1": {
+              "name": "keyword.control.option.proto"
+            },
+            "2": {
+              "name": "variable.other.option.googleapi.proto"
+            }
+          },
+          "comment": "Google API HTTP option with aggregate value",
+          "end": "\\}\\s*;",
+          "patterns": [
+            {
+              "include": "#googleApiHttpBody"
+            }
+          ]
+        },
+        {
+          "begin": "\\b(option)\\s*(\\(google\\.api\\.resource\\))\\s*=\\s*\\{",
+          "beginCaptures": {
+            "1": {
+              "name": "keyword.control.option.proto"
+            },
+            "2": {
+              "name": "variable.other.option.googleapi.proto"
+            }
+          },
+          "comment": "Google API resource option with aggregate value",
+          "end": "\\}\\s*;",
+          "patterns": [
+            {
+              "include": "#googleApiResourceBody"
+            }
+          ]
+        },
+        {
+          "begin": "\\b(option)\\s*(\\([\\w.]+\\)(?:\\.[\\w]+)*)\\s*=\\s*\\{",
+          "beginCaptures": {
+            "1": {
+              "name": "keyword.control.option.proto"
+            },
+            "2": {
+              "name": "variable.other.option.proto"
+            }
+          },
+          "comment": "CEL validation option with aggregate value",
+          "end": "\\}\\s*;",
+          "patterns": [
+            {
+              "include": "#celOptionBody"
+            }
+          ]
+        },
+        {
+          "begin": "\\b(option)\\s+",
+          "beginCaptures": {
+            "1": {
+              "name": "keyword.control.option.proto"
+            }
+          },
+          "end": "(;)",
+          "endCaptures": {
+            "1": {
+              "name": "punctuation.terminator.proto"
+            }
+          },
+          "patterns": [
+            {
+              "include": "#comments"
+            },
+            {
+              "include": "#optionName"
+            },
+            {
+              "include": "#optionValue"
+            }
+          ]
         }
       ]
     },
     "optionName": {
-      "captures": {
-        "1": {
-          "name": "support.other.proto"
+      "patterns": [
+        {
+          "captures": {
+            "1": {
+              "name": "variable.other.option.googleapi.proto"
+            }
+          },
+          "comment": "Google API option names",
+          "match": "\\((google\\.api\\.(http|field_behavior|resource|resource_reference|method_signature|default_host|oauth_scopes))\\)"
         },
-        "2": {
-          "name": "support.other.proto"
+        {
+          "captures": {
+            "1": {
+              "name": "variable.other.option.proto"
+            }
+          },
+          "match": "\\(([\\w.]+)\\)"
         },
-        "3": {
-          "name": "support.other.proto"
+        {
+          "match": "\\b(java_package|java_outer_classname|java_multiple_files|java_generate_equals_and_hash|java_string_check_utf8|optimize_for|go_package|cc_generic_services|java_generic_services|py_generic_services|php_generic_services|deprecated|cc_enable_arenas|objc_class_prefix|csharp_namespace|swift_prefix|php_class_prefix|php_namespace|php_metadata_namespace|ruby_package|features|unverified_lazy|debug_redact|retention|targets|edition_defaults|uninterpreted_option)\\b",
+          "name": "support.other.option.proto"
         }
-      },
-      "match": "(\\w+|\\(\\w+(\\.\\w+)*\\))(\\.\\w+)*"
+      ]
     },
-    "optionStmt": {
-      "begin": "(option)\\s+(\\w+|\\(\\w+(\\.\\w+)*\\))(\\.\\w+)*\\s*(=)",
+    "optionValue": {
+      "begin": "=",
       "beginCaptures": {
-        "1": {
-          "name": "keyword.other.proto"
-        },
-        "2": {
-          "name": "support.other.proto"
-        },
-        "3": {
-          "name": "support.other.proto"
-        },
-        "4": {
-          "name": "support.other.proto"
-        },
-        "5": {
+        "0": {
           "name": "keyword.operator.assignment.proto"
         }
       },
-      "end": "(;)",
-      "endCaptures": {
-        "1": {
-          "name": "punctuation.terminator.proto"
-        }
-      },
+      "end": "(?=[,;\\]])",
       "patterns": [
+        {
+          "include": "#comments"
+        },
         {
           "include": "#constants"
         },
         {
-          "include": "#number"
+          "include": "#numbers"
         },
         {
-          "include": "#string"
+          "include": "#strings"
         },
         {
-          "include": "#subMsgOption"
+          "include": "#subOptionValue"
+        },
+        {
+          "comment": "Field behavior enum values",
+          "match": "\\b(REQUIRED|OUTPUT_ONLY|INPUT_ONLY|IMMUTABLE|OPTIONAL|NON_EMPTY_DEFAULT|IDENTIFIER|UNORDERED_LIST)\\b",
+          "name": "constant.language.field_behavior.proto"
+        },
+        {
+          "match": "\\b[A-Za-z_]\\w*\\b",
+          "name": "constant.language.enum.proto"
         }
       ]
     },
     "package": {
       "captures": {
         "1": {
-          "name": "keyword.other.proto"
+          "name": "keyword.control.package.proto"
         },
         "2": {
-          "name": "string.unquoted.proto.package"
+          "name": "entity.name.namespace.proto"
         },
         "3": {
           "name": "punctuation.terminator.proto"
         }
       },
-      "match": "\\s*(package)\\s+([\\w.]+)\\s*(;)"
+      "match": "\\b(package)\\s+([\\w.]+)\\s*(;)"
     },
     "reserved": {
-      "begin": "(reserved)\\s+",
-      "beginCaptures": {
+      "captures": {
         "1": {
-          "name": "keyword.other.proto"
+          "name": "keyword.control.reserved.proto"
+        },
+        "2": {
+          "patterns": [
+            {
+              "include": "#strings"
+            },
+            {
+              "include": "#numbers"
+            },
+            {
+              "match": "\\bto\\b",
+              "name": "keyword.control.to.proto"
+            },
+            {
+              "match": "\\bmax\\b",
+              "name": "keyword.control.max.proto"
+            }
+          ]
         }
       },
-      "end": "(;)",
-      "endCaptures": {
-        "1": {
-          "name": "punctuation.terminator.proto"
+      "match": "\\b(reserved)\\s+(.+);"
+    },
+    "rpc": {
+      "patterns": [
+        {
+          "begin": "(rpc)\\s+(\\w+)",
+          "beginCaptures": {
+            "1": {
+              "name": "keyword.control.rpc.proto"
+            },
+            "2": {
+              "name": "entity.name.function.rpc.proto"
+            }
+          },
+          "comment": "RPC with multi-line definition",
+          "end": "\\}|(;)",
+          "endCaptures": {
+            "1": {
+              "name": "punctuation.terminator.proto"
+            }
+          },
+          "patterns": [
+            {
+              "include": "#rpc_keywords"
+            },
+            {
+              "include": "#comments"
+            },
+            {
+              "include": "#option"
+            }
+          ]
         }
-      },
+      ]
+    },
+    "rpc_keywords": {
       "patterns": [
         {
           "captures": {
             "1": {
-              "name": "constant.numeric.proto"
+              "name": "keyword.control.stream.proto"
             },
-            "3": {
-              "name": "keyword.other.proto"
-            },
-            "4": {
-              "name": "constant.numeric.proto"
+            "2": {
+              "name": "entity.name.type.proto"
             }
           },
-          "match": "(\\d+)(\\s+(to)\\s+(\\d+))?"
+          "comment": "RPC request type definition",
+          "match": "\\(\\s*(stream)?\\s*([\\w.]+)\\s*\\)"
         },
         {
-          "include": "#string"
+          "captures": {
+            "1": {
+              "name": "keyword.control.returns.proto"
+            }
+          },
+          "comment": "RPC return type definition",
+          "match": "\\s+(returns)\\s+"
+        },
+        {
+          "comment": "opening brace for options block",
+          "match": "(\\{)",
+          "name": "punctuation.definition.block.proto"
         }
       ]
     },
-    "rpcKeywords": {
-      "match": "\\b(stream|returns)\\b",
-      "name": "keyword.other.proto"
-    },
     "service": {
-      "begin": "(service)\\s+([A-Za-z][A-Za-z0-9_.]*)\\s*\\{?",
+      "begin": "\\b(service)\\s+(\\w+)\\s*(\\{)?",
       "beginCaptures": {
         "1": {
-          "name": "keyword.other.proto"
+          "name": "keyword.control.service.proto"
         },
         "2": {
-          "name": "entity.name.class.message.proto"
+          "name": "entity.name.type.service.proto"
+        },
+        "3": {
+          "name": "punctuation.definition.block.proto"
         }
       },
       "end": "\\}",
+      "endCaptures": {
+        "0": {
+          "name": "punctuation.definition.block.proto"
+        }
+      },
       "patterns": [
         {
           "include": "#comments"
         },
         {
-          "include": "#optionStmt"
+          "include": "#option"
         },
         {
-          "include": "#method"
+          "include": "#rpc"
+        },
+        {
+          "comment": "Opening brace on next line",
+          "match": "\\{",
+          "name": "punctuation.definition.block.proto"
         }
       ]
     },
-    "storagetypes": {
-      "match": "\\b(double|float|int32|int64|uint32|uint64|sint32|sint64|fixed32|fixed64|sfixed32|sfixed64|bool|string|bytes)\\b",
-      "name": "storage.type.proto"
-    },
-    "string": {
-      "match": "([\"'])(?:\\\\.|[^\\\\])*?\\1",
-      "name": "string.quoted.double.proto"
-    },
-    "subMsgOption": {
-      "begin": "\\{",
-      "end": "\\}",
+    "strings": {
       "patterns": [
         {
-          "include": "#kv"
+          "begin": "\"",
+          "end": "\"",
+          "name": "string.quoted.double.proto",
+          "patterns": [
+            {
+              "comment": "Unicode long escape (8 hex digits)",
+              "match": "\\\\U[0-9a-fA-F]{8}",
+              "name": "constant.character.escape.unicode.proto"
+            },
+            {
+              "comment": "Unicode escape (4 hex digits)",
+              "match": "\\\\u[0-9a-fA-F]{4}",
+              "name": "constant.character.escape.unicode.proto"
+            },
+            {
+              "comment": "Hex escape (1-2 hex digits)",
+              "match": "\\\\[xX][0-9a-fA-F]{1,2}",
+              "name": "constant.character.escape.hex.proto"
+            },
+            {
+              "comment": "Octal escape (1-3 octal digits)",
+              "match": "\\\\[0-7]{1,3}",
+              "name": "constant.character.escape.octal.proto"
+            },
+            {
+              "comment": "Character escapes",
+              "match": "\\\\[abfnrtv\\\\'\"]",
+              "name": "constant.character.escape.proto"
+            },
+            {
+              "comment": "Invalid escape sequence",
+              "match": "\\\\.",
+              "name": "invalid.illegal.escape.proto"
+            }
+          ]
         },
         {
+          "begin": "'",
+          "end": "'",
+          "name": "string.quoted.single.proto",
+          "patterns": [
+            {
+              "comment": "Unicode long escape (8 hex digits)",
+              "match": "\\\\U[0-9a-fA-F]{8}",
+              "name": "constant.character.escape.unicode.proto"
+            },
+            {
+              "comment": "Unicode escape (4 hex digits)",
+              "match": "\\\\u[0-9a-fA-F]{4}",
+              "name": "constant.character.escape.unicode.proto"
+            },
+            {
+              "comment": "Hex escape (1-2 hex digits)",
+              "match": "\\\\[xX][0-9a-fA-F]{1,2}",
+              "name": "constant.character.escape.hex.proto"
+            },
+            {
+              "comment": "Octal escape (1-3 octal digits)",
+              "match": "\\\\[0-7]{1,3}",
+              "name": "constant.character.escape.octal.proto"
+            },
+            {
+              "comment": "Character escapes",
+              "match": "\\\\[abfnrtv\\\\'\"]",
+              "name": "constant.character.escape.proto"
+            },
+            {
+              "comment": "Invalid escape sequence",
+              "match": "\\\\.",
+              "name": "invalid.illegal.escape.proto"
+            }
+          ]
+        }
+      ]
+    },
+    "subOptionValue": {
+      "begin": "\\{",
+      "beginCaptures": {
+        "0": {
+          "name": "punctuation.definition.block.begin.proto"
+        }
+      },
+      "end": "\\}",
+      "endCaptures": {
+        "0": {
+          "name": "punctuation.definition.block.end.proto"
+        }
+      },
+      "patterns": [
+        {
           "include": "#comments"
+        },
+        {
+          "include": "#constants"
+        },
+        {
+          "include": "#numbers"
+        },
+        {
+          "include": "#strings"
+        },
+        {
+          "include": "#subOptionValue"
+        },
+        {
+          "captures": {
+            "1": {
+              "name": "support.type.property-name.proto"
+            },
+            "2": {
+              "name": "punctuation.separator.key-value.proto"
+            }
+          },
+          "match": "(\\w+)\\s*(:)"
         }
       ]
     },
     "syntax": {
       "captures": {
         "1": {
-          "name": "keyword.other.proto"
+          "name": "keyword.control.syntax.proto"
         },
         "2": {
           "name": "keyword.operator.assignment.proto"
         },
         "3": {
-          "name": "string.quoted.double.proto.syntax"
+          "name": "string.quoted.double.proto"
         },
         "4": {
           "name": "punctuation.terminator.proto"
         }
       },
-      "match": "\\s*(syntax)\\s*(=)\\s*(\"proto[23]\")\\s*(;)"
+      "match": "\\b(syntax)\\s*(=)\\s*(\"proto[23]\")\\s*(;)"
+    },
+    "types": {
+      "match": "\\b(double|float|int32|int64|uint32|uint64|sint32|sint64|fixed32|fixed64|sfixed32|sfixed64|bool|string|bytes)\\b",
+      "name": "storage.type.proto"
     }
   },
   "scopeName": "source.proto"

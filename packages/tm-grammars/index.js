@@ -3672,19 +3672,19 @@ export const grammars = [
     aliases: [
       'protobuf',
     ],
-    byteSize: 6255,
-    displayName: 'Protocol Buffer 3',
+    byteSize: 18628,
+    displayName: 'Protocol Buffers',
     funding: [
     ],
-    hash: 'T5NZPOCqwGdgPHq8b1xb5jyA5F_OSXjo5631nN5r57w',
-    lastUpdate: '2025-12-09T11:22:54Z',
+    hash: 'WP2sOmBKCYAZ5LaCZd5rlzUJ8IbqvzRv0ScFuH4ZCx8',
+    lastUpdate: '2026-12-17T10:37:58Z',
     license: 'MIT',
-    licenseUrl: 'https://raw.githubusercontent.com/zxh0/vscode-proto3/master/LICENSE.txt',
+    licenseUrl: 'https://raw.githubusercontent.com/DrBlury/protobuf-vsc-extension/main/LICENSE',
     name: 'proto',
     scopeName: 'source.proto',
-    sha: '274be763ecae7055505354b44f4892a2669e1da8',
-    source: 'https://github.com/zxh0/vscode-proto3/blob/274be763ecae7055505354b44f4892a2669e1da8/syntaxes/proto3.tmLanguage.json',
-    sourceApi: 'https://api.github.com/repos/zxh0/vscode-proto3/contents/syntaxes/proto3.tmLanguage.json?ref=274be763ecae7055505354b44f4892a2669e1da8',
+    sha: 'ce417095f59527f56fa0be227aa4ea1c7b753787',
+    source: 'https://github.com/DrBlury/protobuf-vsc-extension/blob/ce417095f59527f56fa0be227aa4ea1c7b753787/syntaxes/proto.tmLanguage.json',
+    sourceApi: 'https://api.github.com/repos/DrBlury/protobuf-vsc-extension/contents/syntaxes/proto.tmLanguage.json?ref=ce417095f59527f56fa0be227aa4ea1c7b753787',
   },
   {
     aliases: [

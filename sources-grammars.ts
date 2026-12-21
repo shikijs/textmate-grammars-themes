@@ -1123,7 +1123,7 @@ export const sourcesCommunity: GrammarSource[] = [
   {
     name: 'proto',
     aliases: ['protobuf'],
-    source: 'https://github.com/zxh0/vscode-proto3/blob/master/syntaxes/proto3.tmLanguage.json',
+    source: 'https://github.com/DrBlury/protobuf-vsc-extension/blob/main/syntaxes/proto.tmLanguage.json',
   },
   {
     name: 'puppet',
