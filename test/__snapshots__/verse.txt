@@ -1,0 +1,615 @@
+#758575DD      # A small coin-collecting game device for UEFN
+#BD976A        using
+#DBD7CACC       {
+#4D9375         /Fortnite.com/Devices
+#DBD7CACC       }
+#BD976A        using
+#DBD7CACC       {
+#4D9375         /Verse.org/Simulation
+#DBD7CACC       }
+#BD976A        using
+#DBD7CACC       {
+#4D9375         /UnrealEngine.com/Temporary/Diagnostics
+#DBD7CACC       }
+#758575DD      <# Block comments span lines
+#758575DD         <# and they can nest #> #>
+#80A665        coin_kind
+#DBD7CACC       
+#444444        :=
+#DBD7CACC       
+#BD976A        enum
+#444444        :
+#DBD7CACC          
+#BD976A        Bronze
+#DBD7CACC          
+#BD976A        Silver
+#DBD7CACC          
+#BD976A        Gold
+#80A665        coin_reward
+#DBD7CACC       
+#444444        :=
+#DBD7CACC       
+#BD976A        struct
+#444444        :
+#DBD7CACC          
+#80A665        Kind
+#DBD7CACC       
+#444444        : 
+#BD976A        coin_kind
+#DBD7CACC       
+#444444        =
+#DBD7CACC       
+#BD976A        coin_kind.Bronze
+#DBD7CACC          
+#80A665        Points
+#DBD7CACC       
+#444444        : 
+#BD976A        int
+#DBD7CACC       
+#444444        =
+#DBD7CACC       
+#4C9A91        1
+#80A665        collector
+#444444        <public>
+#DBD7CACC       
+#444444        :=
+#DBD7CACC       
+#BD976A        interface
+#444444        :
+#DBD7CACC          
+#80A665        Collect
+#444444        <public>
+#DBD7CACC      (
+#80A665        Reward
+#444444        :
+#BD976A        coin_reward
+#DBD7CACC      )
+#444444        <transacts>:
+#BD976A        void
+#80A665        wallet
+#444444        <public>
+#DBD7CACC       
+#444444        :=
+#DBD7CACC       
+#BD976A        class
+#444444        <concrete>
+#DBD7CACC      (
+#BD976A        collector
+#DBD7CACC      )
+#444444        :
+#DBD7CACC          
+#4D9375        var
+#DBD7CACC       
+#80A665        Coins
+#444444        <public>
+#DBD7CACC       
+#444444        : 
+#BD976A        int
+#DBD7CACC       
+#444444        =
+#DBD7CACC       
+#4C9A91        0
+#DBD7CACC          
+#4D9375        var
+#DBD7CACC       
+#80A665        Counts
+#DBD7CACC       
+#444444        : 
+#DBD7CACC      [
+#BD976A        coin_kind
+#DBD7CACC      ]
+#BD976A        int
+#DBD7CACC       
+#444444        =
+#DBD7CACC       
+#BD976A        map
+#DBD7CACC      {}
+#DBD7CACC          
+#80A665        Collect
+#444444        <override>
+#DBD7CACC      (
+#80A665        Reward
+#444444        :
+#BD976A        coin_reward
+#DBD7CACC      )
+#444444        <transacts>:
+#BD976A        void
+#DBD7CACC       
+#444444        =
+#DBD7CACC              
+#4D9375        set
+#DBD7CACC       
+#BD976A        Coins
+#DBD7CACC       
+#444444        +=
+#DBD7CACC       
+#BD976A        Reward.Points
+#DBD7CACC              
+#BD976A        if
+#DBD7CACC       (
+#4D9375        set
+#DBD7CACC       
+#BD976A        Counts
+#DBD7CACC      [
+#BD976A        Reward.Kind
+#DBD7CACC      ] 
+#444444        +=
+#DBD7CACC       
+#4C9A91        1
+#DBD7CACC      ) {} 
+#4D9375        else
+#DBD7CACC       
+#BD976A        if
+#DBD7CACC       (
+#4D9375        set
+#DBD7CACC       
+#BD976A        Counts
+#DBD7CACC      [
+#BD976A        Reward.Kind
+#DBD7CACC      ] 
+#444444        =
+#DBD7CACC       
+#4C9A91        1
+#DBD7CACC      ) {}
+#DBD7CACC          
+#80A665        Spend
+#444444        <public>
+#DBD7CACC      (
+#80A665        Amount
+#444444        :
+#BD976A        int
+#DBD7CACC      )
+#444444        <transacts><decides>:
+#BD976A        void
+#DBD7CACC       
+#444444        =
+#DBD7CACC              
+#BD976A        Coins
+#DBD7CACC       
+#CB7676        >=
+#DBD7CACC       
+#BD976A        Amount
+#DBD7CACC              
+#4D9375        set
+#DBD7CACC       
+#BD976A        Coins
+#DBD7CACC       
+#444444        -=
+#DBD7CACC       
+#BD976A        Amount
+#80A665        Separator
+#DBD7CACC       
+#444444        : 
+#BD976A        char
+#DBD7CACC       
+#444444        =
+#DBD7CACC       
+#C98A7D        '|'
+#80A665        MaxCoins
+#DBD7CACC       
+#444444        : 
+#BD976A        int
+#DBD7CACC       
+#444444        =
+#DBD7CACC       
+#4C9A91        0x3E8
+#80A665        IsTimed
+#DBD7CACC       
+#444444        : 
+#BD976A        logic
+#DBD7CACC       
+#444444        =
+#DBD7CACC       
+#BD976A        true
+#80A665        PointsFor
+#DBD7CACC      (
+#80A665        Kind
+#444444        :
+#BD976A        coin_kind
+#DBD7CACC      )
+#444444        <computes>:
+#BD976A        int
+#DBD7CACC       
+#444444        =
+#DBD7CACC          
+#BD976A        case
+#DBD7CACC       (
+#BD976A        Kind
+#DBD7CACC      )
+#444444        :
+#DBD7CACC              
+#BD976A        coin_kind.Gold
+#DBD7CACC       
+#CB7676        =>
+#DBD7CACC       
+#4C9A91        10
+#DBD7CACC              
+#BD976A        coin_kind.Silver
+#DBD7CACC       
+#CB7676        =>
+#DBD7CACC       
+#4C9A91        5
+#DBD7CACC              
+#BD976A        _
+#DBD7CACC       
+#CB7676        =>
+#DBD7CACC       
+#4C9A91        1
+#80A665        Average
+#DBD7CACC      (
+#80A665        Values
+#444444        :
+#DBD7CACC      []
+#BD976A        int
+#DBD7CACC      )
+#444444        <transacts><decides>:
+#BD976A        int
+#DBD7CACC       
+#444444        =
+#DBD7CACC          
+#4D9375        var
+#DBD7CACC       
+#80A665        Sum
+#DBD7CACC       
+#444444        : 
+#BD976A        int
+#DBD7CACC       
+#444444        =
+#DBD7CACC       
+#4C9A91        0
+#DBD7CACC          
+#BD976A        for
+#DBD7CACC       (
+#80A665        Value
+#DBD7CACC       
+#444444        : 
+#BD976A        Values
+#DBD7CACC      )
+#444444        :
+#DBD7CACC              
+#4D9375        set
+#DBD7CACC       
+#BD976A        Sum
+#DBD7CACC       
+#444444        +=
+#DBD7CACC       
+#BD976A        Value
+#DBD7CACC          
+#BD976A        Floor
+#DBD7CACC      (
+#BD976A        Sum
+#DBD7CACC       
+#CB7676        /
+#DBD7CACC       
+#BD976A        Values.Length
+#DBD7CACC      )
+#80A665        FindRichest
+#DBD7CACC      (
+#80A665        Wallets
+#444444        :
+#DBD7CACC      []
+#BD976A        wallet
+#DBD7CACC      )
+#444444        <transacts>:
+#DBD7CACC      ?
+#BD976A        tuple
+#DBD7CACC      (
+#BD976A        int
+#444444        ,
+#DBD7CACC       
+#BD976A        wallet
+#DBD7CACC      ) 
+#444444        =
+#DBD7CACC          
+#BD976A        option
+#DBD7CACC      { 
+#BD976A        first
+#DBD7CACC      (
+#80A665        Index
+#DBD7CACC       
+#CB7676        ->
+#DBD7CACC       
+#80A665        Wallet
+#DBD7CACC       
+#444444        : 
+#BD976A        Wallets
+#444444        ,
+#DBD7CACC       
+#BD976A        Wallet.Coins
+#DBD7CACC       
+#CB7676        >=
+#DBD7CACC       
+#4C9A91        100
+#DBD7CACC      )
+#444444        .
+#DBD7CACC       (
+#BD976A        Index
+#444444        ,
+#DBD7CACC       
+#BD976A        Wallet
+#DBD7CACC      ) }
+#80A665        CountDown
+#DBD7CACC      (
+#80A665        Seconds
+#444444        :
+#BD976A        int
+#DBD7CACC      )
+#444444        <suspends>:
+#BD976A        void
+#DBD7CACC       
+#444444        =
+#DBD7CACC          
+#BD976A        defer
+#444444        :
+#DBD7CACC              
+#BD976A        Print
+#DBD7CACC      (
+#C98A7D        "Go!
+#C99076        \n
+#C98A7D        "
+#DBD7CACC      )
+#DBD7CACC          
+#BD976A        for
+#DBD7CACC       (
+#80A665        I
+#DBD7CACC       
+#444444        :=
+#DBD7CACC       
+#4C9A91        0
+#CB7676        ..
+#BD976A        Seconds
+#DBD7CACC       
+#CB7676        -
+#DBD7CACC       
+#4C9A91        1
+#DBD7CACC      )
+#444444        :
+#DBD7CACC              
+#BD976A        Print
+#DBD7CACC      (
+#C98A7D        "
+#C99076        {
+#BD976A        Seconds
+#DBD7CACC       
+#CB7676        -
+#DBD7CACC       
+#BD976A        I
+#C99076        }
+#C98A7D        ..."
+#DBD7CACC      )
+#DBD7CACC              
+#BD976A        Sleep
+#DBD7CACC      (
+#4C9A91        1.0
+#DBD7CACC      )
+#80A665        coin_game_device
+#DBD7CACC       
+#444444        :=
+#DBD7CACC       
+#BD976A        class
+#DBD7CACC      (
+#BD976A        creative_device
+#DBD7CACC      )
+#444444        :
+#DBD7CACC          
+#444444        @
+#BD976A        editable
+#DBD7CACC          
+#80A665        CoinButton
+#DBD7CACC       
+#444444        : 
+#BD976A        button_device
+#DBD7CACC       
+#444444        =
+#DBD7CACC       
+#BD976A        button_device
+#DBD7CACC      {}
+#DBD7CACC          
+#444444        @
+#BD976A        editable
+#DBD7CACC          
+#80A665        RoundSeconds
+#DBD7CACC       
+#444444        : 
+#BD976A        float
+#DBD7CACC       
+#444444        =
+#DBD7CACC       
+#4C9A91        30.0
+#DBD7CACC          
+#4D9375        var
+#DBD7CACC       
+#80A665        Players
+#DBD7CACC       
+#444444        : 
+#DBD7CACC      [
+#BD976A        player
+#DBD7CACC      ]
+#BD976A        wallet
+#DBD7CACC       
+#444444        =
+#DBD7CACC       
+#BD976A        map
+#DBD7CACC      {}
+#DBD7CACC          
+#80A665        OnBegin
+#444444        <override>
+#DBD7CACC      ()
+#444444        <suspends>:
+#BD976A        void
+#DBD7CACC       
+#444444        =
+#DBD7CACC              
+#BD976A        CoinButton.InteractedWithEvent.Subscribe
+#DBD7CACC      (
+#BD976A        OnPressed
+#DBD7CACC      )
+#DBD7CACC              
+#BD976A        spawn
+#DBD7CACC      { 
+#BD976A        CountDown
+#DBD7CACC      (
+#4C9A91        3
+#DBD7CACC      ) }
+#DBD7CACC              
+#BD976A        if
+#DBD7CACC       (
+#BD976A        IsTimed
+#DBD7CACC      ?)
+#444444        :
+#DBD7CACC                  
+#BD976A        race
+#444444        :
+#DBD7CACC                      
+#BD976A        Sleep
+#DBD7CACC      (
+#BD976A        RoundSeconds
+#DBD7CACC      )
+#DBD7CACC                      
+#BD976A        WaitForWinner
+#DBD7CACC      ()
+#DBD7CACC              
+#BD976A        Print
+#DBD7CACC      (
+#C98A7D        "Round over after 
+#C99076        {
+#BD976A        RoundSeconds
+#C99076        }
+#C98A7D         seconds"
+#DBD7CACC      )
+#DBD7CACC          
+#80A665        OnPressed
+#DBD7CACC      (
+#80A665        Agent
+#444444        :
+#BD976A        agent
+#DBD7CACC      )
+#444444        :
+#BD976A        void
+#DBD7CACC       
+#444444        =
+#DBD7CACC              
+#80A665        Reward
+#DBD7CACC       
+#444444        :=
+#DBD7CACC       
+#BD976A        coin_reward
+#DBD7CACC      {
+#80A665        Kind
+#DBD7CACC       
+#444444        :=
+#DBD7CACC       
+#BD976A        coin_kind.Gold
+#444444        ,
+#DBD7CACC       
+#80A665        Points
+#DBD7CACC       
+#444444        :=
+#DBD7CACC       
+#BD976A        PointsFor
+#DBD7CACC      (
+#BD976A        coin_kind.Gold
+#DBD7CACC      )}
+#DBD7CACC              
+#BD976A        if
+#DBD7CACC       (
+#80A665        Player
+#DBD7CACC       
+#444444        :=
+#DBD7CACC       
+#BD976A        player
+#DBD7CACC      [
+#BD976A        Agent
+#DBD7CACC      ])
+#444444        :
+#DBD7CACC                  
+#BD976A        if
+#DBD7CACC       (
+#80A665        Wallet
+#DBD7CACC       
+#444444        :=
+#DBD7CACC       
+#BD976A        Players
+#DBD7CACC      [
+#BD976A        Player
+#DBD7CACC      ])
+#444444        :
+#DBD7CACC                      
+#BD976A        Wallet.Collect
+#DBD7CACC      (
+#BD976A        Reward
+#DBD7CACC      )
+#DBD7CACC                  
+#4D9375        else
+#DBD7CACC       
+#BD976A        if
+#DBD7CACC       (
+#4D9375        set
+#DBD7CACC       
+#BD976A        Players
+#DBD7CACC      [
+#BD976A        Player
+#DBD7CACC      ] 
+#444444        =
+#DBD7CACC       
+#BD976A        wallet
+#DBD7CACC      {})
+#444444        :
+#DBD7CACC                      
+#BD976A        Print
+#DBD7CACC      (
+#C98A7D        "New player joined"
+#DBD7CACC      )
+#DBD7CACC          
+#80A665        WaitForWinner
+#DBD7CACC      ()
+#444444        <suspends>:
+#BD976A        void
+#DBD7CACC       
+#444444        =
+#DBD7CACC              
+#BD976A        loop
+#444444        :
+#DBD7CACC                  
+#BD976A        Sleep
+#DBD7CACC      (
+#4C9A91        0.5
+#DBD7CACC      )
+#DBD7CACC                  
+#80A665        Leaders
+#DBD7CACC       
+#444444        :=
+#DBD7CACC       
+#BD976A        for
+#DBD7CACC       (
+#80A665        Player
+#DBD7CACC       
+#CB7676        ->
+#DBD7CACC       
+#80A665        Wallet
+#DBD7CACC       
+#444444        : 
+#BD976A        Players
+#444444        ,
+#DBD7CACC       
+#BD976A        Wallet.Coins
+#DBD7CACC       
+#CB7676        >=
+#DBD7CACC       
+#BD976A        MaxCoins
+#DBD7CACC      ) { 
+#BD976A        Player
+#DBD7CACC       }
+#DBD7CACC                  
+#BD976A        if
+#DBD7CACC       (
+#BD976A        Leaders.Length
+#DBD7CACC       
+#CB7676        >
+#DBD7CACC       
+#4C9A91        0
+#DBD7CACC      )
+#444444        :
+#DBD7CACC                      
+#4D9375        break
+#758575DD      # From https://github.com/simnJS/verse-grammar/blob/main/samples/sample.verse

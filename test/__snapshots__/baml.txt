@@ -1,0 +1,780 @@
+#758575DD      // The return type of an LLM function is the schema the model must produce.
+#4D9375        enum
+#DBD7CACC       
+#5DA994        Priority
+#DBD7CACC       
+#444444        {
+#DBD7CACC          
+#BD976A        High
+#444444        ,
+#DBD7CACC          
+#BD976A        Low
+#444444        ,
+#444444        }
+#4D9375        class
+#DBD7CACC       
+#5DA994        LineItem
+#DBD7CACC       
+#444444        {
+#DBD7CACC          
+#BD976A        name
+#444444        :
+#DBD7CACC       
+#5DA994        string
+#444444        ,
+#DBD7CACC          
+#BD976A        amount
+#444444        :
+#DBD7CACC       
+#5DA994        float
+#444444        ,
+#DBD7CACC          
+#BD976A        priority
+#444444        :
+#DBD7CACC       
+#5DA994        Priority
+#444444        ,
+#444444        }
+#4D9375        class
+#DBD7CACC       
+#5DA994        Invoice
+#DBD7CACC       
+#444444        {
+#DBD7CACC          
+#BD976A        vendor
+#444444        :
+#DBD7CACC       
+#5DA994        string
+#DBD7CACC       
+#CB7676        @alias
+#444444        (
+#C98A7D77      "
+#C98A7D        seller
+#C98A7D77      "
+#444444        ),
+#DBD7CACC          
+#BD976A        status
+#444444        :
+#DBD7CACC       
+#C98A7D77      "
+#C98A7D        draft
+#C98A7D77      "
+#DBD7CACC       
+#444444        |
+#DBD7CACC       
+#C98A7D77      "
+#C98A7D        final
+#C98A7D77      "
+#DBD7CACC       
+#CB7676        @description
+#444444        (
+#C98A7D77      "
+#C98A7D        invoice state
+#C98A7D77      "
+#444444        ),
+#DBD7CACC          
+#BD976A        items
+#444444        :
+#DBD7CACC       
+#5DA994        LineItem
+#444444        [],
+#DBD7CACC          
+#BD976A        note
+#444444        :
+#DBD7CACC       
+#5DA994        string
+#CB7676        ?
+#444444        ,
+#444444        }
+#758575DD      // Clients are ordinary values, wrapped to add retries and fallbacks.
+#DBD7CACC      client Fast = openai.ResponsesClient.new(model = "gpt-6-luna", api_key = env.OPENAI_API_KEY)
+#444444        ;
+#DBD7CACC      client Reliable = ai.clients.Retry.new(inner = Fast, max_attempts = 3)
+#444444        ;
+#4D9375        function
+#DBD7CACC       
+#80A665        Extract
+#444444        (
+#BD976A        raw
+#444444        :
+#DBD7CACC       
+#5DA994        string
+#444444        )
+#DBD7CACC       
+#CB7676        ->
+#DBD7CACC       
+#5DA994        Invoice
+#DBD7CACC       
+#444444        {
+#DBD7CACC          
+#4D9375        client
+#444444        :
+#DBD7CACC       
+#BD976A        Reliable
+#DBD7CACC          
+#4D9375        prompt
+#444444        :
+#DBD7CACC       
+#C98A7D77      `
+#C98A7D        Extract the invoice. 
+#444444        ${
+#C98A7D        ctx
+#444444        .
+#80A665        output_format
+#444444        ()}
+#C99076        \n
+#444444        ${
+#C98A7D        raw
+#444444        }
+#C98A7D77      `
+#444444        }
+#4D9375        const
+#DBD7CACC       
+#BD976A        MAX_ATTEMPTS
+#DBD7CACC       
+#444444        =
+#DBD7CACC       
+#4C9A91        3
+#444444        ;
+#4D9375        class
+#DBD7CACC       
+#5DA994        Queued
+#DBD7CACC       
+#444444        {
+#444444        }
+#4D9375        class
+#DBD7CACC       
+#5DA994        Retrying
+#DBD7CACC       
+#444444        {
+#DBD7CACC          
+#BD976A        attempt
+#444444        :
+#DBD7CACC       
+#5DA994        int
+#444444        ,
+#444444        }
+#4D9375        class
+#DBD7CACC       
+#5DA994        Done
+#DBD7CACC       
+#444444        {
+#DBD7CACC          
+#BD976A        invoice
+#444444        :
+#DBD7CACC       
+#5DA994        Invoice
+#444444        ,
+#444444        }
+#4D9375        type
+#DBD7CACC       
+#5DA994        Job
+#DBD7CACC       
+#444444        =
+#DBD7CACC       
+#5DA994        Queued
+#DBD7CACC       
+#444444        |
+#DBD7CACC       
+#5DA994        Retrying
+#DBD7CACC       
+#444444        |
+#DBD7CACC       
+#5DA994        Done
+#444444        ;
+#4D9375        interface
+#DBD7CACC       
+#5DA994        Labeled
+#DBD7CACC       
+#444444        {
+#DBD7CACC          
+#4D9375        function
+#DBD7CACC       
+#80A665        label
+#444444        (
+#C99076        self
+#444444        )
+#DBD7CACC       
+#CB7676        ->
+#DBD7CACC       
+#5DA994        string
+#DBD7CACC       
+#CB7676        throws
+#DBD7CACC       
+#5DA994        never
+#444444        ;
+#444444        }
+#4D9375        class
+#DBD7CACC       
+#5DA994        Report
+#DBD7CACC       
+#444444        {
+#DBD7CACC          
+#BD976A        jobs
+#444444        :
+#DBD7CACC       
+#5DA994        Job
+#444444        [],
+#DBD7CACC          
+#4D9375        implements
+#DBD7CACC       
+#5DA994        Labeled
+#DBD7CACC       
+#444444        {
+#DBD7CACC              
+#4D9375        function
+#DBD7CACC       
+#80A665        label
+#444444        (
+#C99076        self
+#444444        )
+#DBD7CACC       
+#CB7676        ->
+#DBD7CACC       
+#5DA994        string
+#DBD7CACC       
+#444444        {
+#DBD7CACC                  
+#C98A7D77      `
+#444444        ${
+#C99076        self
+#444444        .
+#C98A7D        jobs
+#444444        .
+#80A665        length
+#444444        ()}
+#C98A7D         jobs, 
+#444444        ${
+#80A665        total
+#444444        (
+#C99076        self
+#444444        .
+#C98A7D        jobs
+#444444        )}
+#C98A7D         billed
+#C98A7D77      `
+#DBD7CACC              
+#444444        }
+#DBD7CACC          
+#444444        }
+#444444        }
+#4D9375        function
+#DBD7CACC       
+#80A665        status
+#444444        (
+#BD976A        job
+#444444        :
+#DBD7CACC       
+#5DA994        Job
+#444444        )
+#DBD7CACC       
+#CB7676        ->
+#DBD7CACC       
+#5DA994        string
+#DBD7CACC       
+#444444        {
+#DBD7CACC          
+#4D9375        match
+#DBD7CACC       
+#444444        (
+#BD976A        job
+#444444        )
+#DBD7CACC       
+#444444        {
+#DBD7CACC              
+#5DA994        Queued
+#DBD7CACC       
+#CB7676        =>
+#DBD7CACC       
+#C98A7D77      "
+#C98A7D        queued
+#C98A7D77      "
+#444444        ,
+#DBD7CACC              
+#5DA994        Retrying
+#DBD7CACC       
+#444444        {
+#DBD7CACC       
+#BD976A        attempt
+#444444        :
+#DBD7CACC       
+#4D9375        let
+#DBD7CACC       
+#BD976A        n
+#DBD7CACC       
+#444444        }
+#DBD7CACC       
+#4D9375        if
+#DBD7CACC       
+#BD976A        n
+#DBD7CACC       
+#CB7676        >=
+#DBD7CACC       
+#BD976A        MAX_ATTEMPTS
+#DBD7CACC       
+#CB7676        =>
+#DBD7CACC       
+#C98A7D77      "
+#C98A7D        giving up
+#C98A7D77      "
+#444444        ,
+#DBD7CACC              
+#5DA994        Retrying
+#DBD7CACC       
+#444444        {
+#DBD7CACC       
+#BD976A        attempt
+#444444        :
+#DBD7CACC       
+#4D9375        let
+#DBD7CACC       
+#BD976A        n
+#DBD7CACC       
+#444444        }
+#DBD7CACC       
+#CB7676        =>
+#DBD7CACC       
+#C98A7D77      `
+#C98A7D        retry 
+#444444        ${
+#C98A7D        n
+#444444        }
+#C98A7D77      `
+#444444        ,
+#DBD7CACC              
+#4D9375        let
+#DBD7CACC       
+#BD976A        d
+#444444        :
+#DBD7CACC       
+#5DA994        Done
+#DBD7CACC       
+#CB7676        =>
+#DBD7CACC       
+#C98A7D77      `
+#C98A7D        done: 
+#444444        ${
+#C98A7D        d
+#444444        .
+#C98A7D        invoice
+#444444        .
+#C98A7D        vendor
+#444444        }
+#C98A7D77      `
+#444444        ,
+#DBD7CACC          
+#444444        }
+#444444        }
+#4D9375        function
+#DBD7CACC       
+#80A665        total
+#444444        (
+#BD976A        jobs
+#444444        :
+#DBD7CACC       
+#5DA994        Job
+#444444        [])
+#DBD7CACC       
+#CB7676        ->
+#DBD7CACC       
+#5DA994        float
+#DBD7CACC       
+#444444        {
+#DBD7CACC          
+#BD976A        jobs
+#DBD7CACC              
+#444444        .
+#80A665        filter_map
+#444444        ((
+#BD976A        j
+#444444        )
+#DBD7CACC       
+#CB7676        ->
+#DBD7CACC       
+#444444        {
+#DBD7CACC                  
+#4D9375        if
+#DBD7CACC       
+#4D9375        let
+#DBD7CACC       
+#BD976A        d
+#444444        :
+#DBD7CACC       
+#5DA994        Done
+#DBD7CACC       
+#444444        =
+#DBD7CACC       j 
+#444444        {
+#DBD7CACC                      
+#BD976A        d
+#444444        .
+#BD976A        invoice
+#DBD7CACC                  
+#444444        }
+#DBD7CACC       
+#4D9375        else
+#DBD7CACC       
+#444444        {
+#DBD7CACC                      
+#CB7676        null
+#DBD7CACC                  
+#444444        }
+#DBD7CACC              
+#444444        })
+#DBD7CACC              
+#444444        .
+#80A665        flat_map
+#444444        ((
+#BD976A        inv
+#444444        )
+#DBD7CACC       
+#CB7676        ->
+#DBD7CACC       
+#444444        {
+#DBD7CACC                  
+#BD976A        inv
+#444444        .
+#BD976A        items
+#DBD7CACC              
+#444444        })
+#DBD7CACC              
+#444444        .
+#80A665        reduce
+#444444        (
+#DBD7CACC                  
+#444444        (
+#BD976A        sum
+#444444        ,
+#DBD7CACC       
+#BD976A        item
+#444444        )
+#DBD7CACC       
+#CB7676        ->
+#DBD7CACC       
+#444444        {
+#DBD7CACC                      
+#BD976A        sum
+#DBD7CACC       
+#CB7676        +
+#DBD7CACC       
+#BD976A        item
+#444444        .
+#BD976A        amount
+#DBD7CACC                  
+#444444        },
+#DBD7CACC                  
+#4C9A91        0.0
+#444444        ,
+#DBD7CACC              
+#444444        )
+#444444        }
+#4D9375        function
+#DBD7CACC       
+#80A665        extract_all
+#444444        (
+#BD976A        texts
+#444444        :
+#DBD7CACC       
+#5DA994        string
+#444444        [])
+#DBD7CACC       
+#CB7676        ->
+#DBD7CACC       
+#5DA994        Invoice
+#444444        []
+#DBD7CACC       
+#444444        {
+#DBD7CACC          
+#4D9375        let
+#DBD7CACC       
+#BD976A        limit
+#DBD7CACC       
+#444444        =
+#DBD7CACC       
+#B8A965        baml
+#444444        .
+#BD976A        spawn
+#444444        .
+#BD976A        Limit
+#444444        .
+#80A665        new
+#444444        (
+#4C9A91        4
+#444444        );
+#DBD7CACC          
+#4D9375        let
+#DBD7CACC       
+#BD976A        futures
+#DBD7CACC       
+#444444        =
+#DBD7CACC       
+#BD976A        texts
+#444444        .
+#80A665        map
+#444444        ((
+#BD976A        t
+#444444        )
+#DBD7CACC       
+#CB7676        ->
+#DBD7CACC       
+#444444        {
+#DBD7CACC              
+#CB7676        spawn
+#DBD7CACC       
+#CB7676        with
+#DBD7CACC       
+#BD976A        limit
+#DBD7CACC       
+#444444        {
+#DBD7CACC       
+#80A665        Extract
+#444444        (
+#BD976A        t
+#444444        )
+#DBD7CACC       
+#444444        }
+#DBD7CACC          
+#444444        });
+#DBD7CACC          
+#CB7676        await
+#DBD7CACC       
+#B8A965        baml
+#444444        .
+#BD976A        future
+#444444        .
+#80A665        all
+#444444        (
+#BD976A        futures
+#444444        )
+#444444        }
+#4D9375        function
+#DBD7CACC       
+#80A665        parse_count
+#444444        (
+#BD976A        text
+#444444        :
+#DBD7CACC       
+#5DA994        string
+#444444        )
+#DBD7CACC       
+#CB7676        ->
+#DBD7CACC       
+#5DA994        int
+#DBD7CACC       
+#444444        {
+#DBD7CACC          
+#B8A965        baml
+#444444        .
+#BD976A        Int
+#444444        .
+#80A665        parse
+#444444        (
+#BD976A        text
+#444444        )
+#DBD7CACC       
+#4D9375        catch
+#DBD7CACC       
+#444444        (
+#BD976A        e
+#444444        )
+#DBD7CACC       
+#444444        {
+#DBD7CACC              
+#B8A965        baml
+#444444        .
+#80A665        errors
+#444444        .
+#5DA994        ParseError
+#DBD7CACC       
+#CB7676        =>
+#DBD7CACC       
+#4C9A91        0
+#DBD7CACC          
+#444444        }
+#444444        }
+#4D9375        test
+#DBD7CACC       
+#C98A7D77      "
+#C98A7D        status and totals without calling the model
+#C98A7D77      "
+#DBD7CACC       
+#444444        {
+#DBD7CACC          
+#4D9375        let
+#DBD7CACC       
+#BD976A        reply
+#DBD7CACC       
+#444444        =
+#DBD7CACC       
+#C98A7D77      `
+#C98A7D        {"seller": "Acme", "status": "final", "items": [], "note": null}
+#C98A7D77      `
+#444444        ;
+#DBD7CACC          
+#4D9375        let
+#DBD7CACC       
+#BD976A        inv
+#DBD7CACC       
+#444444        =
+#DBD7CACC       
+#BD976A        Extract
+#DBD7CACC      @
+#80A665        spec
+#444444        (
+#C98A7D77      "
+#C98A7D        raw
+#C98A7D77      "
+#444444        ).
+#80A665        parse
+#444444        (
+#BD976A        reply
+#444444        );
+#DBD7CACC          
+#BD976A        inv
+#444444        .
+#BD976A        items
+#444444        .
+#80A665        push
+#444444        (
+#5DA994        LineItem
+#DBD7CACC       
+#444444        {
+#DBD7CACC       
+#BD976A        name
+#444444        :
+#DBD7CACC       
+#C98A7D77      "
+#C98A7D        srv
+#C98A7D77      "
+#444444        ,
+#DBD7CACC       
+#BD976A        amount
+#444444        :
+#DBD7CACC       
+#4C9A91        900.0
+#444444        ,
+#DBD7CACC       
+#BD976A        priority
+#444444        :
+#DBD7CACC       
+#BD976A        Priority
+#444444        .
+#BD976A        High
+#DBD7CACC       
+#444444        });
+#DBD7CACC          
+#4D9375        let
+#DBD7CACC       
+#BD976A        jobs
+#444444        :
+#DBD7CACC       
+#5DA994        Job
+#444444        []
+#DBD7CACC       
+#444444        =
+#DBD7CACC       
+#444444        [
+#5DA994        Queued
+#DBD7CACC       
+#444444        {},
+#DBD7CACC       
+#5DA994        Retrying
+#DBD7CACC       
+#444444        {
+#DBD7CACC       
+#BD976A        attempt
+#444444        :
+#DBD7CACC       
+#4C9A91        3
+#DBD7CACC       
+#444444        },
+#DBD7CACC       
+#5DA994        Done
+#DBD7CACC       
+#444444        {
+#DBD7CACC       
+#BD976A        invoice
+#444444        :
+#DBD7CACC       
+#BD976A        inv
+#DBD7CACC       
+#444444        }];
+#DBD7CACC          
+#BD976A        assert
+#444444        .
+#80A665        equal
+#444444        (
+#DBD7CACC              
+#BD976A        jobs
+#444444        .
+#80A665        map
+#444444        ((
+#BD976A        j
+#444444        )
+#DBD7CACC       
+#CB7676        ->
+#DBD7CACC       
+#444444        {
+#DBD7CACC                  
+#80A665        status
+#444444        (
+#BD976A        j
+#444444        )
+#DBD7CACC              
+#444444        }),
+#DBD7CACC              
+#444444        [
+#C98A7D77      "
+#C98A7D        queued
+#C98A7D77      "
+#444444        ,
+#DBD7CACC       
+#C98A7D77      "
+#C98A7D        giving up
+#C98A7D77      "
+#444444        ,
+#DBD7CACC       
+#C98A7D77      "
+#C98A7D        done: Acme
+#C98A7D77      "
+#444444        ],
+#DBD7CACC          
+#444444        );
+#DBD7CACC          
+#BD976A        assert
+#444444        .
+#80A665        equal
+#444444        (
+#5DA994        Report
+#DBD7CACC       
+#444444        {
+#DBD7CACC       
+#BD976A        jobs
+#444444        :
+#DBD7CACC       
+#BD976A        jobs
+#DBD7CACC       
+#444444        }.
+#80A665        label
+#444444        (),
+#DBD7CACC       
+#C98A7D77      "
+#C98A7D        3 jobs, 900.0 billed
+#C98A7D77      "
+#444444        );
+#DBD7CACC          
+#BD976A        assert
+#444444        .
+#80A665        equal
+#444444        (
+#80A665        parse_count
+#444444        (
+#C98A7D77      "
+#C98A7D        x
+#C98A7D77      "
+#444444        ),
+#DBD7CACC       
+#4C9A91        0
+#444444        )
+#444444        }
+#758575DD      // From https://github.com/BoundaryML/textMate-baml/blob/main/samples/baml.sample

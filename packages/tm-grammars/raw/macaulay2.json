@@ -207,6 +207,19 @@
       "match": "/{4}(?:/{2})*(?!/)",
       "name": "constant.character.escape.macaulay2"
     },
+    "string-escapes": {
+      "comment": "A separate rule so that SimpleDoc can add its own escape in front.",
+      "patterns": [
+        {
+          "match": "\\\\(?:[ntrabvfeE\"\\\\]|x[0-9a-fA-F]{2}|u[0-9a-fA-F]{4}|[0-7]{1,3})",
+          "name": "constant.character.escape.macaulay2"
+        },
+        {
+          "match": "\\\\.",
+          "name": "invalid.illegal.unrecognized-escape.macaulay2"
+        }
+      ]
+    },
     "strings": {
       "patterns": [
         {
@@ -215,12 +228,7 @@
           "name": "string.quoted.double.macaulay2",
           "patterns": [
             {
-              "match": "\\\\(?:[ntrabvfeE\"\\\\]|x[0-9a-fA-F]{2}|u[0-9a-fA-F]{4}|[0-7]{1,3})",
-              "name": "constant.character.escape.macaulay2"
-            },
-            {
-              "match": "\\\\.",
-              "name": "invalid.illegal.unrecognized-escape.macaulay2"
+              "include": "#string-escapes"
             }
           ]
         }

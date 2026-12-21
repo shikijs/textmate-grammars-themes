@@ -2047,7 +2047,7 @@
               "name": "keyword.keyword.key.tsrx"
             }
           },
-          "match": "\\(\\s*(?:(let|const|var)\\s+)?([$_[:alpha:]][$_[:alnum:]]*)\\s+(of)\\s+([^;]+?)\\s*;\\s*(?:(index)\\s+([$_[:alpha:]][$_[:alnum:]]*)(?:\\s*;\\s*(key)\\s+([^)]+?))?|(key)\\s+([^)]+?))\\s*\\)",
+          "match": "\\(\\s*(?:(let|const|var|using|await\\s+using)\\s+)?([$_[:alpha:]][$_[:alnum:]]*)\\s+(of)\\s+([^;]+?)\\s*;\\s*(?:(index)\\s+([$_[:alpha:]][$_[:alnum:]]*)(?:\\s*;\\s*(key)\\s+([^)]+?))?|(key)\\s+([^)]+?))\\s*\\)",
           "name": "meta.for-of-tsrx"
         },
         {
@@ -3545,7 +3545,7 @@
           "name": "entity.name.tag.js"
         }
       },
-      "end": "(</)(script)(>)",
+      "end": "(</)(script)[\\t\\n\\f\\r ]*(>)|(</)(script)[\\t\\n\\f\\r ]*$",
       "endCaptures": {
         "1": {
           "name": "punctuation.definition.tag.begin.js"
@@ -3555,6 +3555,12 @@
         },
         "3": {
           "name": "punctuation.definition.tag.end.js"
+        },
+        "4": {
+          "name": "punctuation.definition.tag.begin.js"
+        },
+        "5": {
+          "name": "entity.name.tag.js"
         }
       },
       "name": "script.tag.js",
@@ -3567,7 +3573,7 @@
             }
           },
           "contentName": "source.ts",
-          "end": "(?=</script>)",
+          "end": "(?=</script[\\t\\n\\f\\r ]*(?:>|$))",
           "patterns": [
             {
               "include": "source.ts"
@@ -3607,7 +3613,7 @@
           "name": "entity.name.tag.js"
         }
       },
-      "end": "(/>)|(</)(style)(>)",
+      "end": "(/>)|(</)(style)[\\t\\n\\f\\r ]*(>)|(</)(style)[\\t\\n\\f\\r ]*$",
       "endCaptures": {
         "1": {
           "name": "punctuation.definition.tag.end.js"
@@ -3620,6 +3626,12 @@
         },
         "4": {
           "name": "punctuation.definition.tag.end.js"
+        },
+        "5": {
+          "name": "punctuation.definition.tag.begin.js"
+        },
+        "6": {
+          "name": "entity.name.tag.js"
         }
       },
       "name": "style.tag.js",
@@ -3632,7 +3644,7 @@
             }
           },
           "contentName": "source.css",
-          "end": "(?=</style>)",
+          "end": "(?=</style[\\t\\n\\f\\r ]*(?:>|$))",
           "patterns": [
             {
               "include": "source.css"
@@ -5907,6 +5919,14 @@
         {
           "match": "(?<![$_[:alnum:]])(const|let|var)(?![$_[:alnum:]])",
           "name": "storage.type.js"
+        },
+        {
+          "captures": {
+            "2": {
+              "name": "storage.type.js"
+            }
+          },
+          "match": "(?<=\\()(\\s*)((?:await\\s+)?using)(?=\\s+[$_[:alpha:]][$_[:alnum:]]*\\s+of(?![$_[:alnum:]]))"
         },
         {
           "match": "(?<![$_[:alnum:]])(of|in|key|index)(?![$_[:alnum:]])",

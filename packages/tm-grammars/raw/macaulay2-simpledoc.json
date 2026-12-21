@@ -86,12 +86,15 @@
       "comment": "Sections whose bodies are further sections. No begin/while: the nested keywords are matched by the root patterns anyway.",
       "match": "^[ \\t]*(Consequences|Description|Synopsis|Node)[ \\t]*$"
     },
+    "escaped-at": {
+      "match": "\\\\@",
+      "name": "constant.character.escape.simpledoc.macaulay2"
+    },
     "inline": {
       "comment": "Prose is TeX with @...@ escaping to an arbitrary Macaulay2 expression. \\@ is a literal @.",
       "patterns": [
         {
-          "match": "\\\\@",
-          "name": "constant.character.escape.simpledoc.macaulay2"
+          "include": "#escaped-at"
         },
         {
           "begin": "(?<!\\\\)@",
@@ -109,12 +112,32 @@
           "name": "meta.embedded.line.macaulay2",
           "patterns": [
             {
+              "include": "#escaped-at"
+            },
+            {
+              "include": "#inline-string"
+            },
+            {
               "include": "source.m2"
             }
           ]
         },
         {
           "include": "#tex"
+        }
+      ]
+    },
+    "inline-string": {
+      "begin": "\"",
+      "comment": "SimpleDoc replaces every \\@ in an @...@ expression with @ before evaluating it, so \\@ is a valid escape in a string there.",
+      "end": "\"",
+      "name": "string.quoted.double.macaulay2",
+      "patterns": [
+        {
+          "include": "#escaped-at"
+        },
+        {
+          "include": "source.m2#string-escapes"
         }
       ]
     },
@@ -202,7 +225,7 @@
               ]
             }
           },
-          "match": "^[ \\t]*([*>] )?(\\S.*)$"
+          "match": "^[ \\t]*(?:([*>] )[ \\t]*)?(\\S.*)$"
         }
       ]
     },
@@ -213,7 +236,7 @@
           "name": "keyword.other.simpledoc.macaulay2"
         }
       },
-      "comment": "Subnodes and Tree. Entry prefixes are recognised by their first two characters, the space included, so \"*matrix\" is a documentation key rather than a link.",
+      "comment": "Subnodes and Tree. Entry prefixes are recognised by their first two characters, the space included, so \"*matrix\" is a documentation key rather than a link. Any further spaces before the key are ignored, since the key is evaluated.",
       "patterns": [
         {
           "include": "#comment-line"

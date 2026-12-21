@@ -1,0 +1,326 @@
+#CB7676        ...@
+#4D9375        shared/theme
+#4D9375        title
+#444444        :
+#DBD7CACC       
+#444444        |md
+#DBD7CACC        # Checkout service
+#DBD7CACC        Requests flow from the **browser** to `postgres`.
+#444444        |
+#DBD7CACC       
+#444444        {
+#4D9375        near
+#444444        :
+#DBD7CACC       
+#C98A7D        top-center
+#444444        }
+#444444        """
+#758575DD      Block comments can span
+#758575DD      several lines.
+#444444        """
+#4D9375        vars
+#444444        :
+#DBD7CACC       
+#444444        {
+#DBD7CACC        
+#4D9375        region
+#444444        :
+#DBD7CACC       
+#C98A7D        us-east-1
+#DBD7CACC        
+#4D9375        replicas
+#444444        :
+#DBD7CACC       
+#4C9A91        3
+#444444        }
+#4D9375        classes
+#444444        :
+#DBD7CACC       
+#444444        {
+#DBD7CACC        
+#4D9375        service
+#444444        :
+#DBD7CACC       
+#444444        {
+#DBD7CACC          
+#4D9375        shape
+#444444        :
+#DBD7CACC       
+#C98A7D        hexagon
+#DBD7CACC          
+#4D9375        style
+#444444        :
+#DBD7CACC       
+#444444        {
+#DBD7CACC            
+#4D9375        fill
+#444444        :
+#DBD7CACC       
+#444444        "
+#C98A7D        #e3f2fd
+#444444        "
+#DBD7CACC            
+#4D9375        stroke-width
+#444444        :
+#DBD7CACC       
+#4C9A91        2
+#DBD7CACC            
+#4D9375        shadow
+#444444        :
+#DBD7CACC       
+#4D9375        true
+#DBD7CACC          
+#444444        }
+#DBD7CACC        
+#444444        }
+#444444        }
+#758575DD      # Shapes, labels and containers
+#4D9375        user
+#444444        :
+#DBD7CACC       
+#C98A7D        Customer
+#DBD7CACC       
+#444444        {
+#4D9375        shape
+#444444        :
+#DBD7CACC       
+#C98A7D        person
+#444444        }
+#4D9375        user
+#444444        .
+#4D9375        tooltip
+#444444        :
+#DBD7CACC       
+#444444        '
+#C98A7D        Signed in
+#444444        '
+#4D9375        cloud
+#444444        :
+#DBD7CACC       
+#C98A7D        AWS $
+#444444        {
+#4D9375        region
+#444444        }
+#DBD7CACC       
+#444444        {
+#DBD7CACC        
+#4D9375        api
+#444444        :
+#DBD7CACC       
+#C98A7D        API gateway
+#DBD7CACC       
+#444444        {
+#4D9375        class
+#444444        :
+#DBD7CACC       
+#C98A7D        service
+#444444        }
+#DBD7CACC        
+#4D9375        workers
+#444444        :
+#DBD7CACC       
+#C98A7D        Workers
+#DBD7CACC       
+#444444        {
+#DBD7CACC          
+#4D9375        style
+#444444        .
+#4D9375        multiple
+#444444        :
+#DBD7CACC       
+#4D9375        true
+#DBD7CACC          
+#4D9375        width
+#444444        :
+#DBD7CACC       
+#4C9A91        240
+#DBD7CACC          
+#4D9375        tooltip
+#444444        :
+#DBD7CACC       
+#444444        "
+#C98A7D        Scaled to ${replicas} replicas
+#444444        "
+#DBD7CACC        
+#444444        }
+#DBD7CACC        
+#4D9375        db
+#444444        :
+#DBD7CACC       
+#C98A7D        Postgres
+#DBD7CACC       
+#444444        {
+#4D9375        shape
+#444444        :
+#DBD7CACC       
+#C98A7D        cylinder
+#444444        }
+#444444        }
+#758575DD      # Connections
+#4D9375        user 
+#444444        ->
+#DBD7CACC       
+#4D9375        cloud
+#444444        .
+#4D9375        api
+#444444        :
+#DBD7CACC       
+#C98A7D        HTTPS
+#4D9375        cloud
+#444444        .
+#4D9375        api
+#DBD7CACC       
+#444444        <-
+#DBD7CACC       
+#4D9375        cloud
+#444444        .
+#4D9375        workers
+#444444        :
+#DBD7CACC       
+#C98A7D        poll
+#4D9375        cloud
+#444444        .
+#4D9375        workers
+#DBD7CACC       
+#444444        <->
+#DBD7CACC       
+#4D9375        cloud
+#444444        .
+#4D9375        db
+#444444        :
+#DBD7CACC       
+#C98A7D        read/write
+#DBD7CACC       
+#444444        {
+#4D9375        style
+#444444        .
+#4D9375        stroke-dash
+#444444        :
+#DBD7CACC       
+#C98A7D        3
+#444444        }
+#4D9375        cloud
+#444444        .
+#4D9375        api 
+#444444        --
+#DBD7CACC       
+#4D9375        user
+#444444        :
+#DBD7CACC       
+#C98A7D        session
+#4D9375        cloud
+#444444        .
+#4D9375        db 
+#444444        ->
+#DBD7CACC       
+#4D9375        backup
+#444444        :
+#DBD7CACC       
+#C98A7D        nightly
+#DBD7CACC       
+#444444        {
+#DBD7CACC        
+#4D9375        target-arrowhead
+#444444        :
+#DBD7CACC       
+#444444        {
+#4D9375        shape
+#444444        :
+#DBD7CACC       
+#C98A7D        diamond
+#444444        }
+#DBD7CACC        
+#4D9375        style
+#444444        .
+#4D9375        opacity
+#444444        :
+#DBD7CACC       
+#4C9A91        0.6
+#DBD7CACC        
+#4D9375        style
+#444444        .
+#4D9375        animated
+#444444        :
+#DBD7CACC       
+#4D9375        false
+#444444        }
+#4D9375        orders
+#444444        :
+#DBD7CACC       
+#444444        {
+#DBD7CACC        
+#4D9375        shape
+#444444        :
+#DBD7CACC       
+#C98A7D        sql_table
+#DBD7CACC        
+#4D9375        id
+#444444        :
+#DBD7CACC       
+#C98A7D        int
+#DBD7CACC       
+#444444        {
+#4D9375        constraint
+#444444        :
+#DBD7CACC       
+#C98A7D        primary_key
+#444444        }
+#DBD7CACC        
+#4D9375        user_id
+#444444        :
+#DBD7CACC       
+#C98A7D        int
+#DBD7CACC       
+#444444        {
+#4D9375        constraint
+#444444        :
+#DBD7CACC       
+#C98A7D        foreign_key
+#444444        }
+#DBD7CACC        
+#4D9375        total
+#444444        :
+#DBD7CACC       
+#C98A7D        decimal(10, 2)
+#444444        }
+#4D9375        handler
+#444444        :
+#DBD7CACC       
+#444444        |go
+#DBD7CACC        func handle(w http.ResponseWriter, r *http.Request) {
+#DBD7CACC          w.WriteHeader(200)
+#DBD7CACC        }
+#444444        |
+#4D9375        logo
+#444444        :
+#DBD7CACC       
+#CB7676        @
+#4D9375        assets/logo
+#4D9375        legacy_cache
+#444444        :
+#DBD7CACC       
+#CB7676        null
+#CB7676        *
+#444444        .
+#4D9375        style
+#444444        .
+#4D9375        font-size
+#444444        :
+#DBD7CACC       
+#4C9A91        14
+#444444        (
+#CB7676        **
+#DBD7CACC       
+#444444        ->
+#DBD7CACC       
+#CB7676        **
+#444444        )[*].
+#4D9375        style
+#444444        .
+#4D9375        stroke
+#444444        :
+#DBD7CACC       
+#444444        "
+#C98A7D        #455a64
+#444444        "
+#758575DD      # Syntax reference: https://d2lang.com/tour/intro

@@ -1,5 +1,5 @@
 {
-  "comment": "Textmate bundle for Elixir Programming Language.",
+  "comment": "Syntax Parser for Elixir Programming Language.",
   "displayName": "Elixir",
   "fileTypes": [
     "ex",
@@ -8,985 +8,2612 @@
   "firstLineMatch": "^#!/.*\\belixir",
   "foldingStartMarker": "(after|else|catch|rescue|\\-\\>|\\{|\\[|do)\\s*$",
   "foldingStopMarker": "^\\s*((\\}|\\]|after|else|catch|rescue)\\s*$|end\\b)",
-  "keyEquivalent": "^~E",
-  "name": "elixir",
-  "patterns": [
-    {
-      "begin": "\\b(fn)\\b(?!.*->)",
-      "beginCaptures": {
-        "1": {
-          "name": "keyword.control.elixir"
-        }
-      },
-      "end": "$",
+  "injections": {
+    "R:text.html.elixir meta.tag meta.attribute string.quoted": {
+      "comment": "Uses R: to ensure this matches after any other injections.",
       "patterns": [
         {
-          "include": "#core_syntax"
-        }
-      ]
-    },
-    {
-      "captures": {
-        "1": {
-          "name": "entity.name.type.class.elixir"
-        },
-        "2": {
-          "name": "punctuation.separator.method.elixir"
-        },
-        "3": {
-          "name": "entity.name.function.elixir"
-        }
-      },
-      "match": "([A-Z]\\w+)\\s*(\\.)\\s*([a-z_]\\w*[!?]?)"
-    },
-    {
-      "captures": {
-        "1": {
-          "name": "constant.other.symbol.elixir"
-        },
-        "2": {
-          "name": "punctuation.separator.method.elixir"
-        },
-        "3": {
-          "name": "entity.name.function.elixir"
-        }
-      },
-      "match": "(\\:\\w+)\\s*(\\.)\\s*([_]?\\w*[!?]?)"
-    },
-    {
-      "captures": {
-        "1": {
-          "name": "keyword.operator.other.elixir"
-        },
-        "2": {
-          "name": "entity.name.function.elixir"
-        }
-      },
-      "match": "(\\|\\>)\\s*([a-z_]\\w*[!?]?)"
-    },
-    {
-      "match": "\\b[a-z_]\\w*[!?]?(?=\\s*\\.?\\s*\\()",
-      "name": "entity.name.function.elixir"
-    },
-    {
-      "begin": "\\b(fn)\\b(?=.*->)",
-      "beginCaptures": {
-        "1": {
-          "name": "keyword.control.elixir"
-        }
-      },
-      "end": "(?>(->)|(when)|(\\)))",
-      "endCaptures": {
-        "1": {
-          "name": "keyword.operator.other.elixir"
-        },
-        "2": {
-          "name": "keyword.control.elixir"
-        },
-        "3": {
-          "name": "punctuation.section.function.elixir"
-        }
-      },
-      "patterns": [
-        {
-          "include": "#core_syntax"
-        }
-      ]
-    },
-    {
-      "include": "#core_syntax"
-    },
-    {
-      "begin": "^(?=.*->)((?![^\"']*(\"|')[^\"']*->)|(?=.*->[^\"']*(\"|')[^\"']*->))((?!.*\\([^\\)]*->)|(?=[^\\(\\)]*->)|(?=\\s*\\(.*\\).*->))((?!.*\\b(fn)\\b)|(?=.*->.*\\bfn\\b))",
-      "beginCaptures": {
-        "1": {
-          "name": "keyword.control.elixir"
-        }
-      },
-      "end": "(?>(->)|(when)|(\\)))",
-      "endCaptures": {
-        "1": {
-          "name": "keyword.operator.other.elixir"
-        },
-        "2": {
-          "name": "keyword.control.elixir"
-        },
-        "3": {
-          "name": "punctuation.section.function.elixir"
-        }
-      },
-      "patterns": [
-        {
-          "include": "#core_syntax"
+          "include": "text.elixir"
         }
       ]
     }
-  ],
-  "repository": {
-    "core_syntax": {
+  },
+  "name": "elixir",
+  "patterns": [
+    {
+      "captures": {
+        "1": {
+          "name": "keyword.control.module.elixir"
+        },
+        "2": {
+          "name": "entity.name.type.module.elixir"
+        }
+      },
+      "match": "^\\s*(defmodule|defprotocol|defimpl)\\s+(([A-Z][A-Za-z0-9_]*\\s*(\\.)\\s*)*[A-Z][A-Za-z0-9_]*)",
+      "name": "meta.module.elixir"
+    },
+    {
+      "begin": "@(module|type)?doc\\s*(~s)?\"\"\"",
+      "comment": "@doc with interpolated heredocs",
+      "end": "\\s*\"\"\"",
+      "name": "comment.documentation.heredoc.elixir",
       "patterns": [
         {
-          "begin": "^\\s*(defmodule)\\b",
-          "beginCaptures": {
-            "1": {
-              "name": "keyword.control.module.elixir"
-            }
-          },
-          "end": "\\b(do)\\b",
-          "endCaptures": {
-            "1": {
-              "name": "keyword.control.module.elixir"
-            }
-          },
-          "name": "meta.module.elixir",
-          "patterns": [
-            {
-              "match": "\\b[A-Z]\\w*(?=\\.)",
-              "name": "entity.other.inherited-class.elixir"
-            },
-            {
-              "match": "\\b[A-Z]\\w*\\b",
-              "name": "entity.name.type.class.elixir"
-            }
-          ]
+          "include": "#interpolated_elixir"
         },
         {
-          "begin": "^\\s*(defprotocol)\\b",
-          "beginCaptures": {
-            "1": {
-              "name": "keyword.control.protocol.elixir"
-            }
-          },
-          "end": "\\b(do)\\b",
-          "endCaptures": {
-            "1": {
-              "name": "keyword.control.protocol.elixir"
-            }
-          },
-          "name": "meta.protocol_declaration.elixir",
-          "patterns": [
-            {
-              "match": "\\b[A-Z]\\w*\\b",
-              "name": "entity.name.type.protocol.elixir"
-            }
-          ]
-        },
-        {
-          "begin": "^\\s*(defimpl)\\b",
-          "beginCaptures": {
-            "1": {
-              "name": "keyword.control.protocol.elixir"
-            }
-          },
-          "end": "\\b(do)\\b",
-          "endCaptures": {
-            "1": {
-              "name": "keyword.control.protocol.elixir"
-            }
-          },
-          "name": "meta.protocol_implementation.elixir",
-          "patterns": [
-            {
-              "match": "\\b[A-Z]\\w*\\b",
-              "name": "entity.name.type.protocol.elixir"
-            }
-          ]
-        },
-        {
-          "begin": "^\\s*(def|defmacro|defdelegate|defguard)\\s+((?>[a-zA-Z_]\\w*(?>\\.|::))?(?>[a-zA-Z_]\\w*(?>[?!]|=(?!>))?|===?|>[>=]?|<=>|<[<=]?|[%&`/\\|]|\\*\\*?|=?~|[-+]@?|\\[\\]=?))((\\()|\\s*)",
-          "beginCaptures": {
-            "1": {
-              "name": "keyword.control.module.elixir"
-            },
-            "2": {
-              "name": "entity.name.function.public.elixir"
-            },
-            "4": {
-              "name": "punctuation.section.function.elixir"
-            }
-          },
-          "end": "(\\bdo:)|(\\bdo\\b)|(?=\\s+(def|defn|defmacro|defdelegate|defguard)\\b)",
-          "endCaptures": {
-            "1": {
-              "name": "constant.other.keywords.elixir"
-            },
-            "2": {
-              "name": "keyword.control.module.elixir"
-            }
-          },
-          "name": "meta.function.public.elixir",
-          "patterns": [
-            {
-              "include": "$self"
-            },
-            {
-              "begin": "\\s(\\\\\\\\)",
-              "beginCaptures": {
-                "1": {
-                  "name": "keyword.operator.other.elixir"
-                }
-              },
-              "end": ",|\\)|$",
-              "patterns": [
-                {
-                  "include": "$self"
-                }
-              ]
-            },
-            {
-              "match": "\\b(is_atom|is_binary|is_bitstring|is_boolean|is_float|is_function|is_integer|is_list|is_map|is_nil|is_number|is_pid|is_port|is_record|is_reference|is_tuple|is_exception|abs|bit_size|byte_size|div|elem|hd|length|map_size|node|rem|round|tl|trunc|tuple_size)\\b",
-              "name": "keyword.control.elixir"
-            }
-          ]
-        },
-        {
-          "begin": "^\\s*(defp|defnp|defmacrop|defguardp)\\s+((?>[a-zA-Z_]\\w*(?>\\.|::))?(?>[a-zA-Z_]\\w*(?>[?!]|=(?!>))?|===?|>[>=]?|<=>|<[<=]?|[%&`/\\|]|\\*\\*?|=?~|[-+]@?|\\[\\]=?))((\\()|\\s*)",
-          "beginCaptures": {
-            "1": {
-              "name": "keyword.control.module.elixir"
-            },
-            "2": {
-              "name": "entity.name.function.private.elixir"
-            },
-            "4": {
-              "name": "punctuation.section.function.elixir"
-            }
-          },
-          "end": "(\\bdo:)|(\\bdo\\b)|(?=\\s+(defp|defmacrop|defguardp)\\b)",
-          "endCaptures": {
-            "1": {
-              "name": "constant.other.keywords.elixir"
-            },
-            "2": {
-              "name": "keyword.control.module.elixir"
-            }
-          },
-          "name": "meta.function.private.elixir",
-          "patterns": [
-            {
-              "include": "$self"
-            },
-            {
-              "begin": "\\s(\\\\\\\\)",
-              "beginCaptures": {
-                "1": {
-                  "name": "keyword.operator.other.elixir"
-                }
-              },
-              "end": ",|\\)|$",
-              "patterns": [
-                {
-                  "include": "$self"
-                }
-              ]
-            },
-            {
-              "match": "\\b(is_atom|is_binary|is_bitstring|is_boolean|is_float|is_function|is_integer|is_list|is_map|is_nil|is_number|is_pid|is_port|is_record|is_reference|is_tuple|is_exception|abs|bit_size|byte_size|div|elem|hd|length|map_size|node|rem|round|tl|trunc|tuple_size)\\b",
-              "name": "keyword.control.elixir"
-            }
-          ]
-        },
-        {
-          "begin": "\\s*~L\"\"\"",
-          "comment": "Leex Sigil",
-          "end": "\\s*\"\"\"",
-          "name": "sigil.leex",
-          "patterns": [
-            {
-              "include": "text.elixir"
-            },
-            {
-              "include": "text.html.basic"
-            }
-          ]
-        },
-        {
-          "begin": "\\s*~H\"\"\"",
-          "comment": "HEEx Sigil",
-          "end": "\\s*\"\"\"",
-          "name": "sigil.heex",
-          "patterns": [
-            {
-              "include": "text.elixir"
-            },
-            {
-              "include": "text.html.basic"
-            }
-          ]
-        },
-        {
-          "begin": "@(module|type)?doc (~[a-z])?\"\"\"",
-          "comment": "@doc with heredocs is treated as documentation",
-          "end": "\\s*\"\"\"",
-          "name": "comment.block.documentation.heredoc",
-          "patterns": [
-            {
-              "include": "#interpolated_elixir"
-            },
-            {
-              "include": "#escaped_char"
-            }
-          ]
-        },
-        {
-          "begin": "@(module|type)?doc ~[A-Z]\"\"\"",
-          "comment": "@doc with heredocs is treated as documentation",
-          "end": "\\s*\"\"\"",
-          "name": "comment.block.documentation.heredoc"
-        },
-        {
-          "begin": "@(module|type)?doc (~[a-z])?'''",
-          "comment": "@doc with heredocs is treated as documentation",
-          "end": "\\s*'''",
-          "name": "comment.block.documentation.heredoc",
-          "patterns": [
-            {
-              "include": "#interpolated_elixir"
-            },
-            {
-              "include": "#escaped_char"
-            }
-          ]
-        },
-        {
-          "begin": "@(module|type)?doc ~[A-Z]'''",
-          "comment": "@doc with heredocs is treated as documentation",
-          "end": "\\s*'''",
-          "name": "comment.block.documentation.heredoc"
-        },
-        {
-          "comment": "@doc false is treated as documentation",
-          "match": "@(module|type)?doc false",
-          "name": "comment.block.documentation.false"
-        },
-        {
-          "begin": "@(module|type)?doc \"",
-          "comment": "@doc with string is treated as documentation",
-          "end": "\"",
-          "name": "comment.block.documentation.string",
-          "patterns": [
-            {
-              "include": "#interpolated_elixir"
-            },
-            {
-              "include": "#escaped_char"
-            }
-          ]
-        },
-        {
-          "match": "(?<!\\.)\\b(do|end|case|bc|lc|for|if|cond|unless|try|receive|fn|defmodule|defp?|defprotocol|defimpl|defrecord|defstruct|defnp?|defmacrop?|defguardp?|defdelegate|defexception|defoverridable|exit|after|rescue|catch|else|raise|reraise|throw|import|require|alias|use|quote|unquote|super|with)\\b(?![?!:])",
-          "name": "keyword.control.elixir"
-        },
-        {
-          "comment": " as above, just doesn't need a 'end' and does a logic operation",
-          "match": "(?<!\\.)\\b(and|not|or|when|xor|in)\\b",
-          "name": "keyword.operator.elixir"
-        },
-        {
-          "match": "\\b[A-Z]\\w*\\b",
-          "name": "entity.name.type.class.elixir"
-        },
-        {
-          "match": "\\b(nil|true|false)\\b(?![?!])",
-          "name": "constant.language.elixir"
-        },
-        {
-          "match": "\\b(__(CALLER|ENV|MODULE|DIR|STACKTRACE)__)\\b(?![?!])",
-          "name": "variable.language.elixir"
-        },
-        {
-          "captures": {
-            "1": {
-              "name": "punctuation.definition.variable.elixir"
-            }
-          },
-          "match": "(@)[a-zA-Z_]\\w*",
-          "name": "variable.other.readwrite.module.elixir"
-        },
-        {
-          "captures": {
-            "1": {
-              "name": "punctuation.definition.variable.elixir"
-            }
-          },
-          "match": "(&)\\d+",
-          "name": "variable.other.anonymous.elixir"
-        },
-        {
-          "match": "&(?![&])",
-          "name": "variable.other.anonymous.elixir"
-        },
-        {
-          "captures": {
-            "1": {
-              "name": "punctuation.definition.variable.elixir"
-            }
-          },
-          "match": "\\^[a-z_]\\w*",
-          "name": "variable.other.capture.elixir"
-        },
-        {
-          "match": "\\b0x[0-9A-Fa-f](?>_?[0-9A-Fa-f])*\\b",
-          "name": "constant.numeric.hex.elixir"
-        },
-        {
-          "match": "\\b\\d(?>_?\\d)*(\\.(?![^[:space:][:digit:]])(?>_?\\d)+)([eE][-+]?\\d(?>_?\\d)*)?\\b",
-          "name": "constant.numeric.float.elixir"
-        },
-        {
-          "match": "\\b\\d(?>_?\\d)*\\b",
-          "name": "constant.numeric.integer.elixir"
-        },
-        {
-          "match": "\\b0b[01](?>_?[01])*\\b",
-          "name": "constant.numeric.binary.elixir"
-        },
-        {
-          "match": "\\b0o[0-7](?>_?[0-7])*\\b",
-          "name": "constant.numeric.octal.elixir"
-        },
-        {
-          "begin": ":'",
-          "captures": {
-            "0": {
-              "name": "punctuation.definition.constant.elixir"
-            }
-          },
-          "end": "'",
-          "name": "constant.other.symbol.single-quoted.elixir",
-          "patterns": [
-            {
-              "include": "#interpolated_elixir"
-            },
-            {
-              "include": "#escaped_char"
-            }
-          ]
-        },
-        {
-          "begin": ":\"",
-          "captures": {
-            "0": {
-              "name": "punctuation.definition.constant.elixir"
-            }
-          },
-          "end": "\"",
-          "name": "constant.other.symbol.double-quoted.elixir",
-          "patterns": [
-            {
-              "include": "#interpolated_elixir"
-            },
-            {
-              "include": "#escaped_char"
-            }
-          ]
-        },
-        {
-          "begin": "(?>''')",
-          "beginCaptures": {
-            "0": {
-              "name": "punctuation.definition.string.begin.elixir"
-            }
-          },
-          "comment": "Single-quoted heredocs",
-          "end": "^\\s*'''",
-          "endCaptures": {
-            "0": {
-              "name": "punctuation.definition.string.end.elixir"
-            }
-          },
-          "name": "string.quoted.single.heredoc.elixir",
-          "patterns": [
-            {
-              "include": "#interpolated_elixir"
-            },
-            {
-              "include": "#escaped_char"
-            }
-          ]
-        },
-        {
-          "begin": "'",
-          "beginCaptures": {
-            "0": {
-              "name": "punctuation.definition.string.begin.elixir"
-            }
-          },
-          "comment": "single quoted string (allows for interpolation)",
-          "end": "'",
-          "endCaptures": {
-            "0": {
-              "name": "punctuation.definition.string.end.elixir"
-            }
-          },
-          "name": "string.quoted.single.elixir",
-          "patterns": [
-            {
-              "include": "#interpolated_elixir"
-            },
-            {
-              "include": "#escaped_char"
-            }
-          ]
-        },
-        {
-          "begin": "(?>\"\"\")",
-          "beginCaptures": {
-            "0": {
-              "name": "punctuation.definition.string.begin.elixir"
-            }
-          },
-          "comment": "Double-quoted heredocs",
-          "end": "^\\s*\"\"\"",
-          "endCaptures": {
-            "0": {
-              "name": "punctuation.definition.string.end.elixir"
-            }
-          },
-          "name": "string.quoted.double.heredoc.elixir",
-          "patterns": [
-            {
-              "include": "#interpolated_elixir"
-            },
-            {
-              "include": "#escaped_char"
-            }
-          ]
-        },
-        {
-          "begin": "\"",
-          "beginCaptures": {
-            "0": {
-              "name": "punctuation.definition.string.begin.elixir"
-            }
-          },
-          "comment": "double quoted string (allows for interpolation)",
-          "end": "\"",
-          "endCaptures": {
-            "0": {
-              "name": "punctuation.definition.string.end.elixir"
-            }
-          },
-          "name": "string.quoted.double.elixir",
-          "patterns": [
-            {
-              "include": "#interpolated_elixir"
-            },
-            {
-              "include": "#escaped_char"
-            }
-          ]
-        },
-        {
-          "begin": "~[a-z](?>\"\"\")",
-          "beginCaptures": {
-            "0": {
-              "name": "punctuation.definition.string.begin.elixir"
-            }
-          },
-          "comment": "Double-quoted heredocs sigils",
-          "end": "^\\s*\"\"\"",
-          "endCaptures": {
-            "0": {
-              "name": "punctuation.definition.string.end.elixir"
-            }
-          },
-          "name": "string.quoted.other.sigil.heredoc.elixir",
-          "patterns": [
-            {
-              "include": "#interpolated_elixir"
-            },
-            {
-              "include": "#escaped_char"
-            }
-          ]
-        },
-        {
-          "begin": "~[a-z]\\{",
-          "beginCaptures": {
-            "0": {
-              "name": "punctuation.definition.string.begin.elixir"
-            }
-          },
-          "comment": "sigil (allow for interpolation)",
-          "end": "\\}[a-z]*",
-          "endCaptures": {
-            "0": {
-              "name": "punctuation.definition.string.end.elixir"
-            }
-          },
-          "name": "string.quoted.other.sigil.elixir",
-          "patterns": [
-            {
-              "include": "#interpolated_elixir"
-            },
-            {
-              "include": "#escaped_char"
-            }
-          ]
-        },
-        {
-          "begin": "~[a-z]\\[",
-          "beginCaptures": {
-            "0": {
-              "name": "punctuation.definition.string.begin.elixir"
-            }
-          },
-          "comment": "sigil (allow for interpolation)",
-          "end": "\\][a-z]*",
-          "endCaptures": {
-            "0": {
-              "name": "punctuation.definition.string.end.elixir"
-            }
-          },
-          "name": "string.quoted.other.sigil.elixir",
-          "patterns": [
-            {
-              "include": "#interpolated_elixir"
-            },
-            {
-              "include": "#escaped_char"
-            }
-          ]
-        },
-        {
-          "begin": "~[a-z]\\<",
-          "beginCaptures": {
-            "0": {
-              "name": "punctuation.definition.string.begin.elixir"
-            }
-          },
-          "comment": "sigil (allow for interpolation)",
-          "end": "\\>[a-z]*",
-          "endCaptures": {
-            "0": {
-              "name": "punctuation.definition.string.end.elixir"
-            }
-          },
-          "name": "string.quoted.other.sigil.elixir",
-          "patterns": [
-            {
-              "include": "#interpolated_elixir"
-            },
-            {
-              "include": "#escaped_char"
-            }
-          ]
-        },
-        {
-          "begin": "~[a-z]\\(",
-          "beginCaptures": {
-            "0": {
-              "name": "punctuation.definition.string.begin.elixir"
-            }
-          },
-          "comment": "sigil (allow for interpolation)",
-          "end": "\\)[a-z]*",
-          "endCaptures": {
-            "0": {
-              "name": "punctuation.definition.string.end.elixir"
-            }
-          },
-          "name": "string.quoted.other.sigil.elixir",
-          "patterns": [
-            {
-              "include": "#interpolated_elixir"
-            },
-            {
-              "include": "#escaped_char"
-            }
-          ]
-        },
-        {
-          "begin": "~[a-z]([^\\w])",
-          "beginCaptures": {
-            "0": {
-              "name": "punctuation.definition.string.begin.elixir"
-            }
-          },
-          "comment": "sigil (allow for interpolation)",
-          "end": "\\1[a-z]*",
-          "endCaptures": {
-            "0": {
-              "name": "punctuation.definition.string.end.elixir"
-            }
-          },
-          "name": "string.quoted.other.sigil.elixir",
-          "patterns": [
-            {
-              "include": "#interpolated_elixir"
-            },
-            {
-              "include": "#escaped_char"
-            }
-          ]
-        },
-        {
-          "begin": "~[A-Z](?>\"\"\")",
-          "beginCaptures": {
-            "0": {
-              "name": "punctuation.definition.string.begin.elixir"
-            }
-          },
-          "comment": "Double-quoted heredocs sigils",
-          "end": "^\\s*\"\"\"",
-          "endCaptures": {
-            "0": {
-              "name": "punctuation.definition.string.end.elixir"
-            }
-          },
-          "name": "string.quoted.other.sigil.heredoc.literal.elixir"
-        },
-        {
-          "begin": "~[A-Z]\\{",
-          "beginCaptures": {
-            "0": {
-              "name": "punctuation.definition.string.begin.elixir"
-            }
-          },
-          "comment": "sigil (without interpolation)",
-          "end": "\\}[a-z]*",
-          "endCaptures": {
-            "0": {
-              "name": "punctuation.definition.string.end.elixir"
-            }
-          },
-          "name": "string.quoted.other.sigil.literal.elixir"
-        },
-        {
-          "begin": "~[A-Z]\\[",
-          "beginCaptures": {
-            "0": {
-              "name": "punctuation.definition.string.begin.elixir"
-            }
-          },
-          "comment": "sigil (without interpolation)",
-          "end": "\\][a-z]*",
-          "endCaptures": {
-            "0": {
-              "name": "punctuation.definition.string.end.elixir"
-            }
-          },
-          "name": "string.quoted.other.sigil.literal.elixir"
-        },
-        {
-          "begin": "~[A-Z]\\<",
-          "beginCaptures": {
-            "0": {
-              "name": "punctuation.definition.string.begin.elixir"
-            }
-          },
-          "comment": "sigil (without interpolation)",
-          "end": "\\>[a-z]*",
-          "endCaptures": {
-            "0": {
-              "name": "punctuation.definition.string.end.elixir"
-            }
-          },
-          "name": "string.quoted.other.sigil.literal.elixir"
-        },
-        {
-          "begin": "~[A-Z]\\(",
-          "beginCaptures": {
-            "0": {
-              "name": "punctuation.definition.string.begin.elixir"
-            }
-          },
-          "comment": "sigil (without interpolation)",
-          "end": "\\)[a-z]*",
-          "endCaptures": {
-            "0": {
-              "name": "punctuation.definition.string.end.elixir"
-            }
-          },
-          "name": "string.quoted.other.sigil.literal.elixir"
-        },
-        {
-          "begin": "~[A-Z]([^\\w])",
-          "beginCaptures": {
-            "0": {
-              "name": "punctuation.definition.string.begin.elixir"
-            }
-          },
-          "comment": "sigil (without interpolation)",
-          "end": "\\1[a-z]*",
-          "endCaptures": {
-            "0": {
-              "name": "punctuation.definition.string.end.elixir"
-            }
-          },
-          "name": "string.quoted.other.sigil.literal.elixir"
-        },
-        {
-          "captures": {
-            "1": {
-              "name": "punctuation.definition.constant.elixir"
-            }
-          },
-          "comment": "symbols",
-          "match": "(?<!:)(:)(?>[a-zA-Z_][\\w@]*(?>[?!]|=(?![>=]))?|\\<\\>|===?|!==?|<<>>|<<<|>>>|~~~|::|<\\-|\\|>|=>|=~|=|/|\\\\\\\\|\\*\\*?|\\.\\.?\\.?|\\.\\.//|>=?|<=?|&&?&?|\\+\\+?|\\-\\-?|\\|\\|?\\|?|\\!|@|\\%?\\{\\}|%|\\[\\]|\\^(\\^\\^)?)",
-          "name": "constant.other.symbol.elixir"
-        },
-        {
-          "captures": {
-            "1": {
-              "name": "punctuation.definition.constant.elixir"
-            }
-          },
-          "comment": "symbols",
-          "match": "(?>[a-zA-Z_][\\w@]*(?>[?!])?)(:)(?!:)",
-          "name": "constant.other.keywords.elixir"
-        },
-        {
-          "begin": "(^[ \\t]+)?(?=##)",
-          "beginCaptures": {
-            "1": {
-              "name": "punctuation.whitespace.comment.leading.elixir"
-            }
-          },
-          "end": "(?!#)",
-          "patterns": [
-            {
-              "begin": "##",
-              "beginCaptures": {
-                "0": {
-                  "name": "punctuation.definition.comment.elixir"
-                }
-              },
-              "end": "\\n",
-              "name": "comment.line.section.elixir"
-            }
-          ]
-        },
-        {
-          "begin": "(^[ \\t]+)?(?=#)",
-          "beginCaptures": {
-            "1": {
-              "name": "punctuation.whitespace.comment.leading.elixir"
-            }
-          },
-          "end": "(?!#)",
-          "patterns": [
-            {
-              "begin": "#",
-              "beginCaptures": {
-                "0": {
-                  "name": "punctuation.definition.comment.elixir"
-                }
-              },
-              "end": "\\n",
-              "name": "comment.line.number-sign.elixir"
-            }
-          ]
-        },
-        {
-          "match": "\\b_([^_][\\w]+[?!]?)",
-          "name": "comment.unused.elixir"
-        },
-        {
-          "match": "\\b_\\b",
-          "name": "comment.wildcard.elixir"
-        },
-        {
-          "comment": "\n\t\t\tmatches questionmark-letters.\n\n\t\t\texamples (1st alternation = hex):\n\t\t\t?\\x1     ?\\x61\n\n\t\t\texamples (2rd alternation = escaped):\n\t\t\t?\\n      ?\\b\n\n\t\t\texamples (3rd alternation = normal):\n\t\t\t?a       ?A       ?0\n\t\t\t?*       ?\"       ?(\n\t\t\t?.       ?#\n\n\t\t\tthe negative lookbehind prevents against matching\n\t\t\tp(42.tainted?)\n\t\t\t",
-          "match": "(?<!\\w)\\?(\\\\(x[0-9A-Fa-f]{1,2}(?![0-9A-Fa-f])\\b|[^xMC])|[^\\s\\\\])",
-          "name": "constant.numeric.elixir"
-        },
-        {
-          "match": "\\+\\+|\\-\\-|<\\|>",
-          "name": "keyword.operator.concatenation.elixir"
-        },
-        {
-          "match": "\\|\\>|<~>|<>|<<<|>>>|~>>|<<~|~>|<~|<\\|>",
-          "name": "keyword.operator.sigils_1.elixir"
-        },
-        {
-          "match": "&&&|&&",
-          "name": "keyword.operator.sigils_2.elixir"
-        },
-        {
-          "match": "<\\-|\\\\\\\\",
-          "name": "keyword.operator.sigils_3.elixir"
-        },
-        {
-          "match": "===?|!==?|<=?|>=?",
-          "name": "keyword.operator.comparison.elixir"
-        },
-        {
-          "match": "(\\|\\|\\||&&&|\\^\\^\\^|<<<|>>>|~~~)",
-          "name": "keyword.operator.bitwise.elixir"
-        },
-        {
-          "match": "(?<=[ \\t])!+|\\bnot\\b|&&|\\band\\b|\\|\\||\\bor\\b|\\bxor\\b",
-          "name": "keyword.operator.logical.elixir"
-        },
-        {
-          "match": "(\\*|\\+|\\-|/)",
-          "name": "keyword.operator.arithmetic.elixir"
-        },
-        {
-          "match": "\\||\\+\\+|\\-\\-|\\*\\*|\\\\\\\\|\\<\\-|\\<\\>|\\<\\<|\\>\\>|\\:\\:|\\.\\.|//|\\|>|~|=>|&",
-          "name": "keyword.operator.other.elixir"
-        },
-        {
-          "match": "=",
-          "name": "keyword.operator.assignment.elixir"
-        },
-        {
-          "match": ":",
-          "name": "punctuation.separator.other.elixir"
-        },
-        {
-          "match": "\\;",
-          "name": "punctuation.separator.statement.elixir"
-        },
-        {
-          "match": ",",
-          "name": "punctuation.separator.object.elixir"
-        },
-        {
-          "match": "\\.",
-          "name": "punctuation.separator.method.elixir"
-        },
-        {
-          "match": "\\{|\\}",
-          "name": "punctuation.section.scope.elixir"
-        },
-        {
-          "match": "\\[|\\]",
-          "name": "punctuation.section.array.elixir"
-        },
-        {
-          "match": "\\(|\\)",
-          "name": "punctuation.section.function.elixir"
+          "include": "#escaped_char"
         }
       ]
     },
-    "escaped_char": {
-      "match": "\\\\(x[\\da-fA-F]{1,2}|.)",
-      "name": "constant.character.escaped.elixir"
-    },
-    "interpolated_elixir": {
-      "begin": "#\\{",
-      "beginCaptures": {
-        "0": {
-          "name": "punctuation.section.embedded.begin.elixir"
-        }
-      },
-      "contentName": "source.elixir",
-      "end": "\\}",
-      "endCaptures": {
-        "0": {
-          "name": "punctuation.section.embedded.end.elixir"
-        }
-      },
-      "name": "meta.embedded.line.elixir",
+    {
+      "begin": "@(module|type)?doc\\s*(~s)?'''",
+      "comment": "@doc with interpolated single quoted heredocs",
+      "end": "\\s*'''",
+      "name": "comment.documentation.heredoc.elixir",
       "patterns": [
         {
-          "include": "#nest_curly_and_self"
+          "include": "#interpolated_elixir"
         },
         {
+          "include": "#escaped_char"
+        }
+      ]
+    },
+    {
+      "begin": "@(module|type)?doc\\s*~S\"\"\"",
+      "comment": "@doc with heredocs is treated as documentation",
+      "end": "\\s*\"\"\"",
+      "name": "comment.documentation.heredoc.elixir",
+      "patterns": [
+        {
+          "include": "#escaped_char"
+        }
+      ]
+    },
+    {
+      "begin": "@(module|type)?doc\\s*~S'''",
+      "comment": "@doc with heredocs is treated as documentation",
+      "end": "\\s*'''",
+      "name": "comment.documentation.heredoc.elixir",
+      "patterns": [
+        {
+          "include": "#escaped_char"
+        }
+      ]
+    },
+    {
+      "comment": "@doc false is treated as documentation",
+      "match": "@(module|type)?doc\\s*false",
+      "name": "comment.documentation.false"
+    },
+    {
+      "begin": "@(module|type)?doc\\s*(since|deprecated): '",
+      "comment": "@doc since|deprecated is treated as documentation",
+      "end": "'",
+      "name": "comment.documentation.false"
+    },
+    {
+      "begin": "@(module|type)?doc\\s*(since|deprecated): \"",
+      "comment": "@doc since|deprecated is treated as documentation",
+      "end": "\"",
+      "name": "comment.documentation.false"
+    },
+    {
+      "begin": "@deprecated\\s*'",
+      "comment": "@deprecated is treated as documentation",
+      "end": "'",
+      "name": "comment.documentation.false"
+    },
+    {
+      "begin": "@deprecated\\s*\"",
+      "comment": "@deprecated is treated as documentation",
+      "end": "\"",
+      "name": "comment.documentation.false"
+    },
+    {
+      "begin": "@(module|type)?doc\\s*\"",
+      "comment": "@doc with string is treated as documentation",
+      "end": "\"",
+      "name": "comment.documentation.string",
+      "patterns": [
+        {
+          "include": "#interpolated_elixir"
+        },
+        {
+          "include": "#escaped_char"
+        }
+      ]
+    },
+    {
+      "begin": "@(module|type)?doc\\s*'",
+      "comment": "@doc with string is treated as documentation",
+      "end": "'",
+      "name": "comment.documentation.string",
+      "patterns": [
+        {
+          "include": "#interpolated_elixir"
+        },
+        {
+          "include": "#escaped_char"
+        }
+      ]
+    },
+    {
+      "match": "(?<!\\.)\\b(alias|require|import|use)\\b(?![?!])",
+      "name": "keyword.other.special-method.elixir"
+    },
+    {
+      "captures": {
+        "1": {
+          "name": "punctuation.definition.constant.elixir"
+        }
+      },
+      "comment": "Atom key",
+      "match": "(?:<<<|<<>>|<<~|<~>|<>|<=|<-|<~|<|>>>|>=|>|\\+\\+\\+|\\+\\+|\\+|---|--|->|-|\\*\\*|\\*|\\|\\|\\||\\|\\||\\|>|\\||%{}|%|&&&|&&|&|===|==|=~|=>|=|!==|!=|!|\\.\\.|\\.|~>>|~>|\\^|{}|@|\\/|\\\\\\\\|[\\p{L}_][\\p{L}\\p{N}_@]*[?!]?)(:)(?!:|\\b)",
+      "name": "constant.language.symbol.elixir"
+    },
+    {
+      "match": "(?<!\\.)\\b(do|end|case|for|if|cond|with|unless|try|receive|fn|defmodule|defprotocol|defimpl|defrecordp?|defstruct|defcallback|defexception|defoverridable|exit|after|rescue|catch|else|raise|reraise|throw|quote|unquote|unquote_splicing|super|when|and|or|not|in)\\b(?![?!])",
+      "name": "keyword.control.elixir"
+    },
+    {
+      "begin": "\\b(defp?|defmacrop?|defguardp?|defdelegate)\\b\\s*([_\\p{Ll}\\p{Lo}][\\p{L}\\p{N}_]*[?!]?)\\s*\\(",
+      "beginCaptures": {
+        "1": {
+          "name": "keyword.control.elixir"
+        },
+        "2": {
+          "name": "entity.name.function.elixir"
+        }
+      },
+      "comment": "Function with parameters",
+      "end": "\\)",
+      "name": "meta.function.definition.elixir",
+      "patterns": [
+        {
           "include": "$self"
+        }
+      ]
+    },
+    {
+      "captures": {
+        "1": {
+          "name": "keyword.control.elixir"
+        },
+        "2": {
+          "name": "entity.name.function.elixir"
+        }
+      },
+      "comment": "Function without parameters",
+      "match": "\\b(defp?|defmacrop?|defguardp?|defdelegate)\\b\\s*([_\\p{Ll}\\p{Lo}][\\p{L}\\p{N}_]*[?!]?)",
+      "name": "meta.function.definition.elixir"
+    },
+    {
+      "begin": "((@)(callback|macrocallback|spec|typep?|opaque))\\b\\s*([_\\p{Ll}\\p{Lo}][\\p{L}\\p{N}_]*[?!]?)\\s*\\(",
+      "beginCaptures": {
+        "1": {
+          "name": "variable.other.constant.elixir"
+        },
+        "2": {
+          "name": "punctuation.definition.variable.elixir"
+        },
+        "4": {
+          "name": "entity.name.function.typespec.elixir"
+        }
+      },
+      "comment": "Typespec with parameters",
+      "end": "\\)",
+      "name": "meta.type.definition.elixir",
+      "patterns": [
+        {
+          "include": "$self"
+        }
+      ]
+    },
+    {
+      "captures": {
+        "1": {
+          "name": "variable.other.constant.elixir"
+        },
+        "2": {
+          "name": "punctuation.definition.variable.elixir"
+        },
+        "4": {
+          "name": "entity.name.function.typespec.elixir"
+        }
+      },
+      "comment": "Typespec without parameters",
+      "match": "((@)(callback|macrocallback|spec|typep?|opaque))\\b\\s*([_\\p{Ll}\\p{Lo}][\\p{L}\\p{N}_]*[?!]?)",
+      "name": "meta.type.definition.elixir"
+    },
+    {
+      "comment": " as above, just doesn't need a 'end' and does a logic operation",
+      "match": "(?<!\\.)\\b(and|not|or|when|in)\\b",
+      "name": "keyword.operator.elixir"
+    },
+    {
+      "comment": "Keyword",
+      "match": "\\b(nil|true|false)\\b(?![?!])",
+      "name": "constant.language.elixir"
+    },
+    {
+      "captures": {
+        "1": {
+          "name": "variable.other.constant.elixir"
+        },
+        "2": {
+          "name": "punctuation.definition.variable.elixir"
+        },
+        "3": {
+          "name": "punctuation.separator.method.elixir"
+        },
+        "4": {
+          "name": "variable.other.readwrite.elixir"
+        },
+        "5": {
+          "name": "punctuation.separator.method.elixir"
+        },
+        "6": {
+          "name": "variable.other.readwrite.elixir"
+        }
+      },
+      "comment": "Access",
+      "match": "((@)[_\\p{Ll}\\p{Lo}][\\p{L}\\p{N}_]*[?!]?)\\s*(\\.)\\s*\\b([_\\p{Ll}\\p{Lo}][\\p{L}\\p{N}_]*[?!]?)\\s*(\\.)\\s*\\b([_\\p{Ll}\\p{Lo}][\\p{L}\\p{N}_]*[?!]?)(?!\\s*\\.)"
+    },
+    {
+      "captures": {
+        "1": {
+          "name": "variable.other.constant.elixir"
+        },
+        "2": {
+          "name": "punctuation.definition.variable.elixir"
+        },
+        "3": {
+          "name": "punctuation.separator.method.elixir"
+        },
+        "4": {
+          "name": "variable.other.readwrite.elixir"
+        }
+      },
+      "comment": "Access",
+      "match": "((@)[_\\p{Ll}\\p{Lo}][\\p{L}\\p{N}_]*[?!]?)\\s*(\\.)\\s*\\b([_\\p{Ll}\\p{Lo}][\\p{L}\\p{N}_]*[?!]?)"
+    },
+    {
+      "captures": {
+        "1": {
+          "name": "variable.other.readwrite.elixir"
+        },
+        "2": {
+          "name": "punctuation.separator.method.elixir"
+        },
+        "3": {
+          "name": "variable.other.readwrite.elixir"
+        },
+        "4": {
+          "name": "punctuation.separator.method.elixir"
+        },
+        "5": {
+          "name": "variable.other.readwrite.elixir"
+        }
+      },
+      "comment": "Access",
+      "match": "\\b([_\\p{Ll}\\p{Lo}][\\p{L}\\p{N}_]*[?!]?)\\s*(\\.)\\s*\\b([_\\p{Ll}\\p{Lo}][\\p{L}\\p{N}_]*[?!]?)\\s*(\\.)\\s*\\b([_\\p{Ll}\\p{Lo}][\\p{L}\\p{N}_]*[?!]?)(?!\\s*\\.)"
+    },
+    {
+      "captures": {
+        "1": {
+          "name": "variable.other.readwrite.elixir"
+        },
+        "2": {
+          "name": "punctuation.separator.method.elixir"
+        },
+        "3": {
+          "name": "variable.other.readwrite.elixir"
+        }
+      },
+      "comment": "Access",
+      "match": "\\b([_\\p{Ll}\\p{Lo}][\\p{L}\\p{N}_]*[?!]?)\\s*(\\.)\\s*\\b([_\\p{Ll}\\p{Lo}][\\p{L}\\p{N}_]*[?!]?)"
+    },
+    {
+      "comment": "Dot call",
+      "match": "\\b(?<=\\.)\\s*([_\\p{Ll}\\p{Lo}][\\p{L}\\p{N}_]*[?!]?)(?!\\s*\\.)",
+      "name": "entity.name.function.call.dot.elixir"
+    },
+    {
+      "begin": "(?<=\\.)\\s*\"",
+      "captures": {
+        "1": {
+          "name": "punctuation.definition.constant.elixir"
+        }
+      },
+      "end": "\"(?!\\s*\\.)",
+      "name": "entity.name.function.call.dot.elixir",
+      "patterns": [
+        {
+          "include": "#escaped_char"
+        }
+      ]
+    },
+    {
+      "begin": "(?<=\\.)\\s*'",
+      "captures": {
+        "1": {
+          "name": "punctuation.definition.constant.elixir"
+        }
+      },
+      "end": "'(?!\\s*\\.)",
+      "name": "entity.name.function.call.dot.elixir",
+      "patterns": [
+        {
+          "include": "#escaped_char"
+        }
+      ]
+    },
+    {
+      "captures": {
+        "1": {
+          "name": "keyword.operator.other.elixir"
+        },
+        "2": {
+          "name": "entity.name.function.call.capture.elixir"
+        },
+        "3": {
+          "name": "keyword.operator.arithmetic.elixir"
+        },
+        "4": {
+          "name": "constant.numeric.elixir"
+        }
+      },
+      "comment": "Local function capture",
+      "match": "(\\&)([_\\p{Ll}\\p{Lo}][\\p{L}\\p{N}_]*[?!]?)(\\/)([0-9]+)"
+    },
+    {
+      "comment": "Local function call",
+      "match": "\\b([_\\p{Ll}\\p{Lo}][\\p{L}\\p{N}_]*[?!]?)(?=\\s*?\\()",
+      "name": "entity.name.function.call.local.elixir"
+    },
+    {
+      "comment": "Pipe into no parens local function call",
+      "match": "(?<=\\|\\>\\s*)([_\\p{Ll}\\p{Lo}][\\p{L}\\p{N}_]*[?!]?)",
+      "name": "entity.name.function.call.local.pipe.elixir"
+    },
+    {
+      "match": "\\b(__(CALLER|ENV|MODULE|DIR|STACKTRACE)__)\\b(?![?!])",
+      "name": "variable.language.elixir"
+    },
+    {
+      "match": "\\b[A-Z][A-Za-z0-9_]*\\b",
+      "name": "entity.name.type.module.elixir"
+    },
+    {
+      "match": "\\b(0[xX]\\h(?>_?\\h)*|\\d(?>_?\\d)*(\\.(?![^[:space:][:digit:]])(?>_?\\d)*)?([eE][-+]?\\d(?>_?\\d)*)?|0b[01](?:[_01]*[01]+|[01]*)|0o[0-7](?:[_0-7]*[0-7]+|[0-7]*))\\b",
+      "name": "constant.numeric.elixir"
+    },
+    {
+      "begin": "~r\\{",
+      "beginCaptures": {
+        "0": {
+          "name": "punctuation.section.regexp.begin.elixir"
+        }
+      },
+      "comment": "Regex sigil with curlies",
+      "end": "\\}[eimnosux]*",
+      "endCaptures": {
+        "0": {
+          "name": "punctuation.section.regexp.end.elixir"
+        }
+      },
+      "name": "string.regexp.interpolated.elixir",
+      "patterns": [
+        {
+          "include": "#regex_sub"
+        },
+        {
+          "include": "#nest_curly"
+        }
+      ]
+    },
+    {
+      "begin": "~r\\|",
+      "beginCaptures": {
+        "0": {
+          "name": "punctuation.section.regexp.begin.elixir"
+        }
+      },
+      "comment": "Regex sigil with pipes",
+      "end": "\\|[eimnosux]*",
+      "endCaptures": {
+        "0": {
+          "name": "punctuation.section.regexp.end.elixir"
+        }
+      },
+      "name": "string.regexp.interpolated.elixir",
+      "patterns": [
+        {
+          "include": "#regex_sub"
+        }
+      ]
+    },
+    {
+      "begin": "~r\\(",
+      "beginCaptures": {
+        "0": {
+          "name": "punctuation.section.regexp.begin.elixir"
+        }
+      },
+      "comment": "Regex sigil with parens",
+      "end": "\\)[eimnosux]*",
+      "endCaptures": {
+        "0": {
+          "name": "punctuation.section.regexp.end.elixir"
+        }
+      },
+      "name": "string.regexp.interpolated.elixir",
+      "patterns": [
+        {
+          "include": "#regex_sub"
+        }
+      ]
+    },
+    {
+      "begin": "~r\\/",
+      "beginCaptures": {
+        "0": {
+          "name": "punctuation.section.regexp.begin.elixir"
+        }
+      },
+      "comment": "Regex sigil with slashes",
+      "end": "\\/[eimnosux]*",
+      "endCaptures": {
+        "0": {
+          "name": "punctuation.section.regexp.end.elixir"
+        }
+      },
+      "name": "string.regexp.interpolated.elixir",
+      "patterns": [
+        {
+          "include": "#regex_sub"
+        }
+      ]
+    },
+    {
+      "begin": "~r\\[",
+      "beginCaptures": {
+        "0": {
+          "name": "punctuation.section.regexp.begin.elixir"
+        }
+      },
+      "comment": "Regex sigil with brackets",
+      "end": "\\][eimnosux]*",
+      "endCaptures": {
+        "0": {
+          "name": "punctuation.section.regexp.end.elixir"
+        }
+      },
+      "name": "string.regexp.interpolated.elixir",
+      "patterns": [
+        {
+          "include": "#regex_sub"
+        },
+        {
+          "include": "#nest_brackets"
+        }
+      ]
+    },
+    {
+      "begin": "~r\\<",
+      "beginCaptures": {
+        "0": {
+          "name": "punctuation.section.regexp.begin.elixir"
+        }
+      },
+      "comment": "Regex sigil with ltgt",
+      "end": "\\>[eimnosux]*",
+      "endCaptures": {
+        "0": {
+          "name": "punctuation.section.regexp.end.elixir"
+        }
+      },
+      "name": "string.regexp.interpolated.elixir",
+      "patterns": [
+        {
+          "include": "#regex_sub"
+        }
+      ]
+    },
+    {
+      "begin": "~r\\'\\'\\'",
+      "beginCaptures": {
+        "0": {
+          "name": "punctuation.section.regexp.begin.elixir"
+        }
+      },
+      "comment": "Regex sigil with single quoted heredocs",
+      "end": "\\'\\'\\'[eimnosux]*",
+      "endCaptures": {
+        "0": {
+          "name": "punctuation.section.regexp.end.elixir"
+        }
+      },
+      "name": "string.regexp.interpolated.elixir",
+      "patterns": [
+        {
+          "include": "#regex_sub"
+        }
+      ]
+    },
+    {
+      "begin": "~r\\\"\\\"\\\"",
+      "beginCaptures": {
+        "0": {
+          "name": "punctuation.section.regexp.begin.elixir"
+        }
+      },
+      "comment": "Regex sigil with double quotes heredocs",
+      "end": "\\\"\\\"\\\"[eimnosux]*",
+      "endCaptures": {
+        "0": {
+          "name": "punctuation.section.regexp.end.elixir"
+        }
+      },
+      "name": "string.regexp.interpolated.elixir",
+      "patterns": [
+        {
+          "include": "#regex_sub"
+        }
+      ]
+    },
+    {
+      "begin": "~r\\\"",
+      "beginCaptures": {
+        "0": {
+          "name": "punctuation.section.regexp.begin.elixir"
+        }
+      },
+      "comment": "Regex sigil with double quotes",
+      "end": "\\\"[eimnosux]*",
+      "endCaptures": {
+        "0": {
+          "name": "punctuation.section.regexp.end.elixir"
+        }
+      },
+      "name": "string.regexp.interpolated.elixir",
+      "patterns": [
+        {
+          "include": "#regex_sub"
+        }
+      ]
+    },
+    {
+      "begin": "~r\\'",
+      "beginCaptures": {
+        "0": {
+          "name": "punctuation.section.regexp.begin.elixir"
+        }
+      },
+      "comment": "Regex sigil with single quotes",
+      "end": "\\'[eimnosux]*",
+      "endCaptures": {
+        "0": {
+          "name": "punctuation.section.regexp.end.elixir"
+        }
+      },
+      "name": "string.regexp.interpolated.elixir",
+      "patterns": [
+        {
+          "include": "#regex_sub"
+        }
+      ]
+    },
+    {
+      "begin": "~R\\{",
+      "beginCaptures": {
+        "0": {
+          "name": "punctuation.section.regexp.begin.elixir"
+        }
+      },
+      "comment": "Literal regex sigil with curlies",
+      "end": "\\}[eimnosux]*",
+      "endCaptures": {
+        "0": {
+          "name": "punctuation.section.regexp.end.elixir"
+        }
+      },
+      "name": "string.regexp.literal.elixir",
+      "patterns": [
+        {
+          "include": "#nest_curly"
+        }
+      ]
+    },
+    {
+      "begin": "~R\\|",
+      "beginCaptures": {
+        "0": {
+          "name": "punctuation.section.regexp.begin.elixir"
+        }
+      },
+      "comment": "Literal regex sigil with pipes",
+      "end": "\\|[eimnosux]*",
+      "endCaptures": {
+        "0": {
+          "name": "punctuation.section.regexp.end.elixir"
+        }
+      },
+      "name": "string.regexp.literal.elixir"
+    },
+    {
+      "begin": "~R\\(",
+      "beginCaptures": {
+        "0": {
+          "name": "punctuation.section.regexp.begin.elixir"
+        }
+      },
+      "comment": "Literal regex sigil with parens",
+      "end": "\\)[eimnosux]*",
+      "endCaptures": {
+        "0": {
+          "name": "punctuation.section.regexp.end.elixir"
+        }
+      },
+      "name": "string.regexp.literal.elixir",
+      "patterns": [
+        {
+          "include": "#nest_parens"
+        }
+      ]
+    },
+    {
+      "begin": "~R\\/",
+      "beginCaptures": {
+        "0": {
+          "name": "punctuation.section.regexp.begin.elixir"
+        }
+      },
+      "comment": "Literal regex sigil with slashes",
+      "end": "\\/[eimnosux]*",
+      "endCaptures": {
+        "0": {
+          "name": "punctuation.section.regexp.end.elixir"
+        }
+      },
+      "name": "string.regexp.literal.elixir"
+    },
+    {
+      "begin": "~R\\[",
+      "beginCaptures": {
+        "0": {
+          "name": "punctuation.section.regexp.begin.elixir"
+        }
+      },
+      "comment": "Literal regex sigil with brackets",
+      "end": "\\][eimnosux]*",
+      "endCaptures": {
+        "0": {
+          "name": "punctuation.section.regexp.end.elixir"
+        }
+      },
+      "name": "string.regexp.literal.elixir",
+      "patterns": [
+        {
+          "include": "#nest_brackets"
+        }
+      ]
+    },
+    {
+      "begin": "~R\\<",
+      "beginCaptures": {
+        "0": {
+          "name": "punctuation.section.regexp.begin.elixir"
+        }
+      },
+      "comment": "Literal regex sigil with ltgt",
+      "end": "\\>[eimnosux]*",
+      "endCaptures": {
+        "0": {
+          "name": "punctuation.section.regexp.end.elixir"
+        }
+      },
+      "name": "string.regexp.literal.elixir"
+    },
+    {
+      "begin": "~R\\'\\'\\'",
+      "beginCaptures": {
+        "0": {
+          "name": "punctuation.section.regexp.begin.elixir"
+        }
+      },
+      "comment": "Literal regex sigil with single quoted heredoc",
+      "end": "\\'\\'\\'[eimnosux]*",
+      "endCaptures": {
+        "0": {
+          "name": "punctuation.section.regexp.end.elixir"
+        }
+      },
+      "name": "string.regexp.literal.elixir"
+    },
+    {
+      "begin": "~R\\\"\\\"\\\"",
+      "beginCaptures": {
+        "0": {
+          "name": "punctuation.section.regexp.begin.elixir"
+        }
+      },
+      "comment": "Literal regex sigil with double quoted heredoc",
+      "end": "\\\"\\\"\\\"[eimnosux]*",
+      "endCaptures": {
+        "0": {
+          "name": "punctuation.section.regexp.end.elixir"
+        }
+      },
+      "name": "string.regexp.literal.elixir"
+    },
+    {
+      "begin": "~R\\\"",
+      "beginCaptures": {
+        "0": {
+          "name": "punctuation.section.regexp.begin.elixir"
+        }
+      },
+      "comment": "Literal regex sigil with double quotes",
+      "end": "\\\"[eimnosux]*",
+      "endCaptures": {
+        "0": {
+          "name": "punctuation.section.regexp.end.elixir"
+        }
+      },
+      "name": "string.regexp.literal.elixir"
+    },
+    {
+      "begin": "~R\\'",
+      "beginCaptures": {
+        "0": {
+          "name": "punctuation.section.regexp.begin.elixir"
+        }
+      },
+      "comment": "Literal regex sigil with single quotes",
+      "end": "\\'[eimnosux]*",
+      "endCaptures": {
+        "0": {
+          "name": "punctuation.section.regexp.end.elixir"
+        }
+      },
+      "name": "string.regexp.literal.elixir"
+    },
+    {
+      "begin": "~c\\{",
+      "beginCaptures": {
+        "0": {
+          "name": "punctuation.definition.string.begin.elixir"
+        }
+      },
+      "comment": "Character list sigil with curlies",
+      "end": "\\}[a-z]*",
+      "endCaptures": {
+        "0": {
+          "name": "punctuation.definition.string.end.elixir"
+        }
+      },
+      "name": "string.quoted.single.elixir",
+      "patterns": [
+        {
+          "include": "#interpolated_elixir"
+        },
+        {
+          "include": "#escaped_char"
+        }
+      ]
+    },
+    {
+      "begin": "~c\\|",
+      "beginCaptures": {
+        "0": {
+          "name": "punctuation.definition.string.begin.elixir"
+        }
+      },
+      "comment": "Character list sigil with pipes",
+      "end": "\\|[a-z]*",
+      "endCaptures": {
+        "0": {
+          "name": "punctuation.definition.string.end.elixir"
+        }
+      },
+      "name": "string.quoted.single.elixir",
+      "patterns": [
+        {
+          "include": "#interpolated_elixir"
+        },
+        {
+          "include": "#escaped_char"
+        }
+      ]
+    },
+    {
+      "begin": "~c\\(",
+      "beginCaptures": {
+        "0": {
+          "name": "punctuation.definition.string.begin.elixir"
+        }
+      },
+      "comment": "Character list sigil with parens",
+      "end": "\\)[a-z]*",
+      "endCaptures": {
+        "0": {
+          "name": "punctuation.definition.string.end.elixir"
+        }
+      },
+      "name": "string.quoted.single.elixir",
+      "patterns": [
+        {
+          "include": "#interpolated_elixir"
+        },
+        {
+          "include": "#escaped_char"
+        }
+      ]
+    },
+    {
+      "begin": "~c\\<",
+      "beginCaptures": {
+        "0": {
+          "name": "punctuation.definition.string.begin.elixir"
+        }
+      },
+      "comment": "Character list sigil with curlies",
+      "end": "\\>[a-z]*",
+      "endCaptures": {
+        "0": {
+          "name": "punctuation.definition.string.end.elixir"
+        }
+      },
+      "name": "string.quoted.single.elixir",
+      "patterns": [
+        {
+          "include": "#interpolated_elixir"
+        },
+        {
+          "include": "#escaped_char"
+        }
+      ]
+    },
+    {
+      "begin": "~c\\[",
+      "beginCaptures": {
+        "0": {
+          "name": "punctuation.definition.string.begin.elixir"
+        }
+      },
+      "comment": "Character list sigil with curlies",
+      "end": "\\][a-z]*",
+      "endCaptures": {
+        "0": {
+          "name": "punctuation.definition.string.end.elixir"
+        }
+      },
+      "name": "string.quoted.single.elixir",
+      "patterns": [
+        {
+          "include": "#interpolated_elixir"
+        },
+        {
+          "include": "#escaped_char"
+        }
+      ]
+    },
+    {
+      "begin": "~c\\/",
+      "beginCaptures": {
+        "0": {
+          "name": "punctuation.definition.string.begin.elixir"
+        }
+      },
+      "comment": "Character list sigil with curlies",
+      "end": "\\/[a-z]*",
+      "endCaptures": {
+        "0": {
+          "name": "punctuation.definition.string.end.elixir"
+        }
+      },
+      "name": "string.quoted.single.elixir",
+      "patterns": [
+        {
+          "include": "#interpolated_elixir"
+        },
+        {
+          "include": "#escaped_char"
+        }
+      ]
+    },
+    {
+      "begin": "~c\\'\\'\\'",
+      "beginCaptures": {
+        "0": {
+          "name": "punctuation.definition.string.begin.elixir"
+        }
+      },
+      "comment": "Character list sigil with single quoted heredoc",
+      "end": "\\'\\'\\'[a-z]*",
+      "endCaptures": {
+        "0": {
+          "name": "punctuation.definition.string.end.elixir"
+        }
+      },
+      "name": "string.quoted.single.elixir",
+      "patterns": [
+        {
+          "include": "#interpolated_elixir"
+        },
+        {
+          "include": "#escaped_char"
+        }
+      ]
+    },
+    {
+      "begin": "~c\\\"\\\"\\\"",
+      "beginCaptures": {
+        "0": {
+          "name": "punctuation.definition.string.begin.elixir"
+        }
+      },
+      "comment": "Character list sigil with double quoted heredoc",
+      "end": "\\\"\\\"\\\"[a-z]*",
+      "endCaptures": {
+        "0": {
+          "name": "punctuation.definition.string.end.elixir"
+        }
+      },
+      "name": "string.quoted.single.elixir",
+      "patterns": [
+        {
+          "include": "#interpolated_elixir"
+        },
+        {
+          "include": "#escaped_char"
+        }
+      ]
+    },
+    {
+      "begin": "~c\\'",
+      "beginCaptures": {
+        "0": {
+          "name": "punctuation.definition.string.begin.elixir"
+        }
+      },
+      "comment": "Character list sigil with curlies",
+      "end": "\\'[a-z]*",
+      "endCaptures": {
+        "0": {
+          "name": "punctuation.definition.string.end.elixir"
+        }
+      },
+      "name": "string.quoted.single.elixir",
+      "patterns": [
+        {
+          "include": "#interpolated_elixir"
+        },
+        {
+          "include": "#escaped_char"
+        }
+      ]
+    },
+    {
+      "begin": "~c\\\"",
+      "beginCaptures": {
+        "0": {
+          "name": "punctuation.definition.string.begin.elixir"
+        }
+      },
+      "comment": "Character list sigil with curlies",
+      "end": "\\\"[a-z]*",
+      "endCaptures": {
+        "0": {
+          "name": "punctuation.definition.string.end.elixir"
+        }
+      },
+      "name": "string.quoted.single.elixir",
+      "patterns": [
+        {
+          "include": "#interpolated_elixir"
+        },
+        {
+          "include": "#escaped_char"
+        }
+      ]
+    },
+    {
+      "begin": "~C\\{",
+      "beginCaptures": {
+        "0": {
+          "name": "punctuation.definition.string.begin.elixir"
+        }
+      },
+      "comment": "Literal Character list sigil with curlies",
+      "end": "\\}[a-z]*",
+      "endCaptures": {
+        "0": {
+          "name": "punctuation.definition.string.end.elixir"
+        }
+      },
+      "name": "string.quoted.single.elixir"
+    },
+    {
+      "begin": "~C\\|",
+      "beginCaptures": {
+        "0": {
+          "name": "punctuation.definition.string.begin.elixir"
+        }
+      },
+      "comment": "Literal Character list sigil with pipes",
+      "end": "\\|[a-z]*",
+      "endCaptures": {
+        "0": {
+          "name": "punctuation.definition.string.end.elixir"
+        }
+      },
+      "name": "string.quoted.single.elixir"
+    },
+    {
+      "begin": "~C\\(",
+      "beginCaptures": {
+        "0": {
+          "name": "punctuation.definition.string.begin.elixir"
+        }
+      },
+      "comment": "Literal Character list sigil with parens",
+      "end": "\\)[a-z]*",
+      "endCaptures": {
+        "0": {
+          "name": "punctuation.definition.string.end.elixir"
+        }
+      },
+      "name": "string.quoted.single.elixir"
+    },
+    {
+      "begin": "~C\\<",
+      "beginCaptures": {
+        "0": {
+          "name": "punctuation.definition.string.begin.elixir"
+        }
+      },
+      "comment": "Literal Character list sigil with curlies",
+      "end": "\\>[a-z]*",
+      "endCaptures": {
+        "0": {
+          "name": "punctuation.definition.string.end.elixir"
+        }
+      },
+      "name": "string.quoted.single.elixir"
+    },
+    {
+      "begin": "~C\\[",
+      "beginCaptures": {
+        "0": {
+          "name": "punctuation.definition.string.begin.elixir"
+        }
+      },
+      "comment": "Literal Character list sigil with curlies",
+      "end": "\\][a-z]*",
+      "endCaptures": {
+        "0": {
+          "name": "punctuation.definition.string.end.elixir"
+        }
+      },
+      "name": "string.quoted.single.elixir"
+    },
+    {
+      "begin": "~C\\/",
+      "beginCaptures": {
+        "0": {
+          "name": "punctuation.definition.string.begin.elixir"
+        }
+      },
+      "comment": "Literal Character list sigil with curlies",
+      "end": "\\/[a-z]*",
+      "endCaptures": {
+        "0": {
+          "name": "punctuation.definition.string.end.elixir"
+        }
+      },
+      "name": "string.quoted.single.elixir"
+    },
+    {
+      "begin": "~C\\'\\'\\'",
+      "beginCaptures": {
+        "0": {
+          "name": "punctuation.definition.string.begin.elixir"
+        }
+      },
+      "comment": "Literal Character list sigil with single quoted heredoc",
+      "end": "\\'\\'\\'[a-z]*",
+      "endCaptures": {
+        "0": {
+          "name": "punctuation.definition.string.end.elixir"
+        }
+      },
+      "name": "string.quoted.single.elixir"
+    },
+    {
+      "begin": "~C\\\"\\\"\\\"",
+      "beginCaptures": {
+        "0": {
+          "name": "punctuation.definition.string.begin.elixir"
+        }
+      },
+      "comment": "Literal Character list sigil with double quoted heredoc",
+      "end": "\\\"\\\"\\\"[a-z]*",
+      "endCaptures": {
+        "0": {
+          "name": "punctuation.definition.string.end.elixir"
+        }
+      },
+      "name": "string.quoted.single.elixir"
+    },
+    {
+      "begin": "~C\\'",
+      "beginCaptures": {
+        "0": {
+          "name": "punctuation.definition.string.begin.elixir"
+        }
+      },
+      "comment": "Literal Character list sigil with curlies",
+      "end": "\\'[a-z]*",
+      "endCaptures": {
+        "0": {
+          "name": "punctuation.definition.string.end.elixir"
+        }
+      },
+      "name": "string.quoted.single.elixir"
+    },
+    {
+      "begin": "~C\\\"",
+      "beginCaptures": {
+        "0": {
+          "name": "punctuation.definition.string.begin.elixir"
+        }
+      },
+      "comment": "Literal Character list sigil with curlies",
+      "end": "\\\"[a-z]*",
+      "endCaptures": {
+        "0": {
+          "name": "punctuation.definition.string.end.elixir"
+        }
+      },
+      "name": "string.quoted.single.elixir"
+    },
+    {
+      "begin": "~w\\{",
+      "beginCaptures": {
+        "0": {
+          "name": "punctuation.section.list.begin.elixir"
+        }
+      },
+      "comment": "sigil (allow for interpolation)",
+      "end": "\\}[acs]*",
+      "endCaptures": {
+        "0": {
+          "name": "punctuation.section.list.end.elixir"
+        }
+      },
+      "name": "string.quoted.double.interpolated.elixir",
+      "patterns": [
+        {
+          "include": "#interpolated_elixir"
+        },
+        {
+          "include": "#escaped_char"
+        },
+        {
+          "include": "#nest_curly"
+        }
+      ]
+    },
+    {
+      "begin": "~w\\[",
+      "beginCaptures": {
+        "0": {
+          "name": "punctuation.section.list.begin.elixir"
+        }
+      },
+      "comment": "sigil (allow for interpolation)",
+      "end": "\\][acs]*",
+      "endCaptures": {
+        "0": {
+          "name": "punctuation.section.list.end.elixir"
+        }
+      },
+      "name": "string.quoted.double.interpolated.elixir",
+      "patterns": [
+        {
+          "include": "#interpolated_elixir"
+        },
+        {
+          "include": "#escaped_char"
+        },
+        {
+          "include": "#nest_brackets"
+        }
+      ]
+    },
+    {
+      "begin": "~w\\<",
+      "beginCaptures": {
+        "0": {
+          "name": "punctuation.section.list.begin.elixir"
+        }
+      },
+      "comment": "sigil (allow for interpolation)",
+      "end": "\\>[acs]*",
+      "endCaptures": {
+        "0": {
+          "name": "punctuation.section.list.end.elixir"
+        }
+      },
+      "name": "string.quoted.double.interpolated.elixir",
+      "patterns": [
+        {
+          "include": "#interpolated_elixir"
+        },
+        {
+          "include": "#escaped_char"
+        },
+        {
+          "include": "#nest_ltgt"
+        }
+      ]
+    },
+    {
+      "begin": "~w\\(",
+      "beginCaptures": {
+        "0": {
+          "name": "punctuation.section.list.begin.elixir"
+        }
+      },
+      "comment": "sigil (allow for interpolation)",
+      "end": "\\)[acs]*",
+      "endCaptures": {
+        "0": {
+          "name": "punctuation.section.list.end.elixir"
+        }
+      },
+      "name": "string.quoted.double.interpolated.elixir",
+      "patterns": [
+        {
+          "include": "#interpolated_elixir"
+        },
+        {
+          "include": "#escaped_char"
+        },
+        {
+          "include": "#nest_parens"
+        }
+      ]
+    },
+    {
+      "begin": "~w\\/",
+      "beginCaptures": {
+        "0": {
+          "name": "punctuation.section.list.begin.elixir"
+        }
+      },
+      "comment": "sigil (allow for interpolation)",
+      "end": "\\/[acs]*",
+      "endCaptures": {
+        "0": {
+          "name": "punctuation.section.list.end.elixir"
+        }
+      },
+      "name": "string.quoted.double.interpolated.elixir",
+      "patterns": [
+        {
+          "include": "#interpolated_elixir"
+        },
+        {
+          "include": "#escaped_char"
+        }
+      ]
+    },
+    {
+      "begin": "~w\\|",
+      "beginCaptures": {
+        "0": {
+          "name": "punctuation.section.list.begin.elixir"
+        }
+      },
+      "comment": "sigil (allow for interpolation)",
+      "end": "\\|[acs]*",
+      "endCaptures": {
+        "0": {
+          "name": "punctuation.section.list.end.elixir"
+        }
+      },
+      "name": "string.quoted.double.interpolated.elixir",
+      "patterns": [
+        {
+          "include": "#interpolated_elixir"
+        },
+        {
+          "include": "#escaped_char"
+        }
+      ]
+    },
+    {
+      "begin": "~w\\'\\'\\'",
+      "beginCaptures": {
+        "0": {
+          "name": "punctuation.section.list.begin.elixir"
+        }
+      },
+      "comment": "Interpolated word list sigil with single quoted heredoc",
+      "end": "\\'\\'\\'[acs]*",
+      "endCaptures": {
+        "0": {
+          "name": "punctuation.section.list.end.elixir"
+        }
+      },
+      "name": "string.quoted.double.interpolated.elixir",
+      "patterns": [
+        {
+          "include": "#interpolated_elixir"
+        },
+        {
+          "include": "#escaped_char"
+        }
+      ]
+    },
+    {
+      "begin": "~w\\\"\\\"\\\"",
+      "beginCaptures": {
+        "0": {
+          "name": "punctuation.section.list.begin.elixir"
+        }
+      },
+      "comment": "Interpolated word list sigil with double quoted heredoc",
+      "end": "\\\"\\\"\\\"[acs]*",
+      "endCaptures": {
+        "0": {
+          "name": "punctuation.section.list.end.elixir"
+        }
+      },
+      "name": "string.quoted.double.interpolated.elixir",
+      "patterns": [
+        {
+          "include": "#interpolated_elixir"
+        },
+        {
+          "include": "#escaped_char"
+        }
+      ]
+    },
+    {
+      "begin": "~w\\'",
+      "beginCaptures": {
+        "0": {
+          "name": "punctuation.section.list.begin.elixir"
+        }
+      },
+      "comment": "sigil (allow for interpolation)",
+      "end": "\\'[acs]*",
+      "endCaptures": {
+        "0": {
+          "name": "punctuation.section.list.end.elixir"
+        }
+      },
+      "name": "string.quoted.double.interpolated.elixir",
+      "patterns": [
+        {
+          "include": "#interpolated_elixir"
+        },
+        {
+          "include": "#escaped_char"
+        }
+      ]
+    },
+    {
+      "begin": "~w\\\"",
+      "beginCaptures": {
+        "0": {
+          "name": "punctuation.section.list.begin.elixir"
+        }
+      },
+      "comment": "sigil (allow for interpolation)",
+      "end": "\\\"[acs]*",
+      "endCaptures": {
+        "0": {
+          "name": "punctuation.section.list.end.elixir"
+        }
+      },
+      "name": "string.quoted.double.interpolated.elixir",
+      "patterns": [
+        {
+          "include": "#interpolated_elixir"
+        },
+        {
+          "include": "#escaped_char"
+        }
+      ]
+    },
+    {
+      "begin": "~W\\{",
+      "beginCaptures": {
+        "0": {
+          "name": "punctuation.section.list.begin.elixir"
+        }
+      },
+      "comment": "sigil (without interpolation)",
+      "end": "\\}[acs]*",
+      "endCaptures": {
+        "0": {
+          "name": "punctuation.section.list.end.elixir"
+        }
+      },
+      "name": "string.quoted.double.literal.elixir"
+    },
+    {
+      "begin": "~W\\[",
+      "beginCaptures": {
+        "0": {
+          "name": "punctuation.section.list.begin.elixir"
+        }
+      },
+      "comment": "sigil (without interpolation)",
+      "end": "\\][acs]*",
+      "endCaptures": {
+        "0": {
+          "name": "punctuation.section.list.end.elixir"
+        }
+      },
+      "name": "string.quoted.double.literal.elixir",
+      "patterns": [
+        {
+          "include": "#nest_brackets"
+        }
+      ]
+    },
+    {
+      "begin": "~W\\<",
+      "beginCaptures": {
+        "0": {
+          "name": "punctuation.section.list.begin.elixir"
+        }
+      },
+      "comment": "sigil (without interpolation)",
+      "end": "\\>[acs]*",
+      "endCaptures": {
+        "0": {
+          "name": "punctuation.section.list.end.elixir"
+        }
+      },
+      "name": "string.quoted.double.literal.elixir",
+      "patterns": [
+        {
+          "include": "#nest_ltgt"
+        }
+      ]
+    },
+    {
+      "begin": "~W\\(",
+      "beginCaptures": {
+        "0": {
+          "name": "punctuation.section.list.begin.elixir"
+        }
+      },
+      "comment": "sigil (without interpolation)",
+      "end": "\\)[acs]*",
+      "endCaptures": {
+        "0": {
+          "name": "punctuation.section.list.end.elixir"
+        }
+      },
+      "name": "string.quoted.double.literal.elixir",
+      "patterns": [
+        {
+          "include": "#nest_parens"
+        }
+      ]
+    },
+    {
+      "begin": "~W\\/",
+      "beginCaptures": {
+        "0": {
+          "name": "punctuation.section.list.begin.elixir"
+        }
+      },
+      "comment": "sigil (without interpolation)",
+      "end": "\\/[acs]*",
+      "endCaptures": {
+        "0": {
+          "name": "punctuation.section.list.end.elixir"
+        }
+      },
+      "name": "string.quoted.double.literal.elixir"
+    },
+    {
+      "begin": "~W\\|",
+      "beginCaptures": {
+        "0": {
+          "name": "punctuation.section.list.begin.elixir"
+        }
+      },
+      "comment": "sigil (without interpolation)",
+      "end": "\\|[acs]*",
+      "endCaptures": {
+        "0": {
+          "name": "punctuation.section.list.end.elixir"
+        }
+      },
+      "name": "string.quoted.double.literal.elixir"
+    },
+    {
+      "begin": "~W\\'\\'\\'",
+      "beginCaptures": {
+        "0": {
+          "name": "punctuation.section.list.begin.elixir"
+        }
+      },
+      "comment": "Literal word list sigil with single quoted heredoc",
+      "end": "\\'\\'\\'[acs]*",
+      "endCaptures": {
+        "0": {
+          "name": "punctuation.section.list.end.elixir"
+        }
+      },
+      "name": "string.quoted.double.literal.elixir"
+    },
+    {
+      "begin": "~W\\\"\\\"\\\"",
+      "beginCaptures": {
+        "0": {
+          "name": "punctuation.section.list.begin.elixir"
+        }
+      },
+      "comment": "Literal word list sigil with double quoted heredoc",
+      "end": "\\\"\\\"\\\"[acs]*",
+      "endCaptures": {
+        "0": {
+          "name": "punctuation.section.list.end.elixir"
+        }
+      },
+      "name": "string.quoted.double.literal.elixir"
+    },
+    {
+      "begin": "~W\\'",
+      "beginCaptures": {
+        "0": {
+          "name": "punctuation.section.list.begin.elixir"
+        }
+      },
+      "comment": "sigil (without interpolation)",
+      "end": "\\'[acs]*",
+      "endCaptures": {
+        "0": {
+          "name": "punctuation.section.list.end.elixir"
+        }
+      },
+      "name": "string.quoted.double.literal.elixir"
+    },
+    {
+      "begin": "~W\\\"",
+      "beginCaptures": {
+        "0": {
+          "name": "punctuation.section.list.begin.elixir"
+        }
+      },
+      "comment": "sigil (without interpolation)",
+      "end": "\\\"[acs]*",
+      "endCaptures": {
+        "0": {
+          "name": "punctuation.section.list.end.elixir"
+        }
+      },
+      "name": "string.quoted.double.literal.elixir"
+    },
+    {
+      "begin": "\\s?(~E\"\"\")$",
+      "beginCaptures": {
+        "0": {
+          "name": "punctuation.definition.string.begin.elixir"
+        },
+        "1": {
+          "name": "string.quoted.double.heredoc.elixir"
+        }
+      },
+      "comment": "String Eex heredoc with double quotes",
+      "end": "^\\s*(\"\"\"[a-z]*)$",
+      "endCaptures": {
+        "0": {
+          "name": "punctuation.definition.string.end.elixir"
+        },
+        "1": {
+          "name": "string.quoted.double.heredoc.elixir"
+        }
+      },
+      "name": "text.html.elixir",
+      "patterns": [
+        {
+          "include": "text.html.elixir"
+        }
+      ]
+    },
+    {
+      "begin": "\\s?(~e\"\"\")$",
+      "beginCaptures": {
+        "0": {
+          "name": "punctuation.definition.string.begin.elixir"
+        },
+        "1": {
+          "name": "string.quoted.double.heredoc.elixir"
+        }
+      },
+      "comment": "String Eex heredoc with double quotes",
+      "end": "^\\s*(\"\"\"[a-z]*)$",
+      "endCaptures": {
+        "0": {
+          "name": "punctuation.definition.string.end.elixir"
+        },
+        "1": {
+          "name": "string.quoted.double.heredoc.elixir"
+        }
+      },
+      "name": "text.html.elixir",
+      "patterns": [
+        {
+          "include": "text.html.elixir"
+        }
+      ]
+    },
+    {
+      "begin": "\\s?(~E''')$",
+      "beginCaptures": {
+        "0": {
+          "name": "punctuation.definition.string.begin.elixir"
+        },
+        "1": {
+          "name": "string.quoted.double.heredoc.elixir"
+        }
+      },
+      "comment": "String Eex heredoc with single quotes",
+      "end": "^\\s*('''[a-z]*)$",
+      "endCaptures": {
+        "0": {
+          "name": "punctuation.definition.string.end.elixir"
+        },
+        "1": {
+          "name": "string.quoted.double.heredoc.elixir"
+        }
+      },
+      "name": "text.html.elixir",
+      "patterns": [
+        {
+          "include": "text.html.elixir"
+        }
+      ]
+    },
+    {
+      "begin": "\\s?(~e''')$",
+      "beginCaptures": {
+        "0": {
+          "name": "punctuation.definition.string.begin.elixir"
+        },
+        "1": {
+          "name": "string.quoted.double.heredoc.elixir"
+        }
+      },
+      "comment": "String Eex heredoc with single quotes",
+      "end": "^\\s*('''[a-z]*)$",
+      "endCaptures": {
+        "0": {
+          "name": "punctuation.definition.string.end.elixir"
+        },
+        "1": {
+          "name": "string.quoted.double.heredoc.elixir"
+        }
+      },
+      "name": "text.html.elixir",
+      "patterns": [
+        {
+          "include": "text.html.elixir"
+        }
+      ]
+    },
+    {
+      "begin": "\\s?(~L\"\"\")$",
+      "beginCaptures": {
+        "0": {
+          "name": "punctuation.definition.string.begin.elixir"
+        },
+        "1": {
+          "name": "string.quoted.double.heredoc.elixir"
+        }
+      },
+      "comment": "Embedded LiveView heredoc with double quotes",
+      "end": "^\\s*(\"\"\"[a-z]*)$",
+      "endCaptures": {
+        "0": {
+          "name": "punctuation.definition.string.end.elixir"
+        },
+        "1": {
+          "name": "string.quoted.double.heredoc.elixir"
+        }
+      },
+      "name": "text.html.elixir",
+      "patterns": [
+        {
+          "include": "text.html.elixir"
+        }
+      ]
+    },
+    {
+      "begin": "\\s?(~l\"\"\")$",
+      "beginCaptures": {
+        "0": {
+          "name": "punctuation.definition.string.begin.elixir"
+        },
+        "1": {
+          "name": "string.quoted.double.heredoc.elixir"
+        }
+      },
+      "comment": "Embedded LiveView heredoc with double quotes",
+      "end": "^\\s*(\"\"\"[a-z]*)$",
+      "endCaptures": {
+        "0": {
+          "name": "punctuation.definition.string.end.elixir"
+        },
+        "1": {
+          "name": "string.quoted.double.heredoc.elixir"
+        }
+      },
+      "name": "text.html.elixir",
+      "patterns": [
+        {
+          "include": "text.html.elixir"
+        }
+      ]
+    },
+    {
+      "begin": "\\s?(~L''')$",
+      "beginCaptures": {
+        "0": {
+          "name": "punctuation.definition.string.begin.elixir"
+        },
+        "1": {
+          "name": "string.quoted.double.heredoc.elixir"
+        }
+      },
+      "comment": "Embedded LiveView heredoc with single quotes",
+      "end": "^\\s*('''[a-z]*)$",
+      "endCaptures": {
+        "0": {
+          "name": "punctuation.definition.string.end.elixir"
+        },
+        "1": {
+          "name": "string.quoted.double.heredoc.elixir"
+        }
+      },
+      "name": "text.html.elixir",
+      "patterns": [
+        {
+          "include": "text.html.elixir"
+        }
+      ]
+    },
+    {
+      "begin": "\\s?(~l''')$",
+      "beginCaptures": {
+        "0": {
+          "name": "punctuation.definition.string.begin.elixir"
+        },
+        "1": {
+          "name": "string.quoted.double.heredoc.elixir"
+        }
+      },
+      "comment": "Embedded LiveView heredoc with single quotes",
+      "end": "^\\s*('''[a-z]*)$",
+      "endCaptures": {
+        "0": {
+          "name": "punctuation.definition.string.end.elixir"
+        },
+        "1": {
+          "name": "string.quoted.double.heredoc.elixir"
+        }
+      },
+      "name": "text.html.elixir",
+      "patterns": [
+        {
+          "include": "text.html.elixir"
+        }
+      ]
+    },
+    {
+      "begin": "~[a-z](?>\"\"\")",
+      "beginCaptures": {
+        "0": {
+          "name": "punctuation.definition.string.begin.elixir"
+        }
+      },
+      "comment": "Double-quoted heredocs sigils",
+      "end": "^\\s*\"\"\"",
+      "endCaptures": {
+        "0": {
+          "name": "punctuation.definition.string.end.elixir"
+        }
+      },
+      "name": "string.quoted.double.heredoc.elixir",
+      "patterns": [
+        {
+          "include": "#interpolated_elixir"
+        },
+        {
+          "include": "#escaped_char"
+        }
+      ]
+    },
+    {
+      "begin": "~[a-z](?>''')",
+      "beginCaptures": {
+        "0": {
+          "name": "punctuation.definition.string.begin.elixir"
+        }
+      },
+      "comment": "Double-quoted heredocs sigils",
+      "end": "^\\s*'''",
+      "endCaptures": {
+        "0": {
+          "name": "punctuation.definition.string.end.elixir"
+        }
+      },
+      "name": "string.quoted.double.heredoc.elixir",
+      "patterns": [
+        {
+          "include": "#interpolated_elixir"
+        },
+        {
+          "include": "#escaped_char"
+        }
+      ]
+    },
+    {
+      "begin": "~[a-z]\\{",
+      "beginCaptures": {
+        "0": {
+          "name": "punctuation.definition.string.begin.elixir"
+        }
+      },
+      "comment": "sigil (allow for interpolation)",
+      "end": "\\}[a-z]*",
+      "endCaptures": {
+        "0": {
+          "name": "punctuation.definition.string.end.elixir"
+        }
+      },
+      "name": "string.quoted.double.interpolated.elixir",
+      "patterns": [
+        {
+          "include": "#interpolated_elixir"
+        },
+        {
+          "include": "#escaped_char"
+        },
+        {
+          "include": "#nest_curly"
+        }
+      ]
+    },
+    {
+      "begin": "~[a-z]\\[",
+      "beginCaptures": {
+        "0": {
+          "name": "punctuation.definition.string.begin.elixir"
+        }
+      },
+      "comment": "sigil (allow for interpolation)",
+      "end": "\\][a-z]*",
+      "endCaptures": {
+        "0": {
+          "name": "punctuation.definition.string.end.elixir"
+        }
+      },
+      "name": "string.quoted.double.interpolated.elixir",
+      "patterns": [
+        {
+          "include": "#interpolated_elixir"
+        },
+        {
+          "include": "#escaped_char"
+        },
+        {
+          "include": "#nest_brackets"
+        }
+      ]
+    },
+    {
+      "begin": "~[a-z]\\<",
+      "beginCaptures": {
+        "0": {
+          "name": "punctuation.definition.string.begin.elixir"
+        }
+      },
+      "comment": "sigil (allow for interpolation)",
+      "end": "\\>[a-z]*",
+      "endCaptures": {
+        "0": {
+          "name": "punctuation.definition.string.end.elixir"
+        }
+      },
+      "name": "string.quoted.double.interpolated.elixir",
+      "patterns": [
+        {
+          "include": "#interpolated_elixir"
+        },
+        {
+          "include": "#escaped_char"
+        },
+        {
+          "include": "#nest_ltgt"
+        }
+      ]
+    },
+    {
+      "begin": "~[a-z]\\(",
+      "beginCaptures": {
+        "0": {
+          "name": "punctuation.definition.string.begin.elixir"
+        }
+      },
+      "comment": "sigil (allow for interpolation)",
+      "end": "\\)[a-z]*",
+      "endCaptures": {
+        "0": {
+          "name": "punctuation.definition.string.end.elixir"
+        }
+      },
+      "name": "string.quoted.double.interpolated.elixir",
+      "patterns": [
+        {
+          "include": "#interpolated_elixir"
+        },
+        {
+          "include": "#escaped_char"
+        },
+        {
+          "include": "#nest_parens"
+        }
+      ]
+    },
+    {
+      "begin": "~[a-z]\\/",
+      "beginCaptures": {
+        "0": {
+          "name": "punctuation.definition.string.begin.elixir"
+        }
+      },
+      "comment": "sigil (allow for interpolation)",
+      "end": "\\/[a-z]*",
+      "endCaptures": {
+        "0": {
+          "name": "punctuation.definition.string.end.elixir"
+        }
+      },
+      "name": "string.quoted.double.interpolated.elixir",
+      "patterns": [
+        {
+          "include": "#interpolated_elixir"
+        },
+        {
+          "include": "#escaped_char"
+        }
+      ]
+    },
+    {
+      "begin": "~[a-z]\\'",
+      "beginCaptures": {
+        "0": {
+          "name": "punctuation.definition.string.begin.elixir"
+        }
+      },
+      "comment": "sigil (allow for interpolation)",
+      "end": "\\'[a-z]*",
+      "endCaptures": {
+        "0": {
+          "name": "punctuation.definition.string.end.elixir"
+        }
+      },
+      "name": "string.quoted.double.interpolated.elixir",
+      "patterns": [
+        {
+          "include": "#interpolated_elixir"
+        },
+        {
+          "include": "#escaped_char"
+        }
+      ]
+    },
+    {
+      "begin": "~[a-z]\\\"",
+      "beginCaptures": {
+        "0": {
+          "name": "punctuation.definition.string.begin.elixir"
+        }
+      },
+      "comment": "sigil (allow for interpolation)",
+      "end": "\\\"[a-z]*",
+      "endCaptures": {
+        "0": {
+          "name": "punctuation.definition.string.end.elixir"
+        }
+      },
+      "name": "string.quoted.double.interpolated.elixir",
+      "patterns": [
+        {
+          "include": "#interpolated_elixir"
+        },
+        {
+          "include": "#escaped_char"
+        }
+      ]
+    },
+    {
+      "begin": "~[a-z]\\|",
+      "beginCaptures": {
+        "0": {
+          "name": "punctuation.definition.string.begin.elixir"
+        }
+      },
+      "comment": "sigil (allow for interpolation)",
+      "end": "\\|[a-z]*",
+      "endCaptures": {
+        "0": {
+          "name": "punctuation.definition.string.end.elixir"
+        }
+      },
+      "name": "string.quoted.double.interpolated.elixir",
+      "patterns": [
+        {
+          "include": "#interpolated_elixir"
+        },
+        {
+          "include": "#escaped_char"
+        }
+      ]
+    },
+    {
+      "begin": "~[A-Z][A-Z0-9]*(?>\"\"\")",
+      "beginCaptures": {
+        "0": {
+          "name": "punctuation.definition.string.begin.elixir"
+        }
+      },
+      "comment": "Double-quoted heredocs sigils",
+      "end": "^\\s*\"\"\"",
+      "endCaptures": {
+        "0": {
+          "name": "punctuation.definition.string.end.elixir"
+        }
+      },
+      "name": "string.quoted.other.literal.elixir"
+    },
+    {
+      "begin": "~[A-Z][A-Z0-9]*(?>''')",
+      "beginCaptures": {
+        "0": {
+          "name": "punctuation.definition.string.begin.elixir"
+        }
+      },
+      "comment": "Double-quoted heredocs sigils",
+      "end": "^\\s*'''",
+      "endCaptures": {
+        "0": {
+          "name": "punctuation.definition.string.end.elixir"
+        }
+      },
+      "name": "string.quoted.other.literal.elixir"
+    },
+    {
+      "begin": "~[A-Z][A-Z0-9]*\\{",
+      "beginCaptures": {
+        "0": {
+          "name": "punctuation.definition.string.begin.elixir"
+        }
+      },
+      "comment": "sigil (without interpolation)",
+      "end": "\\}[a-z]*",
+      "endCaptures": {
+        "0": {
+          "name": "punctuation.definition.string.end.elixir"
+        }
+      },
+      "name": "string.quoted.double.literal.elixir"
+    },
+    {
+      "begin": "~[A-Z][A-Z0-9]*\\[",
+      "beginCaptures": {
+        "0": {
+          "name": "punctuation.definition.string.begin.elixir"
+        }
+      },
+      "comment": "sigil (without interpolation)",
+      "end": "\\][a-z]*",
+      "endCaptures": {
+        "0": {
+          "name": "punctuation.definition.string.end.elixir"
+        }
+      },
+      "name": "string.quoted.double.literal.elixir",
+      "patterns": [
+        {
+          "include": "#nest_brackets"
+        }
+      ]
+    },
+    {
+      "begin": "~[A-Z][A-Z0-9]*\\<",
+      "beginCaptures": {
+        "0": {
+          "name": "punctuation.definition.string.begin.elixir"
+        }
+      },
+      "comment": "sigil (without interpolation)",
+      "end": "\\>[a-z]*",
+      "endCaptures": {
+        "0": {
+          "name": "punctuation.definition.string.end.elixir"
+        }
+      },
+      "name": "string.quoted.double.literal.elixir",
+      "patterns": [
+        {
+          "include": "#nest_ltgt"
+        }
+      ]
+    },
+    {
+      "begin": "~[A-Z][A-Z0-9]*\\(",
+      "beginCaptures": {
+        "0": {
+          "name": "punctuation.definition.string.begin.elixir"
+        }
+      },
+      "comment": "sigil (without interpolation)",
+      "end": "\\)[a-z]*",
+      "endCaptures": {
+        "0": {
+          "name": "punctuation.definition.string.end.elixir"
+        }
+      },
+      "name": "string.quoted.double.literal.elixir",
+      "patterns": [
+        {
+          "include": "#nest_parens"
+        }
+      ]
+    },
+    {
+      "begin": "~[A-Z][A-Z0-9]*\\/",
+      "beginCaptures": {
+        "0": {
+          "name": "punctuation.definition.string.begin.elixir"
+        }
+      },
+      "comment": "sigil (without interpolation)",
+      "end": "\\/[a-z]*",
+      "endCaptures": {
+        "0": {
+          "name": "punctuation.definition.string.end.elixir"
+        }
+      },
+      "name": "string.quoted.double.literal.elixir"
+    },
+    {
+      "begin": "~[A-Z][A-Z0-9]*\\'",
+      "beginCaptures": {
+        "0": {
+          "name": "punctuation.definition.string.begin.elixir"
+        }
+      },
+      "comment": "sigil (without interpolation)",
+      "end": "\\'[a-z]*",
+      "endCaptures": {
+        "0": {
+          "name": "punctuation.definition.string.end.elixir"
+        }
+      },
+      "name": "string.quoted.double.literal.elixir"
+    },
+    {
+      "begin": "~[A-Z][A-Z0-9]*\\\"",
+      "beginCaptures": {
+        "0": {
+          "name": "punctuation.definition.string.begin.elixir"
+        }
+      },
+      "comment": "sigil (without interpolation)",
+      "end": "\\\"[a-z]*",
+      "endCaptures": {
+        "0": {
+          "name": "punctuation.definition.string.end.elixir"
+        }
+      },
+      "name": "string.quoted.double.literal.elixir"
+    },
+    {
+      "begin": "~[A-Z][A-Z0-9]*\\|",
+      "beginCaptures": {
+        "0": {
+          "name": "punctuation.definition.string.begin.elixir"
+        }
+      },
+      "comment": "sigil (without interpolation)",
+      "end": "\\|[a-z]*",
+      "endCaptures": {
+        "0": {
+          "name": "punctuation.definition.string.end.elixir"
+        }
+      },
+      "name": "string.quoted.double.literal.elixir"
+    },
+    {
+      "begin": ":'",
+      "captures": {
+        "0": {
+          "name": "punctuation.definition.constant.elixir"
+        }
+      },
+      "end": "'",
+      "name": "constant.language.symbol.single-quoted.elixir",
+      "patterns": [
+        {
+          "include": "#interpolated_elixir"
+        },
+        {
+          "include": "#escaped_char"
+        }
+      ]
+    },
+    {
+      "captures": {
+        "1": {
+          "name": "punctuation.definition.constant.elixir"
+        },
+        "2": {
+          "patterns": [
+            {
+              "include": "#interpolated_elixir"
+            },
+            {
+              "include": "#escaped_char"
+            }
+          ]
+        },
+        "3": {
+          "name": "punctuation.definition.constant.elixir"
+        }
+      },
+      "comment": "symbols with single-quoted string, used as keys in Keyword lists.",
+      "match": "(')((?:[^'\\\\]*(?:\\\\.[^'\\\\]*)*))(':)(?!:)",
+      "name": "constant.language.symbol.single-quoted.elixir"
+    },
+    {
+      "begin": ":\"",
+      "captures": {
+        "0": {
+          "name": "punctuation.definition.constant.elixir"
+        }
+      },
+      "end": "\"",
+      "name": "constant.language.symbol.double-quoted.elixir",
+      "patterns": [
+        {
+          "include": "#interpolated_elixir"
+        },
+        {
+          "include": "#escaped_char"
+        }
+      ]
+    },
+    {
+      "begin": "(?>''')",
+      "beginCaptures": {
+        "0": {
+          "name": "punctuation.definition.string.begin.elixir"
+        }
+      },
+      "comment": "Single-quoted heredocs",
+      "end": "^\\s*'''",
+      "endCaptures": {
+        "0": {
+          "name": "punctuation.definition.string.end.elixir"
+        }
+      },
+      "name": "string.quoted.single.heredoc.elixir",
+      "patterns": [
+        {
+          "include": "#interpolated_elixir"
+        },
+        {
+          "include": "#escaped_char"
+        }
+      ]
+    },
+    {
+      "begin": "'",
+      "beginCaptures": {
+        "0": {
+          "name": "punctuation.definition.string.begin.elixir"
+        }
+      },
+      "comment": "single quoted string (allows for interpolation)",
+      "end": "'",
+      "endCaptures": {
+        "0": {
+          "name": "punctuation.definition.string.end.elixir"
+        }
+      },
+      "name": "string.quoted.single.elixir",
+      "patterns": [
+        {
+          "include": "#interpolated_elixir"
+        },
+        {
+          "include": "#escaped_char"
+        }
+      ]
+    },
+    {
+      "begin": "(?>\"\"\")",
+      "beginCaptures": {
+        "0": {
+          "name": "punctuation.definition.string.begin.elixir"
+        }
+      },
+      "comment": "Double-quoted heredocs",
+      "end": "^\\s*\"\"\"",
+      "endCaptures": {
+        "0": {
+          "name": "punctuation.definition.string.end.elixir"
+        }
+      },
+      "name": "string.quoted.double.heredoc.elixir",
+      "patterns": [
+        {
+          "include": "#interpolated_elixir"
+        },
+        {
+          "include": "#escaped_char"
+        }
+      ]
+    },
+    {
+      "captures": {
+        "1": {
+          "name": "punctuation.definition.constant.elixir"
+        },
+        "2": {
+          "patterns": [
+            {
+              "include": "#interpolated_elixir"
+            },
+            {
+              "include": "#escaped_char"
+            }
+          ]
+        },
+        "3": {
+          "name": "punctuation.definition.constant.elixir"
+        }
+      },
+      "comment": "symbols defined by double-quoted string, used as keys in Keyword lists.",
+      "match": "(\")((?:[^\"\\\\]*(?:\\\\.[^\"\\\\]*)*))(\":)(?!:)",
+      "name": "constant.language.symbol.double-quoted.elixir"
+    },
+    {
+      "begin": "\"",
+      "beginCaptures": {
+        "0": {
+          "name": "punctuation.definition.string.begin.elixir"
+        }
+      },
+      "comment": "double quoted string (allows for interpolation)",
+      "end": "\"",
+      "endCaptures": {
+        "0": {
+          "name": "punctuation.definition.string.end.elixir"
+        }
+      },
+      "name": "string.quoted.double.elixir",
+      "patterns": [
+        {
+          "include": "#interpolated_elixir"
+        },
+        {
+          "include": "#escaped_char"
+        }
+      ]
+    },
+    {
+      "begin": "#",
+      "beginCaptures": {
+        "0": {
+          "name": "punctuation.definition.comment.elixir"
+        }
+      },
+      "end": "\\n",
+      "name": "comment.line.number-sign.elixir"
+    },
+    {
+      "match": "\\b_([\\w]+[?!]?)",
+      "name": "comment.unused.elixir"
+    },
+    {
+      "match": "\\b_\\b",
+      "name": "comment.wildcard.elixir"
+    },
+    {
+      "comment": "matches question mark letters.\n\nexamples (1st alternation = hex):\n?\\x1     ?\\x61\n\nexamples (2nd alternation = octal):\n?\\0      ?\\07     ?\\017\n\nexamples (3rd alternation = escaped):\n?\\n      ?\\b\n\nexamples (4th alternation = meta-ctrl):\n?\\C-a    ?\\M-a    ?\\C-\\M-\\C-\\M-a\n\nexamples (4th alternation = normal):\n?a       ?A       ?0\n?*       ?\"       ?(\n?.       ?#\n\n\nthe negative lookbehind prevents against matching\np(42.tainted?)",
+      "match": "(?<!\\w)\\?(\\\\(x\\h{1,2}(?!\\h)\\b|0[0-7]{0,2}(?![0-7])\\b|[^x0MC])|(\\\\[MC]-)+\\w|[^\\s\\\\])",
+      "name": "constant.numeric.elixir"
+    },
+    {
+      "match": "(\\|\\|\\||&&&|\\^\\^\\^|<<<|>>>|~~~)",
+      "name": "keyword.operator.bitwise.elixir"
+    },
+    {
+      "comment": "matches: <<~ ~>>",
+      "match": "~>>|<\\<\\~",
+      "name": "keyword.operator.other.unbalanced.elixir"
+    },
+    {
+      "comment": "matches: | ++ -- ** \\ <- <> << >> :: .. ... |> => -> <|> <~> <~ ~>",
+      "match": "\\+\\+|\\-\\-|\\*\\*|\\\\\\\\|\\<\\-|\\<\\>|\\<\\<|\\>\\>|\\:\\:|\\.\\.\\.?|\\|>|=>|<\\|\\>|<~>|->|~>|<~|(?<!\\|)\\|(?!\\|)",
+      "name": "keyword.operator.other.elixir"
+    },
+    {
+      "match": "===?|!==?|<=?|>=?|=~",
+      "name": "keyword.operator.comparison.elixir"
+    },
+    {
+      "match": "(?<=[ \\t])!+|\\bnot\\b|&&|\\band\\b|\\|\\||\\bor\\b|\\bxor\\b",
+      "name": "keyword.operator.logical.elixir"
+    },
+    {
+      "match": "(\\^)",
+      "name": "keyword.operator.other.elixir"
+    },
+    {
+      "match": "(\\*|\\+|\\-|/)",
+      "name": "keyword.operator.arithmetic.elixir"
+    },
+    {
+      "match": "=",
+      "name": "keyword.operator.assignment.elixir"
+    },
+    {
+      "match": "\\;",
+      "name": "punctuation.separator.statement.elixir"
+    },
+    {
+      "match": ",",
+      "name": "punctuation.separator.object.elixir"
+    },
+    {
+      "match": "\\.",
+      "name": "punctuation.separator.method.elixir"
+    },
+    {
+      "match": "%",
+      "name": "punctuation.definition.map.elixir"
+    },
+    {
+      "match": "\\{|\\}",
+      "name": "punctuation.section.scope.elixir"
+    },
+    {
+      "match": "\\[\\]|\\[|\\]",
+      "name": "punctuation.section.array.elixir"
+    },
+    {
+      "match": "\\(|\\)",
+      "name": "punctuation.section.function.elixir"
+    },
+    {
+      "captures": {
+        "1": {
+          "name": "punctuation.definition.variable.elixir"
+        }
+      },
+      "match": "(@)([_\\p{Ll}\\p{Lo}][\\p{L}\\p{N}_]*[?!]?)",
+      "name": "variable.other.constant.elixir"
+    },
+    {
+      "match": "([_\\p{Ll}\\p{Lo}][\\p{L}\\p{N}_]*[?!]?)",
+      "name": "variable.other.readwrite.elixir"
+    },
+    {
+      "match": "(&)\\d+",
+      "name": "variable.other.anonymous.elixir"
+    },
+    {
+      "match": "(&)",
+      "name": "keyword.operator.other.elixir"
+    },
+    {
+      "captures": {
+        "1": {
+          "name": "punctuation.definition.constant.elixir"
+        }
+      },
+      "comment": "Atom",
+      "match": "(?<!:)(:)(?:<<<|<<>>|<<~|<~>|<>|<=|<-|<~|<|>>>|>=|>|\\+\\+\\+|\\+\\+|\\+|---|--|->|-|\\*\\*|\\*|\\|\\|\\||\\|\\||\\|>|\\||%{}|%|&&&|&&|&|===|==|=~|=>|=|!==|!=|!|\\.\\.|\\.|~>>|~>|\\^|{}|@|\\/|\\\\\\\\|[\\p{L}_][\\p{L}\\p{N}_@]*[?!]?)",
+      "name": "constant.language.symbol.elixir"
+    },
+    {
+      "match": ":",
+      "name": "punctuation.separator.other.elixir"
+    }
+  ],
+  "repository": {
+    "escaped_char": {
+      "match": "\\\\(?:[0-7]{1,3}|x[\\da-fA-F]{1,2}|.)",
+      "name": "constant.character.escape.elixir"
+    },
+    "interpolated_elixir": {
+      "patterns": [
+        {
+          "captures": {
+            "0": {
+              "name": "punctuation.section.embedded.elixir"
+            },
+            "1": {
+              "name": "meta.embedded.line.empty.elixir"
+            }
+          },
+          "match": "#\\{(\\})",
+          "name": "meta.embedded.line.elixir"
+        },
+        {
+          "begin": "#\\{",
+          "captures": {
+            "0": {
+              "name": "punctuation.section.embedded.elixir"
+            }
+          },
+          "end": "\\}",
+          "name": "meta.embedded.line.elixir",
+          "patterns": [
+            {
+              "include": "#nest_curly_and_self"
+            },
+            {
+              "include": "$self"
+            }
+          ]
+        }
+      ]
+    },
+    "nest_brackets": {
+      "begin": "\\[",
+      "captures": {
+        "0": {
+          "name": "punctuation.section.scope.elixir"
+        }
+      },
+      "end": "\\]",
+      "patterns": [
+        {
+          "include": "#nest_brackets"
+        }
+      ]
+    },
+    "nest_curly": {
+      "begin": "\\{",
+      "captures": {
+        "0": {
+          "name": "punctuation.section.scope.elixir"
+        }
+      },
+      "end": "\\}",
+      "patterns": [
+        {
+          "include": "#nest_curly"
         }
       ]
     },
@@ -1010,8 +2637,104 @@
           "include": "$self"
         }
       ]
+    },
+    "nest_ltgt": {
+      "begin": "\\<",
+      "captures": {
+        "0": {
+          "name": "punctuation.section.scope.elixir"
+        }
+      },
+      "end": "\\>",
+      "patterns": [
+        {
+          "include": "#nest_ltgt"
+        }
+      ]
+    },
+    "nest_parens": {
+      "begin": "\\(",
+      "captures": {
+        "0": {
+          "name": "punctuation.section.scope.elixir"
+        }
+      },
+      "end": "\\)",
+      "patterns": [
+        {
+          "include": "#nest_parens"
+        }
+      ]
+    },
+    "regex_sub": {
+      "name": "string.interpolated.regexp.elixir",
+      "patterns": [
+        {
+          "include": "#interpolated_elixir"
+        },
+        {
+          "include": "#escaped_char"
+        },
+        {
+          "captures": {
+            "1": {
+              "name": "punctuation.definition.arbitrary-repitition.elixir"
+            },
+            "3": {
+              "name": "punctuation.definition.arbitrary-repitition.elixir"
+            }
+          },
+          "match": "(\\{)\\d+(,\\d+)?(\\})",
+          "name": "string.regexp.arbitrary-repitition.elixir"
+        },
+        {
+          "begin": "\\[(?:\\^?\\])?",
+          "captures": {
+            "0": {
+              "name": "punctuation.definition.character-class.elixir"
+            }
+          },
+          "end": "\\]",
+          "name": "string.regexp.character-class.elixir",
+          "patterns": [
+            {
+              "include": "#escaped_char"
+            }
+          ]
+        },
+        {
+          "begin": "\\(",
+          "captures": {
+            "0": {
+              "name": "punctuation.definition.group.elixir"
+            }
+          },
+          "end": "\\)",
+          "name": "string.regexp.group.elixir",
+          "patterns": [
+            {
+              "include": "#regex_sub"
+            }
+          ]
+        },
+        {
+          "begin": "(?<=^|\\s)(#)\\s(?=[[a-zA-Z0-9,. \\t?!-][^\\x{00}-\\x{7F}]]*$)",
+          "beginCaptures": {
+            "1": {
+              "name": "punctuation.definition.comment.elixir"
+            }
+          },
+          "comment": "We are restrictive in what we allow to go after the comment character to avoid false positives, since the availability of comments depend on regexp flags.",
+          "end": "$\\n?",
+          "endCaptures": {
+            "0": {
+              "name": "punctuation.definition.comment.elixir"
+            }
+          },
+          "name": "comment.line.number-sign.elixir"
+        }
+      ]
     }
   },
-  "scopeName": "source.elixir",
-  "uuid": "D00C06B9-71B2-4FEB-A0E3-37237F579456"
+  "scopeName": "source.elixir"
 }

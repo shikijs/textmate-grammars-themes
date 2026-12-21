@@ -77,11 +77,14 @@
       },
       "match": "^[\\t ]*(Consequences|Description|Synopsis|Node)[\\t ]*$"
     },
+    "escaped-at": {
+      "match": "\\\\@",
+      "name": "constant.character.escape.simpledoc.macaulay2"
+    },
     "inline": {
       "patterns": [
         {
-          "match": "\\\\@",
-          "name": "constant.character.escape.simpledoc.macaulay2"
+          "include": "#escaped-at"
         },
         {
           "begin": "(?<!\\\\)@",
@@ -99,12 +102,31 @@
           "name": "meta.embedded.line.macaulay2",
           "patterns": [
             {
+              "include": "#escaped-at"
+            },
+            {
+              "include": "#inline-string"
+            },
+            {
               "include": "source.m2"
             }
           ]
         },
         {
           "include": "#tex"
+        }
+      ]
+    },
+    "inline-string": {
+      "begin": "\"",
+      "end": "\"",
+      "name": "string.quoted.double.macaulay2",
+      "patterns": [
+        {
+          "include": "#escaped-at"
+        },
+        {
+          "include": "source.m2#string-escapes"
         }
       ]
     },
@@ -190,7 +212,7 @@
               ]
             }
           },
-          "match": "^[\\t ]*([*>] )?(\\S.*)$"
+          "match": "^[\\t ]*(?:([*>] )[\\t ]*)?(\\S.*)$"
         }
       ]
     },
