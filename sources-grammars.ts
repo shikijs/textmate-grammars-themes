@@ -797,6 +797,12 @@ export const sourcesCommunity: GrammarSource[] = [
     categories: ['web'],
   },
   {
+    name: 'janet',
+    displayName: 'Janet',
+    source: 'https://github.com/janet-lang/vscode-janet/blob/master/syntaxes/janet.tmLanguage',
+    categories: ['general', 'lisp'],
+  },
+  {
     name: 'jinja',
     displayName: 'Jinja',
     source: 'https://github.com/samuelcolvin/jinjahtml-vscode/blob/main/syntaxes/jinja.tmLanguage.json',
