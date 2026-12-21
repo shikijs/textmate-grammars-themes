@@ -4224,17 +4224,22 @@ export const grammars = [
     sourceApi: 'https://api.github.com/repos/microsoft/vscode/contents/extensions/sql/syntaxes/sql.tmLanguage.json?ref=af600487b1e94374d9f48f57cbf2cad24656b07f',
   },
   {
-    byteSize: 3509,
+    byteSize: 31751,
     displayName: 'SSH Config',
+    embedded: [
+      'shellscript',
+    ],
     funding: [
     ],
-    hash: 'mghKeapZ8a2z0zYQ0YmyK3WPzEs-p7q8dxVLvDQqRPw',
-    lastUpdate: '2018-10-09T21:04:51Z',
+    hash: 'IzcLOL49hK1xutntJmXZ0p_f0EgXdyfImVP7zeFhwGE',
+    lastUpdate: '2021-11-02T13:45:45Z',
+    license: 'ISC',
+    licenseUrl: 'https://raw.githubusercontent.com/Alhadis/language-etc/master/LICENSE.md',
     name: 'ssh-config',
     scopeName: 'source.ssh-config',
-    sha: '212a0000c50e0c877303b2c4fcead539d2af2670',
-    source: 'https://github.com/textmate/ssh-config.tmbundle/blob/212a0000c50e0c877303b2c4fcead539d2af2670/Syntaxes/SSH-Config.tmLanguage',
-    sourceApi: 'https://api.github.com/repos/textmate/ssh-config.tmbundle/contents/Syntaxes/SSH-Config.tmLanguage?ref=212a0000c50e0c877303b2c4fcead539d2af2670',
+    sha: '9671ebe6e45b9fd95dbe8469b1892dc0aebc8fa6',
+    source: 'https://github.com/Alhadis/language-etc/blob/9671ebe6e45b9fd95dbe8469b1892dc0aebc8fa6/grammars/ssh-config.cson',
+    sourceApi: 'https://api.github.com/repos/Alhadis/language-etc/contents/grammars/ssh-config.cson?ref=9671ebe6e45b9fd95dbe8469b1892dc0aebc8fa6',
   },
   {
     byteSize: 55701,

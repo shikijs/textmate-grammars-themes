@@ -1120,7 +1120,7 @@ export const sourcesCommunity: GrammarSource[] = [
   },
   {
     name: 'ssh-config',
-    source: 'https://github.com/textmate/ssh-config.tmbundle/blob/master/Syntaxes/SSH-Config.tmLanguage',
+    source: 'https://github.com/Alhadis/language-etc/blob/master/grammars/ssh-config.cson',
   },
   {
     name: 'stata',
