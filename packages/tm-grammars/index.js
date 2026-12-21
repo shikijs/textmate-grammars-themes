@@ -2052,6 +2052,25 @@ export const grammars = [
     sourceApi: 'https://api.github.com/repos/microsoft/vscode/contents/extensions/ini/syntaxes/ini.tmLanguage.json?ref=8fdf170a0850c1cc027382f31650aaf300d3ae2a',
   },
   {
+    byteSize: 7859,
+    categories: [
+      'general',
+      'lisp',
+    ],
+    displayName: 'Janet',
+    funding: [
+    ],
+    hash: 'xDxo75Hs1OO1wNG-hGnjc6dWsA-1dk8GEBCfAZorTVk',
+    lastUpdate: '2020-12-13T18:21:09Z',
+    license: 'MIT',
+    licenseUrl: 'https://raw.githubusercontent.com/janet-lang/vscode-janet/master/LICENSE',
+    name: 'janet',
+    scopeName: 'source.janet',
+    sha: '6fb796cb21703b3aef315342945c476af20dc236',
+    source: 'https://github.com/janet-lang/vscode-janet/blob/6fb796cb21703b3aef315342945c476af20dc236/syntaxes/janet.tmLanguage',
+    sourceApi: 'https://api.github.com/repos/janet-lang/vscode-janet/contents/syntaxes/janet.tmLanguage?ref=6fb796cb21703b3aef315342945c476af20dc236',
+  },
+  {
     byteSize: 26339,
     categories: [
       'general',

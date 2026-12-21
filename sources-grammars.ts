@@ -150,14 +150,6 @@ export const sourcesVSCode: GrammarSource[] = [
     categories: ['data'],
   },
   {
-    name: 'janet',
-    displayName: 'Janet',
-    source: 'https://github.com/janet-lang/vscode-janet/blob/master/syntaxes/janet.tmLanguage',
-    categories: ['general', 'lisp'],
-    license: 'MIT',
-    licenseUrl: 'https://raw.githubusercontent.com/janet-lang/vscode-janet/refs/heads/master/LICENSE',
-  },
-  {
     name: 'java',
     source: 'https://github.com/microsoft/vscode/blob/main/extensions/java/syntaxes/java.tmLanguage.json',
     categories: ['general'],
@@ -784,6 +776,12 @@ export const sourcesCommunity: GrammarSource[] = [
     name: 'imba',
     source: 'https://github.com/imba/imba/blob/master/packages/vscode-imba/syntaxes/imba.tmLanguage.json',
     categories: ['web'],
+  },
+  {
+    name: 'janet',
+    displayName: 'Janet',
+    source: 'https://github.com/janet-lang/vscode-janet/blob/master/syntaxes/janet.tmLanguage',
+    categories: ['general', 'lisp'],
   },
   {
     name: 'jinja',
