@@ -1,0 +1,51 @@
+interface Post {
+  id: number
+  title: string
+}
+
+const styles = css`
+  .post-list {
+    display: grid;
+    gap: 1rem;
+    list-style: none;
+  }
+`
+
+const postsQuery = gql`
+  query GetPosts($limit: Int!) {
+    posts(limit: $limit) {
+      id
+      title
+    }
+  }
+`
+
+const emailTemplate = html`
+  <article>
+    <h1>Latest Posts</h1>
+    <p>Check out our newest articles.</p>
+  </article>
+`
+
+export async function Blog({ authorId }: { authorId: number }) {
+  const posts = await sql<Post>`
+    SELECT
+      id,
+      title
+    FROM
+      posts
+    WHERE
+      author_id = ${authorId}
+  `
+
+  return (
+    <section>
+      <style>{styles}</style>
+      <ul className="post-list">
+        {posts.map(post => (
+          <li key={post.id}>{post.title}</li>
+        ))}
+      </ul>
+    </section>
+  )
+}

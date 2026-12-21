@@ -38,9 +38,62 @@
 #80A665        variables
 #DBD7CACC       
 #444444        {
-#DBD7CACC         
-#444444        "
-#758575DD      number_of_repos"
-#DBD7CACC      : 3
+#DBD7CACC         "
+#BD976A        number_of_repos
+#DBD7CACC      ": 3
 #444444        }
 #758575DD      # From https://docs.github.com/en/graphql/guides/forming-calls-with-graphql
+#4D9375        extend
+#DBD7CACC       
+#4D9375        schema
+#DBD7CACC       
+#80A665        @link
+#444444        (
+#BD976A        url
+#444444        :
+#DBD7CACC       
+#C98A7D77      "
+#C98A7D        https://example.com/link/v1.0
+#C98A7D77      "
+#444444        ,
+#DBD7CACC       
+#BD976A        import
+#444444        :
+#DBD7CACC       
+#444444        [
+#C98A7D77      "
+#C98A7D        UrlTemplate
+#C98A7D77      "
+#444444        ])
+#4D9375        directive
+#DBD7CACC       
+#80A665        @restEndpoint
+#444444        (
+#DBD7CACC        
+#BD976A        name
+#444444        :
+#DBD7CACC       
+#CB7676        String
+#444444        ,
+#DBD7CACC        
+#BD976A        baseUrl
+#444444        :
+#DBD7CACC       
+#CB7676        String!
+#444444        )
+#DBD7CACC       
+#4D9375        repeatable
+#DBD7CACC       
+#4D9375        on
+#DBD7CACC       
+#B8A965        SCHEMA
+#4D9375        enum
+#DBD7CACC       
+#B8A965        HttpMethod
+#DBD7CACC       
+#444444        {
+#C99076          GET
+#C99076          POST
+#C99076          PUT
+#C99076          DELETE
+#444444        }

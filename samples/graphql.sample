@@ -13,3 +13,17 @@ variables {
 }
 
 # From https://docs.github.com/en/graphql/guides/forming-calls-with-graphql
+
+extend schema @link(url: "https://example.com/link/v1.0", import: ["UrlTemplate"])
+
+directive @restEndpoint(
+  name: String,
+  baseUrl: String!
+) repeatable on SCHEMA
+
+enum HttpMethod {
+  GET
+  POST
+  PUT
+  DELETE
+}

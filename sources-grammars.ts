@@ -843,7 +843,7 @@ export const sourcesCommunity: GrammarSource[] = [
   {
     name: 'graphql',
     aliases: ['gql'],
-    source: 'https://github.com/prisma-labs/vscode-graphql/blob/master/grammars/graphql.json',
+    source: 'https://github.com/graphql/graphiql/blob/main/packages/vscode-graphql-syntax/grammars/graphql.json',
     categories: ['web'],
   },
   {
@@ -970,6 +970,22 @@ export const sourcesCommunity: GrammarSource[] = [
     aliases: ['lean4'],
     source: 'https://github.com/leanprover/vscode-lean4/blob/master/vscode-lean4/syntaxes/lean4.json',
     categories: ['general'],
+    // vscode-textmate drops `dashComment` when its only include is the unbundled `source.lean4.markdown`.
+    patch(grammar) {
+      for (const name of [
+        'dashComment',
+        'docComment',
+        'modDocComment',
+        'blockComment',
+      ]) {
+        const rule = grammar.repository?.[name]
+        if (!Array.isArray(rule?.patterns))
+          continue
+        rule.patterns = rule.patterns.filter((p: any) => p.include !== 'source.lean4.markdown')
+        if (!rule.patterns.length)
+          delete rule.patterns
+      }
+    },
   },
   {
     name: 'liquid',
@@ -1590,6 +1606,19 @@ export const virtualLanguages: GrammarSource[] = [
     }),
     categories: ['web'],
   },
+  {
+    name: 'tsx-tags',
+    displayName: 'TSX with Tags',
+    source: () => ({
+      patterns: [
+        {
+          include: 'source.tsx',
+        },
+      ],
+      scopeName: 'source.tsx.tags',
+    }),
+    categories: ['web'],
+  },
 ]
 
 /**
@@ -1777,38 +1806,38 @@ export const sourcesInjections: GrammarSource[] = [
   {
     name: 'es-tag-html',
     source: 'https://github.com/0x00000001A/es6-string-html/blob/master/syntaxes/es6-inline-html.json',
-    embeddedIn: ['ts-tags'],
-    injectTo: ['source.ts', 'source.js'],
+    embeddedIn: ['ts-tags', 'tsx-tags'],
+    injectTo: ['source.ts', 'source.js', 'source.tsx'],
   },
   {
     name: 'es-tag-css',
     source: 'https://github.com/0x00000001A/es6-string-html/blob/master/syntaxes/es6-inline-css.json',
-    embeddedIn: ['ts-tags'],
-    injectTo: ['source.ts', 'source.js'],
+    embeddedIn: ['ts-tags', 'tsx-tags'],
+    injectTo: ['source.ts', 'source.js', 'source.tsx'],
   },
   {
     name: 'es-tag-glsl',
     source: 'https://github.com/0x00000001A/es6-string-html/blob/master/syntaxes/es6-inline-glsl.json',
-    embeddedIn: ['ts-tags'],
-    injectTo: ['source.ts', 'source.js'],
+    embeddedIn: ['ts-tags', 'tsx-tags'],
+    injectTo: ['source.ts', 'source.js', 'source.tsx'],
   },
   {
     name: 'es-tag-graphql',
     source: 'https://github.com/graphql/graphiql/blob/main/packages/vscode-graphql-syntax/grammars/graphql.js.json',
-    embeddedIn: ['ts-tags'],
-    injectTo: ['source.ts', 'source.js'],
+    embeddedIn: ['ts-tags', 'tsx-tags'],
+    injectTo: ['source.ts', 'source.js', 'source.tsx'],
   },
   {
     name: 'es-tag-sql',
     source: 'https://github.com/frigus02/vscode-sql-tagged-template-literals/blob/main/extension-syntax-only/syntaxes/grammar.json',
-    embeddedIn: ['ts-tags'],
-    injectTo: ['source.ts', 'source.js'],
+    embeddedIn: ['ts-tags', 'tsx-tags'],
+    injectTo: ['source.ts', 'source.js', 'source.tsx'],
   },
   {
     name: 'es-tag-xml',
     source: 'https://github.com/0x00000001A/es6-string-html/blob/master/syntaxes/es6-inline-xml.json',
-    embeddedIn: ['ts-tags'],
-    injectTo: ['source.ts', 'source.js'],
+    embeddedIn: ['ts-tags', 'tsx-tags'],
+    injectTo: ['source.ts', 'source.js', 'source.tsx'],
   },
   // ========== Others ==========
   {
