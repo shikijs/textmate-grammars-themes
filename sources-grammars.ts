@@ -1145,6 +1145,11 @@ export const sourcesCommunity: GrammarSource[] = [
     categories: ['scripting'],
   },
   {
+    name: 'slim',
+    source: 'https://github.com/borama/vscode-ruby-slim/blob/main/syntaxes/slim.tmLanguage.json',
+    categories: ['web', 'markup'],
+  },
+  {
     name: 'smalltalk',
     source: 'https://github.com/leocamello/vscode-smalltalk/blob/master/syntaxes/gnu-smalltalk.YAML-tmLanguage',
   },
@@ -1490,6 +1495,14 @@ export const sourcesInjections: GrammarSource[] = [
     name: 'macaulay2-simpledoc',
     source: 'https://github.com/Macaulay2/language-macaulay2/blob/master/grammars/simpledoc.tmLanguage.json',
     embeddedIn: ['macaulay2'],
+  },
+  {
+    name: 'slim-interpolated-ruby',
+    source: 'https://github.com/borama/vscode-ruby-slim/blob/main/syntaxes/interpolated-ruby.json',
+    embeddedIn: ['slim'],
+    injectTo: [
+      'text.slim',
+    ],
   },
   // ========== Vue ==========
   {
