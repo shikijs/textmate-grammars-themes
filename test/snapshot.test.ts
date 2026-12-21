@@ -11,18 +11,14 @@ import theme from '../packages/tm-themes/themes/vitesse-black.json'
 
 const sampleDir = fileURLToPath(new URL('../samples', import.meta.url))
 
-const JS_ENGINE_EXPECT_FAIL: string[] = [
-  'ahk2',
-]
+const JS_ENGINE_EXPECT_FAIL: string[] = []
 
 const JS_ENGINE_INDEPENDENT_SNAPSHOT: string[] = [
-  'emacs-lisp',
   'pascal',
   'sparql',
   'splunk',
   'sql',
   'stylus',
-  'racket',
   'cobol',
   'hlsl',
 ]
@@ -45,7 +41,7 @@ for (const g of grammars) {
     })
 
     const resultWasm = shikiWasm
-      .codeToTokensBase(await fs.readFile(sample, 'utf-8'), { lang: g.name, theme: 'vitesse-black' })
+      .codeToTokensBase(await fs.readFile(sample, 'utf-8'), { lang: g.name, theme: 'vitesse-black', tokenizeTimeLimit: 0 })
       .flat()
       .map(i => (i.color || '').padEnd(15, ' ') + i.content)
       .join('\n')
@@ -57,7 +53,7 @@ for (const g of grammars) {
     let resultJsError: any
     try {
       resultJs = shikiJs
-        .codeToTokensBase(await fs.readFile(sample, 'utf-8'), { lang: g.name, theme: 'vitesse-black' })
+        .codeToTokensBase(await fs.readFile(sample, 'utf-8'), { lang: g.name, theme: 'vitesse-black', tokenizeTimeLimit: 0 })
         .flat()
         .map(i => (i.color || '').padEnd(15, ' ') + i.content)
         .join('\n')
