@@ -34,6 +34,9 @@
       "include": "#ifnextchar"
     },
     {
+      "include": "#endinput"
+    },
+    {
       "include": "#macro-general"
     }
   ],
@@ -145,6 +148,19 @@
           "include": "$self"
         }
       ]
+    },
+    "endinput": {
+      "begin": "^\\s*((\\\\)endinput)",
+      "beginCaptures": {
+        "1": {
+          "name": "keyword.control.input.tex"
+        },
+        "2": {
+          "name": "punctuation.definition.keyword.tex"
+        }
+      },
+      "contentName": "comment.line.percentage.tex",
+      "end": "(?!)"
     },
     "iffalse-block": {
       "begin": "(?<=^\\s*)((\\\\)iffalse)(?!\\s*[{}]\\s*\\\\fi\\b)",
@@ -374,5 +390,5 @@
     }
   },
   "scopeName": "text.tex",
-  "version": "https://github.com/jlelong/vscode-latex-basics/commit/76dc409348227db00f6779772f7763dc90cdf22e"
+  "version": "https://github.com/jlelong/vscode-latex-basics/commit/0837e7aab6b7d59b719e4136f97ad4c6fe34ef41"
 }

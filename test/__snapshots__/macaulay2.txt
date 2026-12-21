@@ -1,0 +1,362 @@
+#B8A965        newPackage
+#444444        (
+#C98A7D        "Example"
+#DBD7CACC      ,
+#DBD7CACC          
+#4D9375        Version
+#DBD7CACC       
+#CB7676        =>
+#DBD7CACC       
+#C98A7D        "0.1"
+#DBD7CACC      ,
+#DBD7CACC          
+#4D9375        Headline
+#DBD7CACC       
+#CB7676        =>
+#DBD7CACC       
+#C98A7D        "an example package"
+#DBD7CACC      ,
+#DBD7CACC          
+#4D9375        Authors
+#DBD7CACC       
+#CB7676        =>
+#DBD7CACC       
+#444444        {{
+#4D9375        Name
+#DBD7CACC       
+#CB7676        =>
+#DBD7CACC       
+#C98A7D        "Jane Doe"
+#DBD7CACC      , 
+#4D9375        Email
+#DBD7CACC       
+#CB7676        =>
+#DBD7CACC       
+#C98A7D        "jdoe@example.com"
+#444444        }}
+#DBD7CACC      ,
+#DBD7CACC          
+#4D9375        PackageExports
+#DBD7CACC       
+#CB7676        =>
+#DBD7CACC       
+#444444        {
+#C98A7D        "Elimination"
+#444444        })
+#B8A965        export
+#DBD7CACC       
+#444444        {
+#C98A7D        "double"
+#DBD7CACC      , 
+#C98A7D        "Scale"
+#444444        }
+#758575DD      -* A block comment,
+#758575DD         spanning lines. *-
+#DBD7CACC      double 
+#444444        =
+#DBD7CACC       
+#B8A965        method
+#444444        (
+#4D9375        Options
+#DBD7CACC       
+#CB7676        =>
+#DBD7CACC       
+#444444        {
+#DBD7CACC      Scale 
+#CB7676        =>
+#DBD7CACC       
+#4C9A91        2
+#444444        })
+#DBD7CACC      double 
+#5DA994        ZZ
+#DBD7CACC       
+#444444        :=
+#DBD7CACC       opts 
+#CB7676        ->
+#DBD7CACC       n 
+#CB7676        ->
+#DBD7CACC       opts
+#CB7676        .
+#DBD7CACC      Scale 
+#CB7676        *
+#DBD7CACC       n
+#758575DD      -- Numbers, strings, and rings
+#DBD7CACC      h 
+#444444        =
+#DBD7CACC       
+#4C9A91        0x1F
+#DBD7CACC       
+#CB7676        +
+#DBD7CACC       
+#4C9A91        0o17
+#DBD7CACC       
+#CB7676        +
+#DBD7CACC       
+#4C9A91        0b1011
+#DBD7CACC       
+#CB7676        +
+#DBD7CACC       
+#4C9A91        3.14159
+#DBD7CACC       
+#CB7676        +
+#DBD7CACC       
+#4C9A91        1.5e-3
+#DBD7CACC       
+#CB7676        +
+#DBD7CACC       
+#4C9A91        1.0p100e10
+#DBD7CACC      s 
+#444444        =
+#DBD7CACC       
+#C98A7D        "a string with 
+#C99076        \"
+#C98A7D        escapes
+#C99076        \"
+#C98A7D         and a -- that is not a comment"
+#DBD7CACC      t 
+#444444        =
+#DBD7CACC       
+#C98A7D77      ///
+#C98A7D        a raw string, where "quotes" and \ are literal
+#C98A7D77      ///
+#DBD7CACC      k 
+#444444        =
+#DBD7CACC       
+#5DA994        ZZ
+#CB7676        /
+#4C9A91        101
+#DBD7CACC      R 
+#444444        =
+#DBD7CACC       k
+#444444        [
+#DBD7CACC      x
+#CB7676        _
+#4C9A91        0
+#CB7676        ..
+#DBD7CACC      x
+#CB7676        _
+#4C9A91        3
+#DBD7CACC      , 
+#4D9375        MonomialOrder
+#DBD7CACC       
+#CB7676        =>
+#DBD7CACC       
+#4D9375        Lex
+#444444        ]
+#DBD7CACC      I 
+#444444        :=
+#DBD7CACC       
+#B8A965        ideal
+#444444        (
+#DBD7CACC      x
+#CB7676        _
+#4C9A91        0
+#CB7676        ^
+#4C9A91        2
+#DBD7CACC       
+#CB7676        -
+#DBD7CACC       x
+#CB7676        _
+#4C9A91        1
+#DBD7CACC      , x
+#CB7676        _
+#4C9A91        1
+#CB7676        ^
+#4C9A91        3
+#DBD7CACC       
+#CB7676        -
+#DBD7CACC       x
+#CB7676        _
+#4C9A91        2
+#CB7676        ^
+#4C9A91        2
+#444444        )
+#DBD7CACC      M 
+#444444        =
+#DBD7CACC       
+#B8A965        matrix
+#DBD7CACC       
+#444444        {{
+#DBD7CACC      x
+#CB7676        _
+#4C9A91        0
+#DBD7CACC      , x
+#CB7676        _
+#4C9A91        1
+#444444        }
+#DBD7CACC      , 
+#444444        {
+#DBD7CACC      x
+#CB7676        _
+#4C9A91        2
+#DBD7CACC      , x
+#CB7676        _
+#4C9A91        3
+#444444        }}
+#DBD7CACC       
+#CB7676        **
+#DBD7CACC       
+#4D9375        id
+#CB7676        _
+#444444        (
+#DBD7CACC      R
+#CB7676        ^
+#4C9A91        2
+#444444        )
+#B8A965        gens
+#DBD7CACC       
+#B8A965        gb
+#DBD7CACC       I
+#758575DD      -- Control flow
+#4D9375        for
+#DBD7CACC       i 
+#4D9375        from
+#DBD7CACC       
+#4C9A91        1
+#DBD7CACC       
+#4D9375        to
+#DBD7CACC       
+#4C9A91        10
+#DBD7CACC       
+#4D9375        when
+#DBD7CACC       i 
+#CB7676        <
+#DBD7CACC       
+#4C9A91        5
+#DBD7CACC       
+#4D9375        list
+#DBD7CACC       i
+#CB7676        ^
+#4C9A91        2
+#4D9375        while
+#DBD7CACC       n 
+#CB7676        >
+#DBD7CACC       
+#4C9A91        0
+#DBD7CACC       
+#4D9375        do
+#DBD7CACC       n 
+#444444        =
+#DBD7CACC       n 
+#CB7676        //
+#DBD7CACC       
+#4C9A91        2
+#4D9375        if
+#DBD7CACC       n 
+#CB7676        ===
+#DBD7CACC       
+#4C9A91        0
+#DBD7CACC       
+#4D9375        then
+#DBD7CACC       
+#C98A7D        "zero"
+#DBD7CACC       
+#4D9375        else
+#DBD7CACC       
+#4D9375        if
+#DBD7CACC       n 
+#CB7676        =!=
+#DBD7CACC       
+#4C9A91        1
+#DBD7CACC       
+#4D9375        then
+#DBD7CACC       
+#C98A7D        "other"
+#DBD7CACC       
+#4D9375        else
+#DBD7CACC       
+#C98A7D        "one"
+#B8A965        scan
+#444444        (
+#4C9A91        3
+#DBD7CACC      , i 
+#CB7676        ->
+#DBD7CACC       
+#4D9375        if
+#DBD7CACC       
+#B8A965        odd
+#DBD7CACC       i 
+#4D9375        then
+#DBD7CACC       
+#4D9375        continue
+#DBD7CACC       
+#4D9375        else
+#DBD7CACC       
+#4D9375        break
+#444444        )
+#DBD7CACC      m 
+#444444        =
+#DBD7CACC       
+#4D9375        new
+#DBD7CACC       
+#5DA994        MutableHashTable
+#DBD7CACC       
+#4D9375        from
+#DBD7CACC       
+#444444        {
+#C98A7D        "key"
+#DBD7CACC       
+#CB7676        =>
+#DBD7CACC       
+#4C9A91        1
+#444444        }
+#B8A965        beginDocumentation
+#444444        ()
+#B8A965        doc
+#DBD7CACC       
+#444444        ///
+#DBD7CACC        Key
+#DBD7CACC          double
+#DBD7CACC          (double, ZZ)
+#DBD7CACC          [double, Scale]
+#DBD7CACC        Headline
+#DBD7CACC          double an integer
+#DBD7CACC        Usage
+#DBD7CACC          m = double n
+#DBD7CACC        Inputs
+#DBD7CACC          n:ZZ -- the number to double
+#DBD7CACC          Scale => ZZ -- what to multiply by
+#DBD7CACC        Outputs
+#DBD7CACC          m:ZZ
+#DBD7CACC            twice {\tt n}
+#DBD7CACC        Description
+#DBD7CACC          Text
+#DBD7CACC            {\em Doubling} is multiplication by $2$. See @TO "Macaulay2Doc :: ZZ"@.
+#DBD7CACC          Example
+#DBD7CACC            double(3, Scale => 3)
+#DBD7CACC        SeeAlso
+#DBD7CACC          (symbol *, ZZ, ZZ)
+#444444        ///
+#4D9375        TEST
+#DBD7CACC       
+#C98A7D77      ///
+#DBD7CACC        
+#B8A965        assert
+#444444        (
+#DBD7CACC      double 
+#4C9A91        2
+#DBD7CACC       
+#CB7676        ==
+#DBD7CACC       
+#4C9A91        4
+#444444        )
+#DBD7CACC        
+#B8A965        assert
+#444444        (
+#DBD7CACC      double
+#444444        (
+#4C9A91        2
+#DBD7CACC      , Scale 
+#CB7676        =>
+#DBD7CACC       
+#4C9A91        3
+#444444        )
+#DBD7CACC       
+#CB7676        ===
+#DBD7CACC       
+#4C9A91        6
+#444444        )
+#C98A7D77      ///
+#4D9375        end
+#758575DD      --
+#758575DD      -- Adapted from https://github.com/Macaulay2/language-macaulay2/tree/master/test/samples

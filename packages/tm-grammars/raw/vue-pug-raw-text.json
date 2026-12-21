@@ -1,0 +1,25 @@
+{
+  "$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
+  "fileTypes": [
+  ],
+  "injectTo": [
+    "text.html.vue",
+    "text.pug"
+  ],
+  "injectionSelector": "L:text.pug -comment -string -source -meta.tag -meta.raw-text.pug.vue",
+  "name": "vue-pug-raw-text",
+  "patterns": [
+    {
+      "begin": "^(?=(\\s*)(?:script(?:\\.$|[.#(].*(?:(?:text|application)/javascript|module).*\\.$)|style(?:\\.$|[.#(].*\\.$)))",
+      "comment": "The Pug grammar gives the content of a script or style block the same scopes as the attributes of a tag. The condition is the one the Pug grammar has for these blocks.",
+      "end": "^(?!\\G)(?!\\1\\s|\\s*$)",
+      "name": "meta.raw-text.pug.vue",
+      "patterns": [
+        {
+          "include": "text.pug"
+        }
+      ]
+    }
+  ],
+  "scopeName": "vue.pug.raw-text"
+}

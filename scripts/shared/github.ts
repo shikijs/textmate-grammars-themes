@@ -2,7 +2,7 @@ import type { GrammarInfo } from '../../packages/tm-grammars/index'
 import type { ThemeInfo } from '../../packages/tm-themes/index'
 import type { GrammarSource } from '../grammars/types'
 import type { ThemeSource } from '../themes/types'
-import YAML from 'js-yaml'
+import * as YAML from 'js-yaml'
 import { hash as getHash } from 'ohash'
 import { octokit } from './octokit'
 
@@ -59,7 +59,9 @@ function _getFundingLinks(ownerAndRepo: string): Promise<FundingLink[]> {
   }).then((r: any) => {
     const funding = YAML.load(r.data) as Record<string, unknown>
     const nonnullEntries = Object.entries(funding).filter(([, value]) => value != null)
-    return nonnullEntries.length > 0 ? Object.fromEntries(nonnullEntries) : undefined
+    return nonnullEntries.length > 0
+      ? Object.fromEntries(nonnullEntries)
+      : undefined
   }, (r: any) => {
     if (r.status === 404) {
       return undefined
@@ -122,7 +124,9 @@ function fundingInfoToLinks(funding: FundingInfo | undefined): FundingLink[] {
         entries.push({ name: 'LFX', handle: value, url: `https://crowdfunding.lfx.linuxfoundation.org/projects/${value}` })
         break
       case 'github':
-        entries.push(...(Array.isArray(value) ? value : [value]).map(v => ({
+        entries.push(...(Array.isArray(value)
+          ? value
+          : [value]).map(v => ({
           name: 'GitHub Sponsors',
           handle: `@${v}`,
           url: `https://github.com/sponsors/${v}`,
@@ -156,9 +160,16 @@ function fundingInfoToLinks(funding: FundingInfo | undefined): FundingLink[] {
         entries.push({ name: 'thanks.dev', handle: value, url: `https://thanks.dev/d/${value}` })
         break
       case 'custom':
-        entries.push(...(Array.isArray(value) ? value : [value]).map((v) => {
-          const url = v.includes('://') ? v : `https://${v}`
-          return { name: new URL(url).hostname.replace(/^www\./, ''), url }
+        entries.push(...(Array.isArray(value)
+          ? value
+          : [value]).map((v) => {
+          const url = v.includes('://')
+            ? v
+            : `https://${v}`
+          return {
+            name: new URL(url).hostname.replace(/^www\./, ''),
+            url,
+          }
         }))
         break
       default:
