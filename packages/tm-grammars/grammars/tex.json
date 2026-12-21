@@ -29,6 +29,9 @@
       "include": "#ifnextchar"
     },
     {
+      "include": "#endinput"
+    },
+    {
       "include": "#macro-general"
     }
   ],
@@ -140,6 +143,19 @@
           "include": "$self"
         }
       ]
+    },
+    "endinput": {
+      "begin": "^\\s*((\\\\)endinput)",
+      "beginCaptures": {
+        "1": {
+          "name": "keyword.control.input.tex"
+        },
+        "2": {
+          "name": "punctuation.definition.keyword.tex"
+        }
+      },
+      "contentName": "comment.line.percentage.tex",
+      "end": "(?!)"
     },
     "iffalse-block": {
       "begin": "(?<=^\\s*)((\\\\)iffalse)(?!\\s*[{}]\\s*\\\\fi\\b)",

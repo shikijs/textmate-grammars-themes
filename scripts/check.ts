@@ -10,7 +10,10 @@ export async function checkSamples() {
     .then(m => m.grammars.map(i => i.name))
 
   const allGrammars = await import('../packages/tm-grammars/index.js')
-    .then(m => m.grammars.flatMap(i => [i.name, ...i.aliases || []]))
+    .then(m => m.grammars.flatMap(i => [
+      i.name,
+      ...i.aliases || [],
+    ]))
 
   const missingSamples = grammars.filter(g => !samples.includes(g))
   const extraSamples = samples.filter(s => !allGrammars.includes(s))

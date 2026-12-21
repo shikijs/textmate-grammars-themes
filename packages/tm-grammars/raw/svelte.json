@@ -192,7 +192,7 @@
         }
       ]
     },
-    "L:meta.template.svelte - meta.lang - (meta source)": {
+    "L:meta.template.svelte - meta.lang - (meta source | comment)": {
       "patterns": [
         {
           "begin": "(?<=>)\\s",
@@ -715,7 +715,7 @@
       ]
     },
     "special-tags-block-end": {
-      "begin": "({)\\s*(/([a-z]*))",
+      "begin": "({)\\s*(/(?![/*])([a-z]*))",
       "beginCaptures": {
         "1": {
           "name": "punctuation.definition.block.begin.svelte"
@@ -882,7 +882,7 @@
             {
               "begin": "\\G\\s*?(?=\\S)",
               "contentName": "meta.embedded.expression.svelte source.ts",
-              "end": "(?=(?:(?:^\\s*|\\s+)(as))|\\s*(}|,))",
+              "end": "(?=(?:^\\s*|\\s+)as\\s|\\s*[},])",
               "patterns": [
                 {
                   "include": "source.ts"
