@@ -71,7 +71,9 @@ export function traverseGrammarPatterns(a: any, callback: (pattern: string) => a
 
 export async function cleanupGrammar(grammar: any, verify = true) {
   grammar = structuredClone(grammar)
-  const before = verify ? await highlight(grammar) : null
+  const before = verify
+    ? await highlight(grammar)
+    : null
 
   traverseGrammarPatterns(
     grammar,
@@ -120,7 +122,9 @@ export async function cleanupGrammar(grammar: any, verify = true) {
     // (_, key, value) => console.log('lang key removal', key, '|', value),
   )
 
-  const after = verify ? await highlight(grammar) : null
+  const after = verify
+    ? await highlight(grammar)
+    : null
 
   if (verify && before !== after) {
     throw new Error(`Cleanup failed for ${grammar.name}`)
