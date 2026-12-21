@@ -1,0 +1,46 @@
+#DBD7CACC      interface Post {
+#DBD7CACC        id: number
+#DBD7CACC        title: string
+#DBD7CACC      }
+#DBD7CACC      const styles = css`
+#DBD7CACC        .post-list {
+#DBD7CACC          display: grid;
+#DBD7CACC          gap: 1rem;
+#DBD7CACC          list-style: none;
+#DBD7CACC        }
+#DBD7CACC      `
+#DBD7CACC      const postsQuery = gql`
+#DBD7CACC        query GetPosts($limit: Int!) {
+#DBD7CACC          posts(limit: $limit) {
+#DBD7CACC            id
+#DBD7CACC            title
+#DBD7CACC          }
+#DBD7CACC        }
+#DBD7CACC      `
+#DBD7CACC      const emailTemplate = html`
+#DBD7CACC        <article>
+#DBD7CACC          <h1>Latest Posts</h1>
+#DBD7CACC          <p>Check out our newest articles.</p>
+#DBD7CACC        </article>
+#DBD7CACC      `
+#DBD7CACC      export async function Blog({ authorId }: { authorId: number }) {
+#DBD7CACC        const posts = await sql<Post>`
+#DBD7CACC          SELECT
+#DBD7CACC            id,
+#DBD7CACC            title
+#DBD7CACC          FROM
+#DBD7CACC            posts
+#DBD7CACC          WHERE
+#DBD7CACC            author_id = ${authorId}
+#DBD7CACC        `
+#DBD7CACC        return (
+#DBD7CACC          <section>
+#DBD7CACC            <style>{styles}</style>
+#DBD7CACC            <ul className="post-list">
+#DBD7CACC              {posts.map(post => (
+#DBD7CACC                <li key={post.id}>{post.title}</li>
+#DBD7CACC              ))}
+#DBD7CACC            </ul>
+#DBD7CACC          </section>
+#DBD7CACC        )
+#DBD7CACC      }
