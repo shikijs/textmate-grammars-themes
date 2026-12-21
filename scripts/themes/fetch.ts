@@ -97,8 +97,11 @@ async function fetchTheme(source: ThemeSource) {
       })
   }
 
-  if (!info.type)
-    info.type = source.name.toLowerCase().includes('light') ? 'light' : 'dark'
+  if (!info.type) {
+    info.type = source.name.toLowerCase().includes('light')
+      ? 'light'
+      : 'dark'
+  }
 
   try {
     let parsed = parseFile(fileUrl, raw)
@@ -160,9 +163,13 @@ export async function generateREADME(resolved: ThemeInfo[]) {
       info.displayName,
       `\`${info.name}\``,
       `[${parseGitHubUrl(info.source).repo}](${info.source})`,
-      info.licenseUrl ? `[${info.license}](${info.licenseUrl})` : '',
+      info.licenseUrl
+        ? `[${info.license}](${info.licenseUrl})`
+        : '',
       (info.funding ?? [])
-        .map(({ name, handle, url }) => `[${name}${handle ? `: **${handle}**` : ''}](${url})`)
+        .map(({ name, handle, url }) => `[${name}${handle
+          ? `: **${handle}**`
+          : ''}](${url})`)
         .join(' '),
       fileSizeToHuman(info.byteSize),
     ])
@@ -174,14 +181,42 @@ export async function generateREADME(resolved: ThemeInfo[]) {
       '',
       '## Light Themes',
       '',
-      formatTableRow(['Name', 'ID', 'Source', 'License', 'Sponsor', 'File Size']),
-      formatTableRow(['----', '--', '------', '-------', '-------', '---------']),
+      formatTableRow([
+        'Name',
+        'ID',
+        'Source',
+        'License',
+        'Sponsor',
+        'File Size',
+      ]),
+      formatTableRow([
+        '----',
+        '--',
+        '------',
+        '-------',
+        '-------',
+        '---------',
+      ]),
       ...resolved.filter(i => i.type === 'light').map(info => format(info)),
       '',
       '## Dark Themes',
       '',
-      formatTableRow(['Name', 'ID', 'Source', 'License', 'Sponsor', 'File Size']),
-      formatTableRow(['----', '--', '------', '-------', '-------', '---------']),
+      formatTableRow([
+        'Name',
+        'ID',
+        'Source',
+        'License',
+        'Sponsor',
+        'File Size',
+      ]),
+      formatTableRow([
+        '----',
+        '--',
+        '------',
+        '-------',
+        '-------',
+        '---------',
+      ]),
       ...resolved.filter(i => i.type === 'dark').map(info => format(info)),
       '<!--list-end-->',
     ].join('\n'),

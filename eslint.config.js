@@ -24,13 +24,16 @@ export default antfu(
   {
     files: ['sources-grammars.ts', 'sources-themes.ts'],
     rules: {
-      'perfectionist/sort-objects': ['error', {
-        groups: keysOrders,
-        customGroups: keysOrders.map(key => ({
-          groupName: key,
-          elementNamePattern: `^${key}$`,
-        })),
-      }],
+      'perfectionist/sort-objects': [
+        'error',
+        {
+          groups: keysOrders,
+          customGroups: keysOrders.map(key => ({
+            groupName: key,
+            elementNamePattern: `^${key}$`,
+          })),
+        },
+      ],
     },
   },
 )
