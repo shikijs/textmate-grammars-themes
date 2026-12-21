@@ -1790,7 +1790,7 @@ export const grammars = [
     aliases: [
       'gql',
     ],
-    byteSize: 17316,
+    byteSize: 15090,
     categories: [
       'web',
     ],
@@ -1803,15 +1803,15 @@ export const grammars = [
     ],
     funding: [
     ],
-    hash: 'b9qRFzMVMbOCX9H1IPZUeBMLCoq503vMCYoHQHe3DuU',
-    lastUpdate: '2021-09-27T21:24:32Z',
+    hash: 'xt5cWq-utgQf4vGq5dM35sUBEoSddcpq-xibUqm_LL4',
+    lastUpdate: '2026-12-15T05:11:06Z',
     license: 'MIT',
-    licenseUrl: 'https://raw.githubusercontent.com/graphql/vscode-graphql/master/LICENSE',
+    licenseUrl: 'https://raw.githubusercontent.com/graphql/graphiql/main/LICENSE',
     name: 'graphql',
     scopeName: 'source.graphql',
-    sha: '4569aef2364b42b6acd8188e4a6ca9b0ba3c6a1d',
-    source: 'https://github.com/prisma-labs/vscode-graphql/blob/4569aef2364b42b6acd8188e4a6ca9b0ba3c6a1d/grammars/graphql.json',
-    sourceApi: 'https://api.github.com/repos/prisma-labs/vscode-graphql/contents/grammars/graphql.json?ref=4569aef2364b42b6acd8188e4a6ca9b0ba3c6a1d',
+    sha: '5f5fac72116fb8036647337860a7fee841d385a8',
+    source: 'https://github.com/graphql/graphiql/blob/5f5fac72116fb8036647337860a7fee841d385a8/packages/vscode-graphql-syntax/grammars/graphql.json',
+    sourceApi: 'https://api.github.com/repos/graphql/graphiql/contents/packages/vscode-graphql-syntax/grammars/graphql.json?ref=5f5fac72116fb8036647337860a7fee841d385a8',
   },
   {
     byteSize: 18601,
