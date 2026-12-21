@@ -1,0 +1,172 @@
+#758575DD      # Example of dst bytecode assembly
+#758575DD      # Fibonacci sequence, implemented with naive recursion.
+#444444        (
+#4D9375        def
+#DBD7CACC       
+#BD976A        fibasm
+#DBD7CACC        
+#444444        (
+#4D9375        asm
+#DBD7CACC          
+#444444        '{
+#C99076        :arity
+#DBD7CACC       
+#4C9A91        1
+#DBD7CACC            
+#C99076        :bytecode
+#DBD7CACC       
+#444444        @[(
+#BD976A        ltim
+#DBD7CACC       
+#4C9A91        1
+#DBD7CACC       
+#4C9A91        0
+#DBD7CACC       
+#4C9A91        0x2
+#444444        )
+#DBD7CACC         
+#758575DD      # $1 = $0 < 2
+#DBD7CACC                        
+#444444        (
+#BD976A        jmpif
+#DBD7CACC       
+#4C9A91        1
+#DBD7CACC       
+#C99076        :done
+#444444        )
+#DBD7CACC        
+#758575DD      # if ($1) goto :done
+#DBD7CACC                        
+#444444        (
+#BD976A        lds
+#DBD7CACC       
+#4C9A91        1
+#444444        )
+#DBD7CACC                
+#758575DD      # $1 = self
+#DBD7CACC                        
+#444444        (
+#BD976A        addim
+#DBD7CACC       
+#4C9A91        0
+#DBD7CACC       
+#4C9A91        0
+#DBD7CACC       
+#4C9A91        -0x1
+#444444        )
+#DBD7CACC       
+#758575DD      # $0 = $0 - 1
+#DBD7CACC                        
+#444444        (
+#BD976A        push
+#DBD7CACC       
+#4C9A91        0
+#444444        )
+#DBD7CACC               
+#758575DD      # push($0), push argument for next function call
+#DBD7CACC                        
+#444444        (
+#BD976A        call
+#DBD7CACC       
+#4C9A91        2
+#DBD7CACC       
+#4C9A91        1
+#444444        )
+#DBD7CACC             
+#758575DD      # $2 = call($1)
+#DBD7CACC                        
+#444444        (
+#BD976A        addim
+#DBD7CACC       
+#4C9A91        0
+#DBD7CACC       
+#4C9A91        0
+#DBD7CACC       
+#4C9A91        -0x1
+#444444        )
+#DBD7CACC       
+#758575DD      # $0 = $0 - 1
+#DBD7CACC                        
+#444444        (
+#BD976A        push
+#DBD7CACC       
+#4C9A91        0
+#444444        )
+#DBD7CACC               
+#758575DD      # push($0)
+#DBD7CACC                        
+#444444        (
+#BD976A        call
+#DBD7CACC       
+#4C9A91        0
+#DBD7CACC       
+#4C9A91        1
+#444444        )
+#DBD7CACC             
+#758575DD      # $0 = call($1)
+#DBD7CACC                        
+#444444        (
+#BD976A        add
+#DBD7CACC       
+#4C9A91        0
+#DBD7CACC       
+#4C9A91        0
+#DBD7CACC       
+#4C9A91        2
+#444444        )
+#DBD7CACC            
+#758575DD      # $0 = $0 + $2 (integers)
+#DBD7CACC                        
+#C99076        :done
+#DBD7CACC                        
+#444444        (
+#BD976A        ret
+#DBD7CACC       
+#4C9A91        0
+#444444        )
+#DBD7CACC                
+#758575DD      # return $0
+#444444        ]}))
+#758575DD      # Test it
+#444444        (
+#4D9375        defn
+#DBD7CACC       
+#BD976A        testn
+#DBD7CACC        
+#444444        [
+#BD976A        n
+#444444        ]
+#DBD7CACC        
+#444444        (
+#4D9375        print
+#DBD7CACC       
+#C98A7D77      "
+#C98A7D        fibasm(
+#C98A7D77      "
+#DBD7CACC       
+#BD976A        n
+#DBD7CACC       
+#C98A7D77      "
+#C98A7D        ) = 
+#C98A7D77      "
+#DBD7CACC       
+#444444        (
+#BD976A        fibasm
+#DBD7CACC       
+#BD976A        n
+#444444        )))
+#444444        (
+#4D9375        for
+#DBD7CACC       
+#BD976A        i
+#DBD7CACC       
+#4C9A91        0
+#DBD7CACC       
+#4C9A91        10
+#DBD7CACC       
+#444444        (
+#BD976A        testn
+#DBD7CACC       
+#BD976A        i
+#444444        ))
+#758575DD      # From https://github.com/janet-lang/janet/blob/master/examples/assembly.janet

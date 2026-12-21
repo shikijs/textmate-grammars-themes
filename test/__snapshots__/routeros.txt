@@ -1,0 +1,386 @@
+#758575DD      # Configuration, export style
+#B8A965        /interface bridge
+#B8A965        add
+#DBD7CACC       
+#BD976A        name
+#444444        =
+#DBD7CACC      bridge-lan 
+#BD976A        comment
+#444444        =
+#C98A7D        "LAN bridge"
+#DBD7CACC       
+#BD976A        protocol-mode
+#444444        =
+#DBD7CACC      rstp
+#B8A965        /interface bridge port
+#B8A965        add
+#DBD7CACC       
+#BD976A        bridge
+#444444        =
+#DBD7CACC      bridge-lan 
+#BD976A        interface
+#444444        =
+#DBD7CACC      ether2
+#B8A965        add
+#DBD7CACC       
+#BD976A        bridge
+#444444        =
+#DBD7CACC      bridge-lan 
+#BD976A        interface
+#444444        =
+#DBD7CACC      ether3 
+#BD976A        pvid
+#444444        =
+#4C9A91        10
+#B8A965        /ip address
+#B8A965        add
+#DBD7CACC       
+#BD976A        address
+#444444        =
+#4C9A91        192.168.88.1/24
+#DBD7CACC       
+#BD976A        interface
+#444444        =
+#DBD7CACC      bridge-lan 
+#BD976A        network
+#444444        =
+#4C9A91        192.168.88.0
+#B8A965        /ipv6 address
+#B8A965        add
+#DBD7CACC       
+#BD976A        address
+#444444        =
+#4C9A91        2001:db8::1/64
+#DBD7CACC       
+#BD976A        interface
+#444444        =
+#DBD7CACC      bridge-lan 
+#BD976A        advertise
+#444444        =
+#4D9375        yes
+#B8A965        /ip dhcp-server lease
+#B8A965        add
+#DBD7CACC       
+#BD976A        address
+#444444        =
+#4C9A91        192.168.88.20
+#DBD7CACC       
+#BD976A        mac-address
+#444444        =
+#4C9A91        4C:5E:0C:12:34:56
+#DBD7CACC       
+#BD976A        lease-time
+#444444        =
+#4C9A91        1d12h
+#B8A965        /ip firewall filter
+#B8A965        add
+#DBD7CACC       
+#BD976A        chain
+#444444        =
+#DBD7CACC      input 
+#BD976A        action
+#444444        =
+#DBD7CACC      accept 
+#BD976A        connection-state
+#444444        =
+#DBD7CACC      established
+#CB7676        ,
+#DBD7CACC      related
+#B8A965        add
+#DBD7CACC       
+#BD976A        chain
+#444444        =
+#DBD7CACC      input 
+#BD976A        action
+#444444        =
+#DBD7CACC      drop 
+#BD976A        in-interface
+#444444        =
+#DBD7CACC      ether1 
+#BD976A        comment
+#444444        =
+#C98A7D        "drop WAN input"
+#B8A965        /ppp profile
+#B8A965        set
+#DBD7CACC       
+#4C9A91        *0
+#DBD7CACC       
+#BD976A        address-list
+#444444        =
+#C98A7D        ""
+#DBD7CACC       
+#CB7676        !
+#BD976A        bridge
+#DBD7CACC       
+#CB7676        !
+#BD976A        bridge-horizon
+#DBD7CACC       
+#BD976A        use-encryption
+#444444        =
+#4D9375        yes
+#B8A965        /system scheduler
+#B8A965        add
+#DBD7CACC       
+#BD976A        name
+#444444        =
+#DBD7CACC      nightly 
+#BD976A        interval
+#444444        =
+#4C9A91        1d
+#DBD7CACC       
+#BD976A        start-time
+#444444        =
+#4C9A91        03:30:00
+#DBD7CACC       
+#BD976A        on-event
+#444444        =
+#C98A7D77      "
+#CB7676        /
+#DBD7CACC      system script run backup
+#C98A7D77      "
+#758575DD      # Slash-separated paths and commands after a path
+#B8A965        /ip/dns/cache
+#DBD7CACC      /
+#B8A965        flush
+#B8A965        /system script
+#DBD7CACC       
+#B8A965        run
+#DBD7CACC       backup
+#B8A965        /log
+#DBD7CACC       
+#B8A965        info
+#DBD7CACC       
+#C98A7D        "configuration loaded"
+#758575DD      # Scripting
+#444444        :
+#B8A965        global
+#DBD7CACC       wanName 
+#C98A7D        "ether1"
+#444444        :
+#B8A965        local
+#DBD7CACC       counter 
+#4C9A91        0
+#444444        :
+#B8A965        local
+#DBD7CACC       limits 
+#444444        {
+#C98A7D        "rx"
+#444444        =
+#C98A7D        "10M"
+#444444        ;
+#DBD7CACC       
+#C98A7D        "tx"
+#444444        =
+#C98A7D        "2M"
+#444444        }
+#444444        :
+#4D9375        foreach
+#DBD7CACC       id 
+#BD976A        in
+#444444        =[
+#B8A965        /interface
+#DBD7CACC       
+#B8A965        find
+#DBD7CACC       where 
+#BD976A        type
+#444444        =
+#C98A7D        "ether"
+#DBD7CACC       
+#CB7676        and
+#DBD7CACC       running
+#444444        ]
+#DBD7CACC       
+#BD976A        do
+#444444        ={
+#DBD7CACC          
+#444444        :
+#B8A965        local
+#DBD7CACC       name 
+#444444        [
+#B8A965        /interface
+#DBD7CACC       
+#B8A965        get
+#DBD7CACC       
+#BD976A        $id
+#DBD7CACC       name
+#444444        ]
+#DBD7CACC          
+#444444        :
+#4D9375        if
+#DBD7CACC       
+#444444        (
+#BD976A        $name
+#DBD7CACC       
+#CB7676        !=
+#DBD7CACC       
+#BD976A        $wanName
+#444444        )
+#DBD7CACC       
+#BD976A        do
+#444444        ={
+#DBD7CACC              
+#444444        :
+#B8A965        set
+#DBD7CACC       counter 
+#444444        (
+#BD976A        $counter
+#DBD7CACC       
+#CB7676        +
+#DBD7CACC       
+#4C9A91        1
+#444444        )
+#DBD7CACC              
+#444444        :
+#B8A965        put
+#DBD7CACC       
+#444444        (
+#C98A7D        "LAN port: "
+#DBD7CACC       
+#CB7676        .
+#DBD7CACC       
+#BD976A        $name
+#444444        )
+#DBD7CACC          
+#444444        }
+#DBD7CACC       
+#BD976A        else
+#444444        ={
+#DBD7CACC              
+#444444        :
+#B8A965        log
+#DBD7CACC       
+#B8A965        warning
+#DBD7CACC       
+#C98A7D        "skipping $name"
+#DBD7CACC          
+#444444        }
+#444444        }
+#444444        :
+#4D9375        for
+#DBD7CACC       i 
+#BD976A        from
+#444444        =
+#4C9A91        1
+#DBD7CACC       
+#BD976A        to
+#444444        =
+#4C9A91        3
+#DBD7CACC       
+#BD976A        step
+#444444        =
+#4C9A91        1
+#DBD7CACC       
+#BD976A        do
+#444444        ={
+#DBD7CACC          
+#444444        :
+#4D9375        if
+#DBD7CACC       
+#444444        ([
+#B8A965        /ping
+#DBD7CACC       
+#4C9A91        8.8.8.8
+#DBD7CACC       
+#BD976A        count
+#444444        =
+#4C9A91        1
+#444444        ]
+#DBD7CACC       
+#444444        =
+#DBD7CACC       
+#4C9A91        0
+#444444        )
+#DBD7CACC       
+#BD976A        do
+#444444        ={
+#DBD7CACC       
+#444444        :
+#B8A965        delay
+#DBD7CACC       
+#4C9A91        5s
+#DBD7CACC       
+#444444        }
+#DBD7CACC       
+#BD976A        else
+#444444        ={
+#DBD7CACC       
+#444444        :
+#B8A965        put
+#DBD7CACC       
+#C98A7D        "online"
+#DBD7CACC       
+#444444        }
+#444444        }
+#444444        :
+#B8A965        local
+#DBD7CACC       result 
+#444444        [:
+#B8A965        toarray
+#DBD7CACC       
+#C98A7D        ""
+#444444        ]
+#444444        :
+#B8A965        set
+#DBD7CACC       
+#444444        (
+#BD976A        $result-
+#CB7676        >
+#C98A7D        "total"
+#444444        )
+#DBD7CACC       
+#BD976A        $counter
+#444444        :
+#B8A965        put
+#DBD7CACC       
+#444444        (
+#C98A7D        "Total: "
+#DBD7CACC       
+#CB7676        .
+#DBD7CACC       
+#444444        (
+#BD976A        $result-
+#CB7676        >
+#C98A7D        "total"
+#444444        )
+#DBD7CACC       
+#CB7676        .
+#DBD7CACC       
+#C98A7D        ", rx limit: "
+#DBD7CACC       
+#CB7676        .
+#DBD7CACC       
+#444444        (
+#BD976A        $limits-
+#CB7676        >
+#C98A7D        "rx"
+#444444        ))
+#444444        :
+#4D9375        do
+#DBD7CACC       
+#444444        {
+#DBD7CACC          
+#B8A965        /tool
+#DBD7CACC       
+#B8A965        fetch
+#DBD7CACC       
+#BD976A        url
+#444444        =
+#C98A7D        "https://example.com/status"
+#DBD7CACC       
+#BD976A        keep-result
+#444444        =
+#4D9375        no
+#444444        }
+#DBD7CACC       
+#BD976A        on-error
+#444444        ={
+#DBD7CACC       
+#444444        :
+#B8A965        log
+#DBD7CACC       
+#B8A965        error
+#DBD7CACC       
+#C98A7D        "fetch failed"
+#DBD7CACC       
+#444444        }
+#758575DD      # Written for this sample; syntax: https://manual.mikrotik.com/docs/developer-guides/scripting/

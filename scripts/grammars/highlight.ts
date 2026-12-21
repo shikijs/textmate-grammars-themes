@@ -10,7 +10,9 @@ export async function highlight(grammar: any) {
   }
 
   const highlighter = await createHighlighterCore({
-    themes: [() => import('../../packages/tm-themes/themes/vitesse-black.json') as any],
+    themes: [
+      () => import('../../packages/tm-themes/themes/vitesse-black.json') as any,
+    ],
     langs: [grammar],
     engine: createOnigurumaEngine(import('@shikijs/engine-oniguruma/wasm-inlined')),
   })

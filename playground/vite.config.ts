@@ -3,7 +3,7 @@
 import fs from 'node:fs/promises'
 import path from 'node:path'
 import Vue from '@vitejs/plugin-vue'
-import YAML from 'js-yaml'
+import * as YAML from 'js-yaml'
 import UnoCSS from 'unocss/vite'
 import AutoImport from 'unplugin-auto-import/vite'
 import Components from 'unplugin-vue-components/vite'

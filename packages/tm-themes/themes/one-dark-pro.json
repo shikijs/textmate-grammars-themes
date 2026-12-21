@@ -52,11 +52,13 @@
     "dropdown.background": "#21252b",
     "dropdown.border": "#21252b",
     "editor.background": "#282c34",
+    "editor.border": "#282c34",
     "editor.findMatchBackground": "#d19a6644",
     "editor.findMatchBorder": "#ffffff5a",
     "editor.findMatchHighlightBackground": "#ffffff22",
     "editor.foreground": "#abb2bf",
     "editor.lineHighlightBackground": "#2c313c",
+    "editor.linkedEditingBackground": "#d2e0ff1a",
     "editor.selectionBackground": "#67769660",
     "editor.selectionHighlightBackground": "#ffd33d44",
     "editor.selectionHighlightBorder": "#dddddd",
@@ -90,6 +92,7 @@
     "editorMarkerNavigation.background": "#21252b",
     "editorMinimap.inlineChatInserted": "#109868",
     "editorOverviewRuler.addedForeground": "#109868",
+    "editorOverviewRuler.border": "#282c34",
     "editorOverviewRuler.deletedForeground": "#9A353D",
     "editorOverviewRuler.inlineChatInserted": "#109868",
     "editorOverviewRuler.inlineChatRemoved": "#9A353D",
@@ -137,6 +140,12 @@
     "minimapGutter.addedBackground": "#109868",
     "minimapGutter.deletedBackground": "#9A353D",
     "minimapGutter.modifiedBackground": "#948B60",
+    "modernActivityBar.background": "#282c34",
+    "modernActivityBar.border": "#282c34",
+    "modernActivityBar.inactiveBackground": "#282c34",
+    "modernPanel.border": "#282c34",
+    "modernUI.inactiveShellBackground": "#282c34",
+    "modernUI.shellBackground": "#282c34",
     "multiDiffEditor.background": "#282c34",
     "multiDiffEditor.border": "#3e4452",
     "multiDiffEditor.headerBackground": "#21252b",
@@ -181,6 +190,8 @@
     "statusBar.noFolderBackground": "#21252b",
     "statusBarItem.remoteBackground": "#4d78cc",
     "statusBarItem.remoteForeground": "#f8fafd",
+    "surface.background": "#282c34",
+    "surface.border": "#282c34",
     "tab.activeBackground": "#282c34",
     "tab.activeBorder": "#b4b4b4",
     "tab.activeForeground": "#dcdcdc",
@@ -345,7 +356,9 @@
     },
     {
       "scope": [
-        "keyword.operator.word"
+        "keyword.operator.word",
+        "keyword.operator.wordlike",
+        "keyword.operator.wordlike keyword.operator"
       ],
       "settings": {
         "foreground": "#c678dd"
@@ -370,7 +383,7 @@
       }
     },
     {
-      "scope": "markup.changed.diff",
+      "scope": "markup.changed.diff,markup.changed.git-commit",
       "settings": {
         "foreground": "#e5c07b"
       }
@@ -382,13 +395,13 @@
       }
     },
     {
-      "scope": "markup.inserted.diff",
+      "scope": "markup.inserted.diff,markup.inserted.git-commit",
       "settings": {
         "foreground": "#98c379"
       }
     },
     {
-      "scope": "markup.deleted.diff",
+      "scope": "markup.deleted.diff,markup.deleted.git-commit",
       "settings": {
         "foreground": "#e06c75"
       }
@@ -1171,6 +1184,12 @@
       "scope": "invalid.deprecated.entity.other.attribute-name.html",
       "settings": {
         "foreground": "#d19a66"
+      }
+    },
+    {
+      "scope": "invalid.deprecated.line-too-long.git-commit,invalid.illegal.line-too-long.git-commit",
+      "settings": {
+        "foreground": "#e06c75"
       }
     },
     {
