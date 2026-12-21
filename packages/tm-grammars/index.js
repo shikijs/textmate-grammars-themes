@@ -18,6 +18,21 @@ export const grammars = [
     sourceApi: 'https://api.github.com/repos/pvl/abap.tmbundle/contents/Syntaxes/ABAP.tmLanguage?ref=92e17e62a9449d2a6f87bfb30b4f920986c24018',
   },
   {
+    byteSize: 5570,
+    displayName: 'ABNF',
+    funding: [
+    ],
+    hash: 'JVXLXq63DbLZICoXTyTsu8aJmJpHmD1EKZyTHPr8b1Y',
+    lastUpdate: '2026-11-16T00:53:59Z',
+    license: 'ISC',
+    licenseUrl: 'https://raw.githubusercontent.com/Alhadis/language-grammars/master/LICENSE.md',
+    name: 'abnf',
+    scopeName: 'source.abnf',
+    sha: '73454f52293dabf35f0bdd707390155534a5124b',
+    source: 'https://github.com/Alhadis/language-grammars/blob/73454f52293dabf35f0bdd707390155534a5124b/grammars/abnf.cson',
+    sourceApi: 'https://api.github.com/repos/Alhadis/language-grammars/contents/grammars/abnf.cson?ref=73454f52293dabf35f0bdd707390155534a5124b',
+  },
+  {
     aliases: [
       'actionscript',
       'as3',
@@ -197,7 +212,7 @@ export const grammars = [
     sourceApi: 'https://api.github.com/repos/forcedotcom/apex-tmLanguage/contents/grammars/apex.tmLanguage?ref=611becc66c4553876ac6fd0287f57135581e2e59',
   },
   {
-    byteSize: 23233,
+    byteSize: 32898,
     displayName: 'APL',
     embedded: [
       'html',
@@ -208,13 +223,15 @@ export const grammars = [
     ],
     funding: [
     ],
-    hash: 'Y9Gj7bIUEWvf2tQC6Y-qzkNJZfEHzgzUeNZPvUKL88U',
-    lastUpdate: '2019-05-06T11:54:42Z',
+    hash: 'IeSreMXrjIOd7MlUl118FHzfT2lWtYMhvqRfJym5-pA',
+    lastUpdate: '2026-11-26T13:14:11Z',
+    license: 'ISC',
+    licenseUrl: 'https://raw.githubusercontent.com/Alhadis/language-apl/master/LICENSE.md',
     name: 'apl',
     scopeName: 'source.apl',
-    sha: '13541242d9ffae225e89ebba23f9abaa4c60697e',
-    source: 'https://github.com/kimmolinna/vscode-apl-language/blob/13541242d9ffae225e89ebba23f9abaa4c60697e/syntaxes/apl.tmLanguage.json',
-    sourceApi: 'https://api.github.com/repos/kimmolinna/vscode-apl-language/contents/syntaxes/apl.tmLanguage.json?ref=13541242d9ffae225e89ebba23f9abaa4c60697e',
+    sha: '92ccbfb4445be7165bf96642cfe50a835a85992c',
+    source: 'https://github.com/Alhadis/language-apl/blob/92ccbfb4445be7165bf96642cfe50a835a85992c/grammars/apl.cson',
+    sourceApi: 'https://api.github.com/repos/Alhadis/language-apl/contents/grammars/apl.cson?ref=92ccbfb4445be7165bf96642cfe50a835a85992c',
   },
   {
     byteSize: 28463,
@@ -2163,6 +2180,25 @@ export const grammars = [
     sourceApi: 'https://api.github.com/repos/cdibbs/language-jison/contents/grammars/jison.cson?ref=9d4cb4b044832320a51fabb6e533fc299425f552',
   },
   {
+    byteSize: 4224,
+    categories: [
+      'data',
+      'scripting',
+    ],
+    displayName: 'jq',
+    funding: [
+    ],
+    hash: 'IYtdyDYS079w7PyX6pdd3ItxKOxdViqlbZ3JLKssSeo',
+    lastUpdate: '2025-06-03T10:42:27Z',
+    license: 'MIT',
+    licenseUrl: 'https://raw.githubusercontent.com/wader/vscode-jq/master/LICENSE',
+    name: 'jq',
+    scopeName: 'source.jq',
+    sha: '467413cdb54dbbf89c1820fbcceb628b0a3f420a',
+    source: 'https://github.com/wader/vscode-jq/blob/467413cdb54dbbf89c1820fbcceb628b0a3f420a/syntaxes/jq.tmLanguage.json',
+    sourceApi: 'https://api.github.com/repos/wader/vscode-jq/contents/syntaxes/jq.tmLanguage.json?ref=467413cdb54dbbf89c1820fbcceb628b0a3f420a',
+  },
+  {
     byteSize: 2705,
     categories: [
       'web',
@@ -2586,6 +2622,30 @@ export const grammars = [
     sha: '526755d5c55faf38b0ed35f4ab8eb4d0f750fb06',
     source: 'https://github.com/JohnnyMorganz/Luau.tmLanguage/blob/526755d5c55faf38b0ed35f4ab8eb4d0f750fb06/Luau.tmLanguage',
     sourceApi: 'https://api.github.com/repos/JohnnyMorganz/Luau.tmLanguage/contents/Luau.tmLanguage?ref=526755d5c55faf38b0ed35f4ab8eb4d0f750fb06',
+  },
+  {
+    aliases: [
+      'm2',
+    ],
+    byteSize: 25557,
+    categories: [
+      'general',
+    ],
+    displayName: 'Macaulay2',
+    embedded: [
+      'macaulay2-simpledoc',
+    ],
+    funding: [
+    ],
+    hash: 'c48xZ7Gh4gJUye-EZ5TzN11y7ValXeV8QIii9P2H1R4',
+    lastUpdate: '2026-12-03T21:51:48Z',
+    license: 'MIT',
+    licenseUrl: 'https://raw.githubusercontent.com/Macaulay2/language-macaulay2/master/LICENSE.md',
+    name: 'macaulay2',
+    scopeName: 'source.m2',
+    sha: 'f32ec6f3b93a16c6ebf688e6ad8f709bc992e762',
+    source: 'https://github.com/Macaulay2/language-macaulay2/blob/f32ec6f3b93a16c6ebf688e6ad8f709bc992e762/grammars/macaulay2.tmLanguage.json',
+    sourceApi: 'https://api.github.com/repos/Macaulay2/language-macaulay2/contents/grammars/macaulay2.tmLanguage.json?ref=f32ec6f3b93a16c6ebf688e6ad8f709bc992e762',
   },
   {
     aliases: [
@@ -3791,6 +3851,49 @@ export const grammars = [
     sourceApi: 'https://api.github.com/repos/relationalai-oss/rel_vscode/contents/syntaxes/rel.tmLanguage.json?ref=63dda4dee48c67b037357f47b562185484555ea9',
   },
   {
+    aliases: [
+      'res',
+    ],
+    byteSize: 7424,
+    categories: [
+      'web',
+    ],
+    displayName: 'ReScript',
+    embedded: [
+      'javascript',
+    ],
+    funding: [
+    ],
+    hash: 'eLMkhwhaAmw2ccfEWehIsft3W7dAqbzho3PIVQbDjv4',
+    lastUpdate: '2025-04-28T13:25:43Z',
+    license: 'MIT',
+    licenseUrl: 'https://raw.githubusercontent.com/rescript-lang/rescript-vscode/master/LICENSE.txt',
+    name: 'rescript',
+    scopeName: 'source.rescript',
+    sha: '1bf87b386e6331ca85459df3bc03b8e4c3fc50ab',
+    source: 'https://github.com/rescript-lang/rescript-vscode/blob/1bf87b386e6331ca85459df3bc03b8e4c3fc50ab/grammars/rescript.tmLanguage.json',
+    sourceApi: 'https://api.github.com/repos/rescript-lang/rescript-vscode/contents/grammars/rescript.tmLanguage.json?ref=1bf87b386e6331ca85459df3bc03b8e4c3fc50ab',
+  },
+  {
+    byteSize: 12523,
+    categories: [
+      'scripting',
+      'general',
+    ],
+    displayName: 'Rhai',
+    funding: [
+    ],
+    hash: 'IxFBqKkKE4mn7AzBzJ1BEQm3a2NKm10uhnFqaLPaw8o',
+    lastUpdate: '2026-08-25T22:09:04Z',
+    license: 'MPL-2.0',
+    licenseUrl: 'https://raw.githubusercontent.com/rhaiscript/vscode-rhai/master/LICENSE',
+    name: 'rhai',
+    scopeName: 'source.rhai',
+    sha: 'a9d3cc8932b370ae0834954974a69218c3db0908',
+    source: 'https://github.com/rhaiscript/vscode-rhai/blob/a9d3cc8932b370ae0834954974a69218c3db0908/syntax/rhai.tmLanguage.json',
+    sourceApi: 'https://api.github.com/repos/rhaiscript/vscode-rhai/contents/syntax/rhai.tmLanguage.json?ref=a9d3cc8932b370ae0834954974a69218c3db0908',
+  },
+  {
     byteSize: 6482,
     displayName: 'RISC-V',
     funding: [
@@ -3850,6 +3953,28 @@ export const grammars = [
     sha: 'd8ae27bc0d04498c01cb8dc77bfe2884474d9aba',
     source: 'https://github.com/jtbandes/ros-tmlanguage/blob/d8ae27bc0d04498c01cb8dc77bfe2884474d9aba/ROS%20Interface.tmLanguage.yaml',
     sourceApi: 'https://api.github.com/repos/jtbandes/ros-tmlanguage/contents/ROS%20Interface.tmLanguage.yaml?ref=d8ae27bc0d04498c01cb8dc77bfe2884474d9aba',
+  },
+  {
+    aliases: [
+      'rsc',
+      'mikrotik',
+    ],
+    byteSize: 11628,
+    categories: [
+      'scripting',
+    ],
+    displayName: 'RouterOS Script',
+    funding: [
+    ],
+    hash: 'S24fioM4v0sfzPjT_Nopk8tA8pcDcQQLXKuBGbh3dck',
+    lastUpdate: '2026-11-13T19:31:45Z',
+    license: 'MIT',
+    licenseUrl: 'https://raw.githubusercontent.com/cperezabo/vscode-language-routeros/main/LICENSE',
+    name: 'routeros',
+    scopeName: 'source.routeros',
+    sha: 'a04cc709c1bdb212bd72354a89a31204c439d18f',
+    source: 'https://github.com/cperezabo/vscode-language-routeros/blob/a04cc709c1bdb212bd72354a89a31204c439d18f/syntaxes/routeros.tmLanguage.json',
+    sourceApi: 'https://api.github.com/repos/cperezabo/vscode-language-routeros/contents/syntaxes/routeros.tmLanguage.json?ref=a04cc709c1bdb212bd72354a89a31204c439d18f',
   },
   {
     byteSize: 9291,
@@ -4241,17 +4366,22 @@ export const grammars = [
     sourceApi: 'https://api.github.com/repos/microsoft/vscode/contents/extensions/sql/syntaxes/sql.tmLanguage.json?ref=af600487b1e94374d9f48f57cbf2cad24656b07f',
   },
   {
-    byteSize: 3509,
+    byteSize: 31751,
     displayName: 'SSH Config',
+    embedded: [
+      'shellscript',
+    ],
     funding: [
     ],
-    hash: 'mghKeapZ8a2z0zYQ0YmyK3WPzEs-p7q8dxVLvDQqRPw',
-    lastUpdate: '2018-10-09T21:04:51Z',
+    hash: 'IzcLOL49hK1xutntJmXZ0p_f0EgXdyfImVP7zeFhwGE',
+    lastUpdate: '2021-11-02T13:45:45Z',
+    license: 'ISC',
+    licenseUrl: 'https://raw.githubusercontent.com/Alhadis/language-etc/master/LICENSE.md',
     name: 'ssh-config',
     scopeName: 'source.ssh-config',
-    sha: '212a0000c50e0c877303b2c4fcead539d2af2670',
-    source: 'https://github.com/textmate/ssh-config.tmbundle/blob/212a0000c50e0c877303b2c4fcead539d2af2670/Syntaxes/SSH-Config.tmLanguage',
-    sourceApi: 'https://api.github.com/repos/textmate/ssh-config.tmbundle/contents/Syntaxes/SSH-Config.tmLanguage?ref=212a0000c50e0c877303b2c4fcead539d2af2670',
+    sha: '9671ebe6e45b9fd95dbe8469b1892dc0aebc8fa6',
+    source: 'https://github.com/Alhadis/language-etc/blob/9671ebe6e45b9fd95dbe8469b1892dc0aebc8fa6/grammars/ssh-config.cson',
+    sourceApi: 'https://api.github.com/repos/Alhadis/language-etc/contents/grammars/ssh-config.cson?ref=9671ebe6e45b9fd95dbe8469b1892dc0aebc8fa6',
   },
   {
     byteSize: 55701,
@@ -4570,6 +4700,28 @@ export const grammars = [
     scopeName: 'source.ts.tags',
   },
   {
+    byteSize: 179539,
+    categories: [
+      'web',
+    ],
+    displayName: 'TSRX',
+    embedded: [
+      'css',
+      'typescript',
+    ],
+    funding: [
+    ],
+    hash: 'oS5s8_Ed23dSLGWH4vvedwXBT3uNBYSGo-aolmJjuzg',
+    lastUpdate: '2026-10-05T17:53:03Z',
+    license: 'MIT',
+    licenseUrl: 'https://raw.githubusercontent.com/tsrx-org/tsrx/main/LICENSE',
+    name: 'tsrx',
+    scopeName: 'source.tsrx',
+    sha: 'aa133921a960761f79ee69adf18ab225eaf7a440',
+    source: 'https://github.com/tsrx-org/tsrx/blob/aa133921a960761f79ee69adf18ab225eaf7a440/grammars/textmate/tsrx.tmLanguage.json',
+    sourceApi: 'https://api.github.com/repos/tsrx-org/tsrx/contents/grammars/textmate/tsrx.tmLanguage.json?ref=aa133921a960761f79ee69adf18ab225eaf7a440',
+  },
+  {
     byteSize: 633,
     categories: [
       'data',
@@ -4833,6 +4985,31 @@ export const grammars = [
     sha: '67065883604b1b68a97ca33db22b1eb0c05553de',
     source: 'https://github.com/mshr-h/vscode-verilog-hdl-support/blob/67065883604b1b68a97ca33db22b1eb0c05553de/syntaxes/verilog.tmLanguage.json',
     sourceApi: 'https://api.github.com/repos/mshr-h/vscode-verilog-hdl-support/contents/syntaxes/verilog.tmLanguage.json?ref=67065883604b1b68a97ca33db22b1eb0c05553de',
+  },
+  {
+    byteSize: 4792,
+    displayName: 'Veryl',
+    funding: [
+      {
+        handle: '@veryl-lang',
+        name: 'GitHub Sponsors',
+        url: 'https://github.com/sponsors/veryl-lang',
+      },
+      {
+        handle: 'veryl',
+        name: 'Open Collective',
+        url: 'https://opencollective.com/veryl',
+      },
+    ],
+    hash: 'G-Qf4pNxwvnBOFK-XSHH8Ek5Y5Znoc5sWKEpSbqYogA',
+    lastUpdate: '2026-11-24T04:36:57Z',
+    license: 'MIT',
+    licenseUrl: 'https://raw.githubusercontent.com/veryl-lang/veryl/master/support/vscode/LICENSE',
+    name: 'veryl',
+    scopeName: 'source.veryl',
+    sha: '46323d1a6e241b00e030f858fb9537db113baca4',
+    source: 'https://github.com/veryl-lang/veryl/blob/46323d1a6e241b00e030f858fb9537db113baca4/support/vscode/syntaxes/veryl.tmLanguage.json',
+    sourceApi: 'https://api.github.com/repos/veryl-lang/veryl/contents/support/vscode/syntaxes/veryl.tmLanguage.json?ref=46323d1a6e241b00e030f858fb9537db113baca4',
   },
   {
     byteSize: 23535,
@@ -5610,6 +5787,24 @@ export const injections = [
     sha: '84c3842533516c653129244d035ce566a1352a89',
     source: 'https://github.com/samuelcolvin/jinjahtml-vscode/blob/84c3842533516c653129244d035ce566a1352a89/syntaxes/jinja-html.tmLanguage.json',
     sourceApi: 'https://api.github.com/repos/samuelcolvin/jinjahtml-vscode/contents/syntaxes/jinja-html.tmLanguage.json?ref=84c3842533516c653129244d035ce566a1352a89',
+  },
+  {
+    byteSize: 4169,
+    displayName: 'Macaulay2 SimpleDoc',
+    embeddedIn: [
+      'macaulay2',
+    ],
+    funding: [
+    ],
+    hash: '_1MlM_OqZoqkm1bpP9L3-CbQrrsSTNtm4JfjCkvhn6Y',
+    lastUpdate: '2026-12-03T21:51:48Z',
+    license: 'MIT',
+    licenseUrl: 'https://raw.githubusercontent.com/Macaulay2/language-macaulay2/master/LICENSE.md',
+    name: 'macaulay2-simpledoc',
+    scopeName: 'text.macaulay2.simpledoc',
+    sha: 'f32ec6f3b93a16c6ebf688e6ad8f709bc992e762',
+    source: 'https://github.com/Macaulay2/language-macaulay2/blob/f32ec6f3b93a16c6ebf688e6ad8f709bc992e762/grammars/simpledoc.tmLanguage.json',
+    sourceApi: 'https://api.github.com/repos/Macaulay2/language-macaulay2/contents/grammars/simpledoc.tmLanguage.json?ref=f32ec6f3b93a16c6ebf688e6ad8f709bc992e762',
   },
   {
     byteSize: 762,

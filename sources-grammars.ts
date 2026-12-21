@@ -409,6 +409,11 @@ export const sourcesCommunity: GrammarSource[] = [
     source: 'https://github.com/pvl/abap.tmbundle/blob/master/Syntaxes/ABAP.tmLanguage',
   },
   {
+    name: 'abnf',
+    displayName: 'ABNF',
+    source: 'https://github.com/Alhadis/language-grammars/blob/master/grammars/abnf.cson',
+  },
+  {
     name: 'actionscript-3',
     displayName: 'ActionScript',
     aliases: ['actionscript', 'as3'],
@@ -447,7 +452,7 @@ export const sourcesCommunity: GrammarSource[] = [
   {
     name: 'apl',
     displayName: 'APL',
-    source: 'https://github.com/kimmolinna/vscode-apl-language/blob/master/syntaxes/apl.tmLanguage.json',
+    source: 'https://github.com/Alhadis/language-apl/blob/master/grammars/apl.cson',
   },
   {
     name: 'applescript',
@@ -483,6 +488,12 @@ export const sourcesCommunity: GrammarSource[] = [
   {
     name: 'ballerina',
     source: 'https://github.com/ballerina-platform/ballerina-grammar/blob/master/syntaxes/ballerina.tmLanguage',
+  },
+  {
+    name: 'baml',
+    displayName: 'BAML',
+    source: 'https://github.com/BoundaryML/textMate-baml/blob/main/grammars/baml.tmLanguage.json',
+    categories: ['general'],
   },
   {
     name: 'beancount',
@@ -607,7 +618,7 @@ export const sourcesCommunity: GrammarSource[] = [
   },
   {
     name: 'elixir',
-    source: 'https://github.com/elixir-editors/elixir-tmbundle/blob/master/Syntaxes/Elixir.tmLanguage',
+    source: 'https://github.com/expert-lsp/vscode-expert/blob/main/syntaxes/elixir.json',
   },
   {
     name: 'elm',
@@ -752,6 +763,12 @@ export const sourcesCommunity: GrammarSource[] = [
     source: 'https://github.com/hashicorp/syntax/blob/main/syntaxes/hcl.tmGrammar.json',
   },
   {
+    name: 'heex',
+    displayName: 'HEEx',
+    source: 'https://github.com/phoenixframework/vscode-phoenix/blob/main/syntaxes/heex.json',
+    categories: ['web'],
+  },
+  {
     name: 'hjson',
     source: 'https://github.com/hjson/textmate-hjson/blob/master/Syntaxes/Hjson.tmLanguage',
     categories: ['data'],
@@ -795,6 +812,12 @@ export const sourcesCommunity: GrammarSource[] = [
     name: 'jison',
     source: 'https://github.com/cdibbs/language-jison/blob/master/grammars/jison.cson',
     categories: ['data', 'web'],
+  },
+  {
+    name: 'jq',
+    displayName: 'jq',
+    source: 'https://github.com/wader/vscode-jq/blob/master/syntaxes/jq.tmLanguage.json',
+    categories: ['data', 'scripting'],
   },
   {
     name: 'json5',
@@ -857,6 +880,13 @@ export const sourcesCommunity: GrammarSource[] = [
   {
     name: 'luau',
     source: 'https://github.com/JohnnyMorganz/Luau.tmLanguage/blob/main/Luau.tmLanguage',
+  },
+  {
+    name: 'macaulay2',
+    displayName: 'Macaulay2',
+    aliases: ['m2'],
+    source: 'https://github.com/Macaulay2/language-macaulay2/blob/master/grammars/macaulay2.tmLanguage.json',
+    categories: ['general'],
   },
   {
     name: 'marko',
@@ -1054,9 +1084,31 @@ export const sourcesCommunity: GrammarSource[] = [
     source: 'https://github.com/relationalai-oss/rel_vscode/blob/master/syntaxes/rel.tmLanguage.json',
   },
   {
+    name: 'rescript',
+    displayName: 'ReScript',
+    aliases: ['res'],
+    source: 'https://github.com/rescript-lang/rescript-vscode/blob/master/grammars/rescript.tmLanguage.json',
+    categories: ['web'],
+  },
+  {
+    name: 'rhai',
+    displayName: 'Rhai',
+    source: 'https://github.com/rhaiscript/vscode-rhai/blob/master/syntax/rhai.tmLanguage.json',
+    categories: ['scripting', 'general'],
+    license: 'MPL-2.0',
+    licenseUrl: 'https://raw.githubusercontent.com/rhaiscript/vscode-rhai/master/LICENSE',
+  },
+  {
     name: 'riscv',
     displayName: 'RISC-V',
     source: 'https://github.com/zhuanhao-wu/vscode-riscv-support/blob/master/syntaxes/riscv.tmLanguage',
+  },
+  {
+    name: 'routeros',
+    displayName: 'RouterOS Script',
+    aliases: ['rsc', 'mikrotik'],
+    source: 'https://github.com/cperezabo/vscode-language-routeros/blob/main/syntaxes/routeros.tmLanguage.json',
+    categories: ['scripting'],
   },
   {
     name: 'sas',
@@ -1126,7 +1178,7 @@ export const sourcesCommunity: GrammarSource[] = [
   },
   {
     name: 'ssh-config',
-    source: 'https://github.com/textmate/ssh-config.tmbundle/blob/master/Syntaxes/SSH-Config.tmLanguage',
+    source: 'https://github.com/Alhadis/language-etc/blob/master/grammars/ssh-config.cson',
   },
   {
     name: 'stata',
@@ -1153,6 +1205,8 @@ export const sourcesCommunity: GrammarSource[] = [
   },
   {
     name: 'system-verilog',
+    displayName: 'SystemVerilog',
+    aliases: ['sv', 'systemverilog'],
     source: 'https://github.com/mshr-h/vscode-verilog-hdl-support/blob/main/syntaxes/systemverilog.tmLanguage.json',
   },
   {
@@ -1194,6 +1248,12 @@ export const sourcesCommunity: GrammarSource[] = [
     categories: ['data'],
   },
   {
+    name: 'tsrx',
+    displayName: 'TSRX',
+    source: 'https://github.com/tsrx-org/tsrx/blob/main/grammars/textmate/tsrx.tmLanguage.json',
+    categories: ['web'],
+  },
+  {
     name: 'turtle',
     source: 'https://github.com/stardog-union/stardog-vsc/blob/master/stardog-rdf-grammars/syntaxes/turtle.tmLanguage.json',
   },
@@ -1219,6 +1279,13 @@ export const sourcesCommunity: GrammarSource[] = [
   {
     name: 'verilog',
     source: 'https://github.com/mshr-h/vscode-verilog-hdl-support/blob/main/syntaxes/verilog.tmLanguage.json',
+  },
+  {
+    name: 'veryl',
+    displayName: 'Veryl',
+    source: 'https://github.com/veryl-lang/veryl/blob/master/support/vscode/syntaxes/veryl.tmLanguage.json',
+    license: 'MIT',
+    licenseUrl: 'https://raw.githubusercontent.com/veryl-lang/veryl/master/support/vscode/LICENSE',
   },
   {
     name: 'vhdl',
@@ -1409,6 +1476,11 @@ export const sourcesInjections: GrammarSource[] = [
     source: 'https://github.com/samuelcolvin/jinjahtml-vscode/blob/main/syntaxes/jinja-html.tmLanguage.json',
     embeddedIn: ['jinja'],
   },
+  {
+    name: 'macaulay2-simpledoc',
+    source: 'https://github.com/Macaulay2/language-macaulay2/blob/master/grammars/simpledoc.tmLanguage.json',
+    embeddedIn: ['macaulay2'],
+  },
   // ========== Vue ==========
   {
     name: 'vue-directives',
@@ -1562,6 +1634,12 @@ export const sourcesInjections: GrammarSource[] = [
     injectTo: ['source.ts', 'source.js'],
   },
   {
+    name: 'es-tag-graphql',
+    source: 'https://github.com/graphql/graphiql/blob/main/packages/vscode-graphql-syntax/grammars/graphql.js.json',
+    embeddedIn: ['ts-tags'],
+    injectTo: ['source.ts', 'source.js'],
+  },
+  {
     name: 'es-tag-sql',
     source: 'https://github.com/frigus02/vscode-sql-tagged-template-literals/blob/main/extension-syntax-only/syntaxes/grammar.json',
     embeddedIn: ['ts-tags'],
@@ -1574,6 +1652,12 @@ export const sourcesInjections: GrammarSource[] = [
     injectTo: ['source.ts', 'source.js'],
   },
   // ========== Others ==========
+  {
+    name: 'elixir-heex',
+    source: 'https://github.com/phoenixframework/vscode-phoenix/blob/main/syntaxes/elixir-heex.json',
+    embeddedIn: ['elixir'],
+    injectTo: ['source.elixir'],
+  },
   {
     name: 'markdown-nix',
     source: 'https://github.com/nix-community/vscode-nix-ide/blob/main/dist/injection.json',
