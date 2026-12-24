@@ -3568,6 +3568,8 @@
       "match": "(?:(v-[^\\t\\n\\f\\r />=<:.(,)]+|(?![(,)])[a-zA-Z_](?:(?![(,)])[A-Za-z0-9_\\-])*)|(?:(\\[)([^\\]\\t\\n\\f\\r />=<]*)(\\]))|([^\\t\\n\\f\\r />=<a-zA-Z_:.@#\\[(,)][^\\t\\n\\f\\r />=<.\\[(,)]*)|(:)|(@|#))"
     },
     "entities": {
+      "begin": "(?=&)",
+      "end": "(?!\\G)",
       "patterns": [
         {
           "include": "#entity-numeric-to-entity-named"
@@ -6288,6 +6290,8 @@
       ]
     },
     "value-entities": {
+      "begin": "(?=&)",
+      "end": "(?!\\G)",
       "patterns": [
         {
           "include": "#entity-numeric-to-entity-named"
