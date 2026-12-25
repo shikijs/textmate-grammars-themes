@@ -2763,19 +2763,19 @@ export const grammars = [
     sourceApi: 'https://api.github.com/repos/microsoft/vscode/contents/extensions/lua/syntaxes/lua.tmLanguage.json?ref=c8fdd1650c06321d687ddfd1eff06aae4b616256',
   },
   {
-    byteSize: 15373,
+    byteSize: 15810,
     displayName: 'Luau',
     funding: [
     ],
-    hash: 'jDA13eaUpmJjdOCIko9VvzQXAAR_RjZxluF4xtYkSzY',
-    lastUpdate: '2026-11-14T17:02:43Z',
+    hash: 'OUofp99dxnKsJQrxLOtXb4lti-_NYSPnaUQsgwRipKc',
+    lastUpdate: '2026-12-24T11:45:34Z',
     license: 'NOASSERTION',
     licenseUrl: 'https://raw.githubusercontent.com/JohnnyMorganz/Luau.tmLanguage/main/LICENSE.md',
     name: 'luau',
     scopeName: 'source.luau',
-    sha: '526755d5c55faf38b0ed35f4ab8eb4d0f750fb06',
-    source: 'https://github.com/JohnnyMorganz/Luau.tmLanguage/blob/526755d5c55faf38b0ed35f4ab8eb4d0f750fb06/Luau.tmLanguage',
-    sourceApi: 'https://api.github.com/repos/JohnnyMorganz/Luau.tmLanguage/contents/Luau.tmLanguage?ref=526755d5c55faf38b0ed35f4ab8eb4d0f750fb06',
+    sha: '1690fda25dd3becc1c6eb926ef2d87cf7630cf67',
+    source: 'https://github.com/JohnnyMorganz/Luau.tmLanguage/blob/1690fda25dd3becc1c6eb926ef2d87cf7630cf67/Luau.tmLanguage',
+    sourceApi: 'https://api.github.com/repos/JohnnyMorganz/Luau.tmLanguage/contents/Luau.tmLanguage?ref=1690fda25dd3becc1c6eb926ef2d87cf7630cf67',
   },
   {
     aliases: [

@@ -83,6 +83,43 @@
           },
           "match": "(@)([A-Z_a-z][0-9A-Z_a-z]*)",
           "name": "meta.attribute.luau"
+        },
+        {
+          "begin": "(@\\[)",
+          "beginCaptures": {
+            "1": {
+              "name": "keyword.operator.attribute.luau"
+            }
+          },
+          "end": "(])",
+          "endCaptures": {
+            "1": {
+              "name": "keyword.operator.attribute.luau"
+            }
+          },
+          "name": "meta.attribute.luau",
+          "patterns": [
+            {
+              "include": "#comment"
+            },
+            {
+              "match": ",",
+              "name": "punctuation.separator.attribute.luau"
+            },
+            {
+              "match": "\\b[A-Z_a-z][0-9A-Z_a-z]*\\b",
+              "name": "storage.type.attribute.luau"
+            },
+            {
+              "include": "#string"
+            },
+            {
+              "include": "#parentheses"
+            },
+            {
+              "include": "#table"
+            }
+          ]
         }
       ]
     },
@@ -445,7 +482,7 @@
           "name": "constant.language.boolean.true.luau"
         },
         {
-          "match": "(?<![^.]\\.|:)\\b(nil(?!:))\\b",
+          "match": "(?<![^.]\\.|:)\\b(nil(?!:(?!:)))\\b",
           "name": "constant.language.nil.luau"
         }
       ]
