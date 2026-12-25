@@ -1,0 +1,46 @@
+//! Fid: a self-hosting systems programming language.
+// The compiler writes executables directly: no LLVM, assembler, or linker.
+
+use net::http with { Net, FS }
+use crypto::digest
+
+@constant_time
+@secret
+
+type Status = enum { Ok, Err(str) }
+
+struct Response {
+	status: Status,
+	body: str,
+}
+
+const MAX_BODY: i64 = 1_048_576
+
+fn handle(req: Request) -> Response !{IO, Net} {
+	val text = f"got {req.path} in {elapsed_ms}ms"
+	val raw = r#"C:\temp\fid\#"#
+	val plain = "escapes: \n \x41 \u{1F600}"
+	val ch = 'x'
+	val n = 0xFF + 0b1010 + 0o17 + 1_000 + 3.14e2
+
+	// doc: line comments start with //
+	/* block comments
+	   span lines */
+	if req.method == "GET" && req.path != "" {
+		return Response { status: Ok, body: text }
+	} else {
+		match req.status {
+			200..=299 => spawn forward(req),
+			_ => return Response { status: Err("bad"), body: "" },
+		}
+	}
+
+	for chunk in req.body.chunks(4096) {
+		while !chunk.is_empty() {
+			digest.update(chunk)
+			yield chunk
+		}
+	}
+	defer cleanup()
+	Response { status: Ok, body: text }
+}
