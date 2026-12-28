@@ -243,7 +243,7 @@
           ]
         },
         {
-          "match": "(?:grid\\-gap|vertical\\-gap|horizontal\\-gap|classes|direction|grid\\-columns|grid\\-rows|text\\-transform|shape|layers|steps|tooltip|font|bold|italic|underline|top|left|icon|constraint|near|opacity|stroke|fill\\-pattern|fill|filled|stroke\\-width|width|height|double\\-border|border\\-radius|source\\-arrowhead|target\\-arrowhead|link|stroke\\-dash|font\\-size|font\\-color|shadow|multiple|3d|animated|class|label|style|vars|scenarios|on_click|src|dst)(?=\\s*[\\n#;\\[\\]{}|$'\":.<>*&()]|-+-|-+>|-+\\*)",
+          "match": "(?:grid\\-gap|vertical\\-gap|horizontal\\-gap|classes|direction|grid\\-columns|grid\\-rows|text\\-transform|shape|layers|steps|tooltip|font|bold|italic|underline|top|left|icon|constraint|near|opacity|stroke|fill\\-pattern|fill|filled|stroke\\-width|width|height|double\\-border|border\\-radius|source\\-arrowhead|target\\-arrowhead|link|stroke\\-dash|font\\-size|font\\-color|shadow|multiple|3d|animated|class|label|style|vars|scenarios|on_click|src|dst)(?=\\s*[\\n#;\\[\\]{}|$'\":.*&()]|<-|-[->])",
           "name": "keyword.reserved.d2"
         },
         {
@@ -267,27 +267,45 @@
           "name": "keyword.operator.not_ampersand.d2"
         },
         {
-          "begin": "(?=[^[:space:]\\n#;\\[\\]{}|$'\":.<>*&()])(?!-+-)(?!-+>)(?!-+\\*)",
-          "end": "(?=\\s*[\\n#;\\[\\]{}|$:.<>*&()]|-+-|-+>|-+\\*)",
-          "name": "entity.name.tag.unquoted.d2",
+          "begin": "(?:<-*|-+)(?=\\\\[ \\t]*\\n)",
+          "beginCaptures": {
+            "0": {
+              "name": "punctuation.edge.d2"
+            }
+          },
+          "end": "^(?![ \\t]*-*\\\\[ \\t]*\\n)[ \\t]*(-*>?)",
+          "endCaptures": {
+            "1": {
+              "name": "punctuation.edge.d2"
+            }
+          },
+          "name": "meta.key.edge.d2",
           "patterns": [
             {
-              "include": "#escape"
+              "include": "#line_continuation"
+            },
+            {
+              "match": "-+",
+              "name": "punctuation.edge.d2"
             }
           ]
         },
         {
-          "begin": "[\\-<>]+",
           "captures": {
             "0": {
               "name": "punctuation.edge.d2"
             }
           },
-          "end": "(?=[^\\-<>])",
-          "name": "meta.key.edge.d2",
+          "match": "<-+>?|--+>?|->",
+          "name": "meta.key.edge.d2"
+        },
+        {
+          "begin": "(?=[^[:space:]\\n#;\\[\\]{}|$'\":.*&()])",
+          "end": "(?=\\s*[\\n#;\\[\\]{}|$:.*&()]|<-|-[->]|<\\\\[ \\t]*\\n)",
+          "name": "entity.name.tag.unquoted.d2",
           "patterns": [
             {
-              "include": "#line_continuation"
+              "include": "#escape"
             }
           ]
         }
@@ -312,7 +330,7 @@
       ]
     },
     "line_continuation": {
-      "match": "\\\\\\n",
+      "match": "\\\\[ \\t]*\\n",
       "name": "constant.character.escape.d2"
     },
     "map": {

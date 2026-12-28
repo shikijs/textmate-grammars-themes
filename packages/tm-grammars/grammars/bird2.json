@@ -59,6 +59,9 @@
       "include": "#import-export-statements"
     },
     {
+      "include": "#direct-switches"
+    },
+    {
       "include": "#variable-declarations"
     },
     {
@@ -335,6 +338,14 @@
         {
           "match": "\\b(?:(?:int|pair|quad|ip|prefix|mac|ec|lc|rd|enum)\\s+set|int|bool|ip|prefix|mac|rd|pair|quad|ec|lc|string|bytestring|bgpmask|bgppath|clist|eclist|lclist|set|enum|route)\\b",
           "name": "storage.type.bird"
+        }
+      ]
+    },
+    "direct-switches": {
+      "patterns": [
+        {
+          "match": "\\b(?:host|prefix)\\b(?=\\s*(?:(?:on|off|yes|no|true|false|[0-9]+)\\s*)?;)",
+          "name": "keyword.other.direct.bird"
         }
       ]
     },
@@ -1148,6 +1159,14 @@
     "protocol-phrases": {
       "patterns": [
         {
+          "match": "\\bignore\\s+otc\\b",
+          "name": "keyword.other.bgp.phrase.bird"
+        },
+        {
+          "match": "\\bshow\\s+radv\\s+interfaces\\b",
+          "name": "keyword.other.cli-show.phrase.bird"
+        },
+        {
           "match": "\\b(?:strict\\s+bind|zero\\s+udp6\\s+checksum\\s+rx|idle\\s+tx\\s+interval|min\\s+rx\\s+interval|min\\s+tx\\s+interval|accept\\s+ipv4|accept\\s+multihop|authentication\\s+meticulous\\s+keyed\\s+sha1|keyed\\s+md5|keyed\\s+sha1|meticulous\\s+keyed\\s+md5|meticulous\\s+keyed\\s+sha1|express\\s+thread\\s+group|multiplier|keyed|meticulous)\\b",
           "name": "keyword.other.bfd.phrase.bird"
         },
@@ -1283,6 +1302,10 @@
     },
     "route-attributes": {
       "patterns": [
+        {
+          "match": "\\bevpn_esi\\b",
+          "name": "support.variable.route-attribute.bird"
+        },
         {
           "match": "\\b(?:net|scope|preference|from|gw|proto|source|dest|ifname|ifindex|weight|gw_mpls|gw_mpls_stack|onlink|igp_metric|local_metric|nexthop|hostentry|flowspec_valid|aspa_providers|roa_aggregated|mpls_label|mpls_policy|mpls_class|bgp_path|bgp_origin|bgp_next_hop|bgp_med|bgp_local_pref|bgp_community|bgp_ext_community|bgp_large_community|bgp_originator_id|bgp_cluster_list|bgp_atomic_aggr|bgp_aggregator|bgp_aigp|bgp_pmsi_tunnel|bgp_otc|bgp_mpls_label_stack|bgp_mp_reach_nlri|bgp_mp_unreach_nlri|bgp_as4_path|bgp_as4_aggregator|bgp_unknown_0x\\h{2}|ospf_metric1|ospf_metric2|ospf_tag|ospf_router_id|rip_metric|rip_tag|rip_from|babel_metric|babel_router_id|babel_seqno|radv_preference|radv_lifetime|ra_preference|ra_lifetime|krt_source|krt_metric|krt_prefsrc|krt_realm|krt_scope|krt_mtu|krt_window|krt_rtt|krt_rttvar|krt_ssthresh|krt_sstresh|krt_cwnd|krt_advmss|krt_reordering|krt_hoplimit|krt_initcwnd|krt_rto_min|krt_initrwnd|krt_quickack|krt_congctl|krt_fastopen_no_cookie|krt_lock_mtu|krt_lock_window|krt_lock_rtt|krt_lock_rttvar|krt_lock_ssthresh|krt_lock_sstresh|krt_lock_cwnd|krt_lock_advmss|krt_lock_reordering|krt_lock_hoplimit|krt_lock_initcwnd|krt_lock_rto_min|krt_lock_initrwnd|krt_lock_quickack|krt_lock_congctl|krt_lock_fastopen_no_cookie|krt_feature_allfrag|krt_feature_ecn|kbr_source|iface_type|iface_bridge_vlan_filtering|iface_vxlan_id|iface_vxlan_learning|iface_vxlan_ip_addr|mypath|mylclist)\\b",
           "name": "support.variable.route-attribute.bird"

@@ -284,6 +284,9 @@
           "include": "#constants"
         },
         {
+          "include": "#quoted-field-access"
+        },
+        {
           "include": "#strings"
         },
         {
@@ -1054,6 +1057,10 @@
         }
       ]
     },
+    "keyword-as-identifier": {
+      "match": "\\b(?:abstract|break|case|cast|catch|class|continue|default|do|dynamic|else|enum|extends|extern|false|final|for|function|if|implements|import|in|inline|interface|macro|new|null|operator|overload|override|package|private|public|return|static|super|switch|this|throw|true|try|typedef|untyped|using|var|while)\\b",
+      "name": "keyword.other.hx"
+    },
     "keywords": {
       "patterns": [
         {
@@ -1276,7 +1283,7 @@
     "metadata": {
       "patterns": [
         {
-          "begin": "(@)(:(abi|abstract|access|allow|analyzer|annotation|arrayAccess|astSource|autoBuild|bind|bitmap|bridgeProperties|build|buildXml|bypassAccessor|callable|classCode|commutative|compilerGenerated|const|coreApi|coreType|cppFileCode|cppInclude|cppNamespaceCode|cs.assemblyMeta|cs.assemblyStrict|cs.using|dce|debug|decl|delegate|depend|deprecated|eager|enum|event|expose|extern|file|fileXml|final|fixed|flash.property|font|forward.new|forward.variance|forward|forwardStatics|from|functionCode|functionTailCode|generic|genericBuild|genericClassPerMethod|getter|hack|headerClassCode|headerCode|headerInclude|headerNamespaceCode|hlNative|hxGen|ifFeature|include|inheritDoc|inline|internal|isVar|java.native|javaCanonical|jsRequire|jvm.synthetic|keep|keepInit|keepSub|luaDotMethod|luaRequire|macro|markup|mergeBlock|multiReturn|multiType|native|nativeChildren|nativeGen|nativeProperty|nativeStaticExtension|noClosure|noCompletion|noDebug|noDoc|noImportGlobal|noPrivateAccess|noStack|noUsing|nonVirtual|notNull|nullSafety|objc|objcProtocol|op|optional|overload|persistent|phpClassConst|phpGlobal|phpMagic|phpNoConstructor|pos|private|privateAccess|property|protected|publicFields|pure|pythonImport|readOnly|remove|require|resolve|rtti|runtimeValue|scalar|selfCall|semantics|setter|sound|sourceFile|stackOnly|strict|struct|structAccess|structInit|suppressWarnings|templatedCall|throws|to|transient|transitive|unifyMinDynamic|unreflective|unsafe|using|void|volatile))\\b\\s*(\\()",
+          "begin": "(@)(:(?:abi|abstract|access|allow|analyzer|annotation|arrayAccess|astSource|autoBuild|bind|bitmap|bridgeProperties|build|buildXml|bypassAccessor|callable|classCode|commutative|compilerGenerated|const|coreApi|coreType|cppFileCode|cppInclude|cppNamespaceCode|cs.assemblyMeta|cs.assemblyStrict|cs.using|dce|debug|decl|delegate|depend|deprecated|eager|enum|event|expose|extern|file|fileXml|final|fixed|flash.property|font|forward.new|forward.variance|forward|forwardStatics|from|functionCode|functionTailCode|generic|genericBuild|genericClassPerMethod|getter|hack|headerClassCode|headerCode|headerInclude|headerNamespaceCode|hlNative|hxGen|ifFeature|include|inheritDoc|inline|internal|isVar|java.native|javaCanonical|jsRequire|jvm.synthetic|keep|keepInit|keepSub|luaDotMethod|luaRequire|macro|markup|mergeBlock|multiReturn|multiType|native|nativeChildren|nativeGen|nativeProperty|nativeStaticExtension|noClosure|noCompletion|noDebug|noDoc|noImportGlobal|noPrivateAccess|noStack|noUsing|nonVirtual|notNull|nullSafety|objc|objcProtocol|op|optional|overload|persistent|phpClassConst|phpGlobal|phpMagic|phpNoConstructor|pos|private|privateAccess|property|protected|publicFields|pure|pythonImport|readOnly|remove|require|resolve|rtti|runtimeValue|scalar|selfCall|semantics|setter|sound|sourceFile|stackOnly|strict|struct|structAccess|structInit|suppressWarnings|templatedCall|throws|to|transient|transitive|unifyMinDynamic|unreflective|unsafe|using|void|volatile))\\b\\s*(\\()",
           "beginCaptures": {
             "1": {
               "name": "punctuation.metadata.hx"
@@ -1309,10 +1316,10 @@
               "name": "storage.modifier.metadata.hx"
             }
           },
-          "match": "((@)(:(abi|abstract|access|allow|analyzer|annotation|arrayAccess|astSource|autoBuild|bind|bitmap|bridgeProperties|build|buildXml|bypassAccessor|callable|classCode|commutative|compilerGenerated|const|coreApi|coreType|cppFileCode|cppInclude|cppNamespaceCode|cs.assemblyMeta|cs.assemblyStrict|cs.using|dce|debug|decl|delegate|depend|deprecated|eager|enum|event|expose|extern|file|fileXml|final|fixed|flash.property|font|forward.new|forward.variance|forward|forwardStatics|from|functionCode|functionTailCode|generic|genericBuild|genericClassPerMethod|getter|hack|headerClassCode|headerCode|headerInclude|headerNamespaceCode|hlNative|hxGen|ifFeature|include|inheritDoc|inline|internal|isVar|java.native|javaCanonical|jsRequire|jvm.synthetic|keep|keepInit|keepSub|luaDotMethod|luaRequire|macro|markup|mergeBlock|multiReturn|multiType|native|nativeChildren|nativeGen|nativeProperty|nativeStaticExtension|noClosure|noCompletion|noDebug|noDoc|noImportGlobal|noPrivateAccess|noStack|noUsing|nonVirtual|notNull|nullSafety|objc|objcProtocol|op|optional|overload|persistent|phpClassConst|phpGlobal|phpMagic|phpNoConstructor|pos|private|privateAccess|property|protected|publicFields|pure|pythonImport|readOnly|remove|require|resolve|rtti|runtimeValue|scalar|selfCall|semantics|setter|sound|sourceFile|stackOnly|strict|struct|structAccess|structInit|suppressWarnings|templatedCall|throws|to|transient|transitive|unifyMinDynamic|unreflective|unsafe|using|void|volatile)))\\b"
+          "match": "((@)(:(abi|abstract|access|allow|analyzer|annotation|arrayAccess|astSource|autoBuild|bind|bitmap|bridgeProperties|build|buildXml|bypassAccessor|callable|classCode|commutative|compilerGenerated|const|coreApi|coreType|cppFileCode|cppInclude|cppNamespaceCode|cs.assemblyMeta|cs.assemblyStrict|cs.using|dce|debug|decl|delegate|depend|deprecated|eager|enum|event|expose|extern|file|fileXml|final|fixed|flash.property|font|forward.new|forward.variance|forward|forwardStatics|from|functionCode|functionTailCode|generic|genericBuild|genericClassPerMethod|getter|hack|headerClassCode|headerCode|headerInclude|headerNamespaceCode|hlNative|hxGen|ifFeature|include|inheritDoc|inline|internal|isVar|java.native|javaCanonical|jsRequire|jvm.synthetic|keep|keepInit|keepSub|luaDotMethod|luaRequire|macro|markup|mergeBlock|multiReturn|multiType|native|nativeChildren|nativeGen|nativeProperty|nativeStaticExtension|noClosure|noCompletion|noDebug|noDoc|noImportGlobal|noPrivateAccess|noStack|noUsing|nonVirtual|notNull|nullSafety|objc|objcProtocol|op|optional|overload|persistent|phpClassConst|phpGlobal|phpMagic|phpNoConstructor|pos|private|privateAccess|property|protected|publicFields|pure|pythonImport|readOnly|remove|require|resolve|rtti|runtimeValue|scalar|selfCall|semantics|setter|sound|sourceFile|stackOnly|strict|struct|structAccess|structInit|suppressWarnings|templatedCall|throws|to|transient|transitive|unifyMinDynamic|unreflective|unsafe|using|void|volatile)\\b(?!\\.)))"
         },
         {
-          "begin": "(@)(:?[A-Z_a-z]*)\\s*(\\()",
+          "begin": "(@)(:?[A-Z_a-z]\\w*)\\s*(\\()",
           "beginCaptures": {
             "1": {
               "name": "punctuation.metadata.hx"
@@ -1337,7 +1344,8 @@
           ]
         },
         {
-          "captures": {
+          "begin": "(@)(:?)([A-Z_a-z]\\w*(\\.))*([A-Z_a-z]\\w*)?",
+          "beginCaptures": {
             "1": {
               "name": "punctuation.metadata.hx"
             },
@@ -1354,7 +1362,12 @@
               "name": "variable.metadata.hx"
             }
           },
-          "match": "(@)(:?)([A-Z_a-z]*(\\.))*([A-Z_a-z]*)?"
+          "end": "(?!\\G\\()",
+          "patterns": [
+            {
+              "include": "#punctuation-braces"
+            }
+          ]
         }
       ]
     },
@@ -1434,6 +1447,21 @@
       "patterns": [
         {
           "include": "#block"
+        },
+        {
+          "begin": "(?=\\b(var|final)\\b)",
+          "end": "(?=[),=])",
+          "patterns": [
+            {
+              "include": "#variable-name"
+            },
+            {
+              "include": "#parameter-type-hint"
+            },
+            {
+              "include": "#block-contents"
+            }
+          ]
         },
         {
           "include": "#block-contents"
@@ -1672,12 +1700,11 @@
     "parameter-name": {
       "patterns": [
         {
-          "captures": {
-            "1": {
-              "name": "variable.parameter.hx"
-            }
-          },
-          "match": "\\s*([A-Z_a-z]\\w*)"
+          "include": "#keyword-as-identifier"
+        },
+        {
+          "match": "\\b[A-Z_a-z]\\w*\\b",
+          "name": "variable.parameter.hx"
         },
         {
           "include": "#global"
@@ -1769,6 +1796,14 @@
     "punctuation-terminator": {
       "match": ";",
       "name": "punctuation.terminator.hx"
+    },
+    "quoted-field": {
+      "match": "\"[A-Z_a-z][0-9A-Z_a-z]*\"",
+      "name": "variable.other.hx"
+    },
+    "quoted-field-access": {
+      "match": "(?<=\\.)\"[A-Z_a-z][0-9A-Z_a-z]*\"",
+      "name": "variable.other.hx"
     },
     "regex": {
       "begin": "(~/)",
@@ -2302,7 +2337,11 @@
           "include": "#method"
         },
         {
-          "include": "#variable"
+          "match": "\\b(var|final)\\b",
+          "name": "storage.type.variable.hx"
+        },
+        {
+          "include": "#variable-accessors"
         },
         {
           "include": "#modifiers"
@@ -2324,6 +2363,9 @@
         },
         {
           "include": "#identifier-name"
+        },
+        {
+          "include": "#quoted-field"
         },
         {
           "include": "#strings"
@@ -2499,12 +2541,25 @@
       "end": "(?=$)|([A-Z_a-z]\\w*)",
       "endCaptures": {
         "1": {
-          "name": "variable.other.hx"
+          "patterns": [
+            {
+              "include": "#keyword-as-identifier"
+            },
+            {
+              "include": "#identifier-name"
+            }
+          ]
         }
       },
       "patterns": [
         {
           "include": "#operator-optional"
+        },
+        {
+          "include": "#global"
+        },
+        {
+          "include": "#metadata"
         }
       ]
     },
@@ -2515,21 +2570,31 @@
           "name": "punctuation.separator.comma.hx"
         }
       },
-      "end": "([A-Z_a-z]\\w*)",
+      "end": "(?=;)|([A-Z_a-z]\\w*)",
       "endCaptures": {
         "1": {
-          "name": "variable.other.hx"
+          "patterns": [
+            {
+              "include": "#keyword-as-identifier"
+            },
+            {
+              "include": "#identifier-name"
+            }
+          ]
         }
       },
       "patterns": [
         {
           "include": "#global"
+        },
+        {
+          "include": "#metadata"
         }
       ]
     },
     "variable-name-post": {
       "begin": "(?<=\\w)",
-      "end": "(?=;)|(?==)",
+      "end": "(?=[,;=])",
       "patterns": [
         {
           "include": "#variable-accessors"
