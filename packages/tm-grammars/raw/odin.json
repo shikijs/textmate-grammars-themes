@@ -24,10 +24,16 @@
           "include": "#procedure-assignment"
         },
         {
+          "include": "#enum-assignment"
+        },
+        {
           "include": "#type-assignment"
         },
         {
           "include": "#distinct-type-assignment"
+        },
+        {
+          "include": "#for-in-assignment"
         },
         {
           "include": "#constant-assignment"
@@ -260,10 +266,10 @@
     "constant-assignment": {
       "captures": {
         "1": {
-          "name": "variable.other.constant.odin"
+          "name": "variable.other.constant.odin entity.name.constant.odin"
         },
         "2": {
-          "name": "keyword.operator.assignment.odin"
+          "name": "keyword.operator.assignment.odin keyword.operator.declaration.odin"
         }
       },
       "match": "([A-Za-z_]\\w*)\\s*(:\\s*:)",
@@ -273,10 +279,10 @@
       "begin": "\\b([A-Za-z_]\\w*)\\s*(:\\s*:)\\s*(?=(distinct)\\b)",
       "beginCaptures": {
         "1": {
-          "name": "entity.name.type.odin"
+          "name": "entity.name.type.odin entity.name.constant.odin"
         },
         "2": {
-          "name": "keyword.operator.assignment.odin"
+          "name": "keyword.operator.assignment.odin keyword.operator.declaration.odin"
         },
         "3": {
           "name": "storage.type.odin"
@@ -287,6 +293,29 @@
       "patterns": [
         {
           "include": "#type-declaration"
+        }
+      ]
+    },
+    "enum-assignment": {
+      "begin": "([A-Za-z_]\\w*)\\s*:\\s*:\\s*(enum)\\s*(?=\\w*\\s*\\{)",
+      "beginCaptures": {
+        "1": {
+          "name": "entity.name.enum.odin"
+        },
+        "2": {
+          "name": "keyword.enum.odin"
+        }
+      },
+      "end": "\\}",
+      "endCaptures": {
+        "0": {
+          "name": "punctuation.definition.block.odin"
+        }
+      },
+      "name": "meta.definition.enum.odin",
+      "patterns": [
+        {
+          "include": "#statements"
         }
       ]
     },
@@ -360,6 +389,33 @@
         }
       ]
     },
+    "for-in-assignment": {
+      "captures": {
+        "1": {
+          "name": "keyword.control.odin"
+        },
+        "2": {
+          "name": "punctuation.odin"
+        },
+        "3": {
+          "name": "variable.name.odin entity.name.variable.odin"
+        },
+        "4": {
+          "name": "punctuation.odin"
+        },
+        "5": {
+          "name": "punctuation.odin"
+        },
+        "6": {
+          "name": "variable.name.odin entity.name.variable.odin"
+        },
+        "7": {
+          "name": "keyword.control.odin"
+        }
+      },
+      "match": "(for)\\s+(?:(\\&)?([A-Za-z_]\\w*)\\s*(,)\\s*)?(\\&)?([A-Za-z_]\\w*)\\s*(in)\\b",
+      "name": "meta.definition.for-in.odin"
+    },
     "import-declaration": {
       "begin": "\\b(import|foreign\\s+import)\\b",
       "beginCaptures": {
@@ -403,8 +459,12 @@
           "name": "keyword.control.odin"
         },
         {
-          "match": "\\b(if|else|or_else|when|where|for|in|not_in|defer|switch|return|or_return)\\b",
+          "match": "\\b(if|else|or_else|when|where|for|in|not_in|defer|switch)\\b",
           "name": "keyword.control.odin"
+        },
+        {
+          "match": "\\b(return|or_return)\\b",
+          "name": "keyword.control.odin keyword.control.jumpy.odin"
         },
         {
           "captures": {
@@ -462,11 +522,21 @@
           "name": "storage.type.odin"
         },
         {
-          "match": "[+\\-*/%]=|%%=",
+          "captures": {
+            "1": {
+              "name": "keyword.operator.in-compound"
+            }
+          },
+          "match": "([+\\-*/%]%?)=",
           "name": "keyword.operator.assignment.compound.odin"
         },
         {
-          "match": "\\|=|~=|&~?=|<<=|>>=",
+          "captures": {
+            "1": {
+              "name": "keyword.operator.in-compound"
+            }
+          },
+          "match": "(\\||~|&~?|<<|>>)=",
           "name": "keyword.operator.assignment.compound.bitwise.odin"
         },
         {
@@ -486,7 +556,18 @@
           "name": "keyword.operator.spread.odin"
         },
         {
-          "match": ":[:=]|=",
+          "captures": {
+            "1": {
+              "name": "keyword.operator.assignment.odin keyword.operator.declaration.odin"
+            },
+            "2": {
+              "name": "keyword.operator.assignment.odin keyword.operator.declaration.odin"
+            },
+            "3": {
+              "name": "keyword.operator.assignment.odin"
+            }
+          },
+          "match": "(:)=|(::)|(=)",
           "name": "keyword.operator.assignment.odin"
         },
         {
@@ -506,7 +587,15 @@
           "name": "keyword.operator.odin"
         },
         {
-          "match": "#[A-Za-z_]\\w*",
+          "captures": {
+            "1": {
+              "name": "keyword.control.directive.odin"
+            },
+            "2": {
+              "name": "entity.other.directive-name.odin"
+            }
+          },
+          "match": "(#)([A-Za-z_]\\w*)",
           "name": "entity.name.tag.odin"
         }
       ]
@@ -589,16 +678,22 @@
       ]
     },
     "procedure-assignment": {
-      "begin": "\\b([A-Za-z_]\\w*)\\s*(:\\s*:|=)\\s*(#\\w+)?\\s*(?=proc\\b)",
+      "begin": "\\b([A-Za-z_]\\w*)\\s*(:)\\s*\\w*\\s*(:|=)\\s*(?:(#)(\\w+))?\\s*(?=proc\\b)",
       "beginCaptures": {
         "1": {
           "name": "meta.definition.function.odin entity.name.function.odin"
         },
         "2": {
-          "name": "keyword.operator.assignment.odin"
+          "name": "keyword.operator.assignment.odin keyword.operator.declaration.odin"
         },
         "3": {
-          "name": "keyword.other.odin"
+          "name": "keyword.operator.assignment.odin keyword.operator.declaration.odin"
+        },
+        "4": {
+          "name": "keyword.control.directive.odin"
+        },
+        "5": {
+          "name": "entity.other.directive-name.odin"
         }
       },
       "end": "(?=^)|(?<=\\})",
@@ -822,10 +917,16 @@
           "include": "#procedure-assignment"
         },
         {
+          "include": "#enum-assignment"
+        },
+        {
           "include": "#type-assignment"
         },
         {
           "include": "#distinct-type-assignment"
+        },
+        {
+          "include": "#for-in-assignment"
         },
         {
           "include": "#constant-assignment"
@@ -957,22 +1058,22 @@
       "begin": "(?:([A-Za-z_]\\w*)\\s*(,)\\s*)?(?:([A-Za-z_]\\w*)\\s*(,)\\s*)?([A-Za-z_]\\w*)\\s*(:)",
       "beginCaptures": {
         "1": {
-          "name": "variable.name.odin"
+          "name": "variable.name.odin entity.name.variable.odin"
         },
         "2": {
           "name": "punctuation.odin"
         },
         "3": {
-          "name": "variable.name.odin"
+          "name": "variable.name.odin entity.name.variable.odin"
         },
         "4": {
           "name": "punctuation.odin"
         },
         "5": {
-          "name": "variable.name.odin"
+          "name": "variable.name.odin entity.name.variable.odin"
         },
         "6": {
-          "name": "keyword.operator.type.annotation.odin"
+          "name": "keyword.operator.type.annotation.odin keyword.operator.declaration.odin"
         }
       },
       "end": "(?=^|,|;|\\)|=|:|for|switch|if|{)",
@@ -987,10 +1088,10 @@
       "begin": "\\b([A-Za-z_]\\w*)\\s*(:\\s*:)\\s*(?=(struct|union|enum|bit_set|bit_field)\\b)",
       "beginCaptures": {
         "1": {
-          "name": "entity.name.type.odin"
+          "name": "entity.name.type.odin entity.name.constant.odin"
         },
         "2": {
-          "name": "keyword.operator.assignment.odin"
+          "name": "keyword.operator.assignment.odin keyword.operator.declaration.odin"
         },
         "3": {
           "name": "storage.type.odin"
@@ -1138,22 +1239,22 @@
     "variable-assignment": {
       "captures": {
         "1": {
-          "name": "variable.name.odin"
+          "name": "variable.name.odin entity.name.variable.odin"
         },
         "2": {
           "name": "punctuation.odin"
         },
         "3": {
-          "name": "variable.name.odin"
+          "name": "variable.name.odin entity.name.variable.odin"
         },
         "4": {
           "name": "punctuation.odin"
         },
         "5": {
-          "name": "variable.name.odin"
+          "name": "variable.name.odin entity.name.variable.odin"
         },
         "6": {
-          "name": "keyword.operator.assignment.odin"
+          "name": "keyword.operator.assignment.odin keyword.operator.declaration.odin"
         }
       },
       "match": "(?:([A-Za-z_]\\w*)\\s*(,)\\s*)?(?:([A-Za-z_]\\w*)\\s*(,)\\s*)?([A-Za-z_]\\w*)\\s*(:\\s*=)",

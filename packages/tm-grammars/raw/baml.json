@@ -25,6 +25,12 @@
       "include": "#block-attribute"
     },
     {
+      "include": "#bare-attribute"
+    },
+    {
+      "include": "#attribute"
+    },
+    {
       "include": "#enum"
     },
     {
@@ -231,7 +237,7 @@
           ]
         }
       },
-      "end": "(?<=\\))|(?=\\s*@|\\s*,|\\s*\\}|\\s+\\$?[A-Za-z_][A-Za-z0-9_-]*(?:\\$[A-Za-z_][A-Za-z0-9_-]*)*\\b|\\r?\\n\\s*(?:\\$?[A-Za-z_][A-Za-z0-9_-]*(?:\\$[A-Za-z_][A-Za-z0-9_-]*)*\\b|@@|\\}))",
+      "end": "(?<=\\))|(?=\\s*@|\\s*,|\\s*\\}|\\s+\\$?[A-Za-z_][A-Za-z0-9_-]*(?:\\$[A-Za-z_][A-Za-z0-9_-]*)*\\b|\\r?\\n\\s*(?:\\$?[A-Za-z_][A-Za-z0-9_-]*(?:\\$[A-Za-z_][A-Za-z0-9_-]*)*\\b|@|\\}))",
       "name": "meta.attribute.baml",
       "patterns": [
         {
@@ -920,7 +926,7 @@
           ]
         }
       },
-      "end": "(?<=\\))|(?=\\s*@@|\\s*@|\\s*,|\\s*\\}|\\s+\\$?[A-Za-z_][A-Za-z0-9_-]*(?:\\$[A-Za-z_][A-Za-z0-9_-]*)*\\b|\\r?\\n\\s*(?:\\$?[A-Za-z_][A-Za-z0-9_-]*(?:\\$[A-Za-z_][A-Za-z0-9_-]*)*\\b|@@|\\}))",
+      "end": "(?<=\\))|(?=\\s*@@|\\s*@|\\s*,|\\s*\\}|\\s+\\$?[A-Za-z_][A-Za-z0-9_-]*(?:\\$[A-Za-z_][A-Za-z0-9_-]*)*\\b|\\r?\\n\\s*(?:\\$?[A-Za-z_][A-Za-z0-9_-]*(?:\\$[A-Za-z_][A-Za-z0-9_-]*)*\\b|@|\\}))",
       "name": "meta.attribute.block.baml",
       "patterns": [
         {
@@ -1938,6 +1944,12 @@
           "include": "#block-attribute"
         },
         {
+          "include": "#bare-attribute"
+        },
+        {
+          "include": "#attribute"
+        },
+        {
           "include": "#enum-variant"
         },
         {
@@ -1969,7 +1981,7 @@
           "name": "variable.other.enummember.baml"
         }
       },
-      "end": "(?=,|\\s+@@|\\s*\\}|\\s+\\$?[A-Za-z_][A-Za-z0-9_-]*(?:\\$[A-Za-z_][A-Za-z0-9_-]*)*\\b|\\r?\\n\\s*(?:\\$?[A-Za-z_][A-Za-z0-9_-]*(?:\\$[A-Za-z_][A-Za-z0-9_-]*)*\\b|@@|\\}))",
+      "end": "(?=,|\\s+@@|\\s*\\}|\\s+\\$?[A-Za-z_][A-Za-z0-9_-]*(?:\\$[A-Za-z_][A-Za-z0-9_-]*)*\\b|\\r?\\n\\s*(?:\\$?[A-Za-z_][A-Za-z0-9_-]*(?:\\$[A-Za-z_][A-Za-z0-9_-]*)*\\b|@|\\}))",
       "name": "meta.enum.variant.baml",
       "patterns": [
         {
@@ -2927,6 +2939,12 @@
         },
         {
           "include": "#associated-type"
+        },
+        {
+          "include": "#bare-attribute"
+        },
+        {
+          "include": "#attribute"
         },
         {
           "include": "#field"

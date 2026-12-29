@@ -476,22 +476,22 @@ export const grammars = [
     sourceApi: 'https://api.github.com/repos/ballerina-platform/ballerina-grammar/contents/syntaxes/ballerina.tmLanguage?ref=4bf70d328ae9e5a93219e44c031ab3776c76727a',
   },
   {
-    byteSize: 75885,
+    byteSize: 76050,
     categories: [
       'general',
     ],
     displayName: 'BAML',
     funding: [
     ],
-    hash: 'VhMx45UsVPKGrbbEPg9RPFYihkbH9gOTklUOsvpLW5U',
-    lastUpdate: '2026-12-04T07:09:05Z',
+    hash: 'c90l4PgXCKSXQXkwK6H9Di08sv3mOM8Gr4UcNGVTX-c',
+    lastUpdate: '2026-12-29T04:38:52Z',
     license: 'Apache-2.0',
     licenseUrl: 'https://raw.githubusercontent.com/BoundaryML/textMate-baml/main/LICENSE',
     name: 'baml',
     scopeName: 'source.baml',
-    sha: '76b89e519a525be32e26a683af112f76358ea5c8',
-    source: 'https://github.com/BoundaryML/textMate-baml/blob/76b89e519a525be32e26a683af112f76358ea5c8/grammars/baml.tmLanguage.json',
-    sourceApi: 'https://api.github.com/repos/BoundaryML/textMate-baml/contents/grammars/baml.tmLanguage.json?ref=76b89e519a525be32e26a683af112f76358ea5c8',
+    sha: 'd7ed90a3d883cf0b10cea6c5726fb8b16d6347f1',
+    source: 'https://github.com/BoundaryML/textMate-baml/blob/d7ed90a3d883cf0b10cea6c5726fb8b16d6347f1/grammars/baml.tmLanguage.json',
+    sourceApi: 'https://api.github.com/repos/BoundaryML/textMate-baml/contents/grammars/baml.tmLanguage.json?ref=d7ed90a3d883cf0b10cea6c5726fb8b16d6347f1',
   },
   {
     aliases: [
@@ -913,22 +913,22 @@ export const grammars = [
     sourceApi: 'https://api.github.com/repos/qingpeng9802/vscode-common-lisp/contents/syntaxes/commonlisp.tmLanguage.json?ref=79d04dc9ca80d98e65c4f28b3d67a24a7829b18f',
   },
   {
-    byteSize: 5746,
+    byteSize: 5783,
     categories: [
       'general',
     ],
     displayName: 'Rocq',
     funding: [
     ],
-    hash: 'C6B2N_0TI633zK4YlvyeAept1l1lfCxT7Ll0bTDO4Jk',
-    lastUpdate: '2026-10-26T16:28:19Z',
+    hash: '-ctYKIlvFMlhig6XGB_D5hH7FWfYF0N7Jv_qsNj4-vM',
+    lastUpdate: '2026-12-27T20:10:38Z',
     license: 'MIT',
     licenseUrl: 'https://raw.githubusercontent.com/rocq-prover/vsrocq/main/LICENSE',
     name: 'coq',
     scopeName: 'source.rocq',
-    sha: 'ba5025861983936e41bce13bc74966ade0700799',
-    source: 'https://github.com/rocq-prover/vsrocq/blob/ba5025861983936e41bce13bc74966ade0700799/client/syntax/rocq.tmLanguage.json',
-    sourceApi: 'https://api.github.com/repos/rocq-prover/vsrocq/contents/client/syntax/rocq.tmLanguage.json?ref=ba5025861983936e41bce13bc74966ade0700799',
+    sha: '7dd6bef1cd0a66798438178729a15528ad032101',
+    source: 'https://github.com/rocq-prover/vsrocq/blob/7dd6bef1cd0a66798438178729a15528ad032101/client/syntax/rocq.tmLanguage.json',
+    sourceApi: 'https://api.github.com/repos/rocq-prover/vsrocq/contents/client/syntax/rocq.tmLanguage.json?ref=7dd6bef1cd0a66798438178729a15528ad032101',
   },
   {
     aliases: [
@@ -3337,22 +3337,22 @@ export const grammars = [
     sourceApi: 'https://api.github.com/repos/reasonml-editor/vscode-reasonml/contents/syntaxes/ocaml.json?ref=14af625ec50ed9968b957b4d6336c5338d81af45',
   },
   {
-    byteSize: 16000,
+    byteSize: 18021,
     categories: [
       'general',
     ],
     displayName: 'Odin',
     funding: [
     ],
-    hash: '5sffQfBmHX2fJYQS-iu7TUQgjU7XLrS2k6-4Dv4Mdeg',
-    lastUpdate: '2025-01-13T00:20:53Z',
+    hash: '9lfpMVCI1I4ymjTASxgy-U416eohWaPLkvzOSocjXlo',
+    lastUpdate: '2026-08-20T00:21:18Z',
     license: 'MIT',
     licenseUrl: 'https://raw.githubusercontent.com/DanielGavin/ols/master/LICENSE',
     name: 'odin',
     scopeName: 'source.odin',
-    sha: 'd26a19b38c581e28f67609cbb2d5ac933a9373d1',
-    source: 'https://github.com/DanielGavin/ols/blob/d26a19b38c581e28f67609cbb2d5ac933a9373d1/editors/vscode/syntaxes/odin.tmLanguage.json',
-    sourceApi: 'https://api.github.com/repos/DanielGavin/ols/contents/editors/vscode/syntaxes/odin.tmLanguage.json?ref=d26a19b38c581e28f67609cbb2d5ac933a9373d1',
+    sha: 'ae707323823adf3fcfc71c0ffca37b59d06fcf52',
+    source: 'https://github.com/DanielGavin/ols/blob/ae707323823adf3fcfc71c0ffca37b59d06fcf52/editors/vscode/syntaxes/odin.tmLanguage.json',
+    sourceApi: 'https://api.github.com/repos/DanielGavin/ols/contents/editors/vscode/syntaxes/odin.tmLanguage.json?ref=ae707323823adf3fcfc71c0ffca37b59d06fcf52',
   },
   {
     aliases: [

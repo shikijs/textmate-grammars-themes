@@ -43,20 +43,19 @@
           "name": "entity.name.assumption.rocq"
         }
       },
-      "comment": "Assumptions",
-      "match": "\\b(Parameters?|Axioms?|Conjectures?|Variables?|Hypothesis|Hypotheses)(\\s+Inline)?\\b\\s*\\(?\\s*((\\p{L}|[_\\u00A0])(\\p{L}|[0-9_\\u00A0'])*)"
+      "comment": "Context and assumptions",
+      "match": "\\b(Context|Parameters?|Axioms?|Conjectures?|Variables?|Hypothesis|Hypotheses)\\b(\\s+Inline\\b)?(?:\\s+((\\p{L}|[_\\u00A0])(\\p{L}|[0-9_\\u00A0'])*))?"
     },
     {
-      "captures": {
-        "1": {
-          "name": "keyword.source.rocq"
-        },
-        "3": {
+      "begin": "[({]\\s*(?=[\\p{L}_\\u00A0][\\p{L}0-9_\\u00A0']*(?:\\s+[\\p{L}_\\u00A0][\\p{L}0-9_\\u00A0']*)*\\s*:(?!:))",
+      "comment": "Parenthesized and braced binders",
+      "end": "(?=:)",
+      "patterns": [
+        {
+          "match": "[\\p{L}_\\u00A0][\\p{L}0-9_\\u00A0']*",
           "name": "entity.name.assumption.rocq"
         }
-      },
-      "comment": "Context",
-      "match": "\\b(Context)\\b\\s*`?\\s*(\\(|\\{)?\\s*((\\p{L}|[_\\u00A0])(\\p{L}|[0-9_\\u00A0'])*)"
+      ]
     },
     {
       "captures": {

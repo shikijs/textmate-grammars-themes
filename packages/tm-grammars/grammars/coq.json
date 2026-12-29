@@ -40,18 +40,17 @@
           "name": "entity.name.assumption.rocq"
         }
       },
-      "match": "\\b(Parameters?|Axioms?|Conjectures?|Variables?|Hypothesis|Hypotheses)(\\s+Inline)?\\b\\s*\\(?\\s*(([_ \\p{L}])(['0-9_ \\p{L}])*)"
+      "match": "\\b(Context|Parameters?|Axioms?|Conjectures?|Variables?|Hypothesis|Hypotheses)\\b(\\s+Inline\\b)?(?:\\s+(([_ \\p{L}])(['0-9_ \\p{L}])*))?"
     },
     {
-      "captures": {
-        "1": {
-          "name": "keyword.source.rocq"
-        },
-        "3": {
+      "begin": "[({]\\s*(?=[_ \\p{L}]['0-9_ \\p{L}]*(?:\\s+[_ \\p{L}]['0-9_ \\p{L}]*)*\\s*:(?!:))",
+      "end": "(?=:)",
+      "patterns": [
+        {
+          "match": "[_ \\p{L}]['0-9_ \\p{L}]*",
           "name": "entity.name.assumption.rocq"
         }
-      },
-      "match": "\\b(Context)\\b\\s*`?\\s*([({])?\\s*(([_ \\p{L}])(['0-9_ \\p{L}])*)"
+      ]
     },
     {
       "captures": {

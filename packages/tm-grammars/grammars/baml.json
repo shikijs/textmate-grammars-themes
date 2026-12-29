@@ -24,6 +24,12 @@
       "include": "#block-attribute"
     },
     {
+      "include": "#bare-attribute"
+    },
+    {
+      "include": "#attribute"
+    },
+    {
       "include": "#enum"
     },
     {
@@ -230,7 +236,7 @@
           ]
         }
       },
-      "end": "(?<=\\))|(?=\\s*@|\\s*,|\\s*}|\\s+\\$?[A-Z_a-z][-0-9A-Z_a-z]*(?:\\$[A-Z_a-z][-0-9A-Z_a-z]*)*\\b|\\r?\\n\\s*(?:\\$?[A-Z_a-z][-0-9A-Z_a-z]*(?:\\$[A-Z_a-z][-0-9A-Z_a-z]*)*\\b|@@|}))",
+      "end": "(?<=\\))|(?=\\s*@|\\s*,|\\s*}|\\s+\\$?[A-Z_a-z][-0-9A-Z_a-z]*(?:\\$[A-Z_a-z][-0-9A-Z_a-z]*)*\\b|\\r?\\n\\s*(?:\\$?[A-Z_a-z][-0-9A-Z_a-z]*(?:\\$[A-Z_a-z][-0-9A-Z_a-z]*)*\\b|[@}]))",
       "name": "meta.attribute.baml",
       "patterns": [
         {
@@ -919,7 +925,7 @@
           ]
         }
       },
-      "end": "(?<=\\))|(?=\\s*@@|\\s*@|\\s*,|\\s*}|\\s+\\$?[A-Z_a-z][-0-9A-Z_a-z]*(?:\\$[A-Z_a-z][-0-9A-Z_a-z]*)*\\b|\\r?\\n\\s*(?:\\$?[A-Z_a-z][-0-9A-Z_a-z]*(?:\\$[A-Z_a-z][-0-9A-Z_a-z]*)*\\b|@@|}))",
+      "end": "(?<=\\))|(?=\\s*@@|\\s*@|\\s*,|\\s*}|\\s+\\$?[A-Z_a-z][-0-9A-Z_a-z]*(?:\\$[A-Z_a-z][-0-9A-Z_a-z]*)*\\b|\\r?\\n\\s*(?:\\$?[A-Z_a-z][-0-9A-Z_a-z]*(?:\\$[A-Z_a-z][-0-9A-Z_a-z]*)*\\b|[@}]))",
       "name": "meta.attribute.block.baml",
       "patterns": [
         {
@@ -1937,6 +1943,12 @@
           "include": "#block-attribute"
         },
         {
+          "include": "#bare-attribute"
+        },
+        {
+          "include": "#attribute"
+        },
+        {
           "include": "#enum-variant"
         },
         {
@@ -1968,7 +1980,7 @@
           "name": "variable.other.enummember.baml"
         }
       },
-      "end": "(?=,|\\s+@@|\\s*}|\\s+\\$?[A-Z_a-z][-0-9A-Z_a-z]*(?:\\$[A-Z_a-z][-0-9A-Z_a-z]*)*\\b|\\r?\\n\\s*(?:\\$?[A-Z_a-z][-0-9A-Z_a-z]*(?:\\$[A-Z_a-z][-0-9A-Z_a-z]*)*\\b|@@|}))",
+      "end": "(?=,|\\s+@@|\\s*}|\\s+\\$?[A-Z_a-z][-0-9A-Z_a-z]*(?:\\$[A-Z_a-z][-0-9A-Z_a-z]*)*\\b|\\r?\\n\\s*(?:\\$?[A-Z_a-z][-0-9A-Z_a-z]*(?:\\$[A-Z_a-z][-0-9A-Z_a-z]*)*\\b|[@}]))",
       "name": "meta.enum.variant.baml",
       "patterns": [
         {
@@ -2926,6 +2938,12 @@
         },
         {
           "include": "#associated-type"
+        },
+        {
+          "include": "#bare-attribute"
+        },
+        {
+          "include": "#attribute"
         },
         {
           "include": "#field"
