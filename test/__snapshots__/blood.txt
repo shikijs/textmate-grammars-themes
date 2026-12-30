@@ -1,0 +1,260 @@
+#758575DD      /// A compact Blood sample: an op-like enum, a replica struct and a main loop.
+#CB7676        namespace
+#DBD7CACC       sample
+#758575DD      /// A rich-text mark kind.
+#444444        @
+#80A665        derive
+#DBD7CACC      (
+#5DA994        Eq
+#DBD7CACC      , 
+#5DA994        Hash
+#DBD7CACC      , 
+#5DA994        Show
+#DBD7CACC      )
+#CB7676        pub
+#DBD7CACC       
+#CB7676        enum
+#DBD7CACC       
+#5DA994        Mark
+#DBD7CACC       {
+#DBD7CACC          
+#5DA994        Bold
+#DBD7CACC          
+#5DA994        Italic
+#DBD7CACC          
+#5DA994        Link
+#DBD7CACC       { href: 
+#5DA994        str
+#DBD7CACC       }
+#DBD7CACC          
+#5DA994        Comment
+#DBD7CACC       { id: 
+#5DA994        str
+#DBD7CACC       }
+#DBD7CACC      }
+#758575DD      /// One mark operation with a Lamport clock stamp.
+#444444        @
+#80A665        derive
+#DBD7CACC      (
+#5DA994        Eq
+#DBD7CACC      , 
+#5DA994        Hash
+#DBD7CACC      , 
+#5DA994        Show
+#DBD7CACC      )
+#CB7676        pub
+#DBD7CACC       
+#CB7676        struct
+#DBD7CACC       
+#5DA994        MarkOp
+#DBD7CACC       {
+#DBD7CACC          
+#CB7676        pub
+#DBD7CACC       id: 
+#5DA994        u64
+#DBD7CACC          
+#CB7676        pub
+#DBD7CACC       mark: 
+#5DA994        Mark
+#DBD7CACC          
+#CB7676        pub
+#DBD7CACC       stamp: 
+#5DA994        u64
+#DBD7CACC      }
+#CB7676        pub
+#DBD7CACC       
+#CB7676        fn
+#DBD7CACC       
+#5DA994        MarkOp
+#CB7676        .
+#80A665        new
+#DBD7CACC      (id: 
+#5DA994        u64
+#DBD7CACC      , mark: 
+#5DA994        Mark
+#DBD7CACC      ) 
+#CB7676        ->
+#DBD7CACC       
+#5DA994        MarkOp
+#DBD7CACC       {
+#DBD7CACC          
+#5DA994        MarkOp
+#DBD7CACC       {
+#DBD7CACC              id: id,
+#DBD7CACC              mark: mark,
+#DBD7CACC              stamp: 
+#4C9A91        0u64
+#DBD7CACC      ,
+#DBD7CACC          }
+#DBD7CACC      }
+#758575DD      /// Rank a mark kind; links rank higher than emphasis.
+#CB7676        pub
+#DBD7CACC       
+#CB7676        fn
+#DBD7CACC       
+#80A665        mark_rank
+#DBD7CACC      (m: 
+#5DA994        Mark
+#DBD7CACC      ) 
+#CB7676        ->
+#DBD7CACC       
+#5DA994        u32
+#DBD7CACC       {
+#DBD7CACC          
+#4D9375        match
+#DBD7CACC       m {
+#DBD7CACC              
+#5DA994        Mark
+#BD976A        .Bold
+#DBD7CACC       
+#CB7676        =>
+#DBD7CACC       
+#4C9A91        1u32
+#DBD7CACC      ,
+#DBD7CACC              
+#5DA994        Mark
+#BD976A        .Italic
+#DBD7CACC       
+#CB7676        =>
+#DBD7CACC       
+#4C9A91        2u32
+#DBD7CACC      ,
+#DBD7CACC              
+#5DA994        Mark
+#BD976A        .Link
+#DBD7CACC       { href: href } 
+#CB7676        =>
+#DBD7CACC       
+#4D9375        if
+#DBD7CACC       href
+#CB7676        .
+#80A665        len
+#DBD7CACC      () 
+#CB7676        >
+#DBD7CACC       
+#4C9A91        0u64
+#DBD7CACC       { 
+#4C9A91        4u32
+#DBD7CACC       } 
+#4D9375        else
+#DBD7CACC       { 
+#4C9A91        3u32
+#DBD7CACC       },
+#DBD7CACC              
+#5DA994        Mark
+#BD976A        .Comment
+#DBD7CACC       { id: id } 
+#CB7676        =>
+#DBD7CACC       
+#4C9A91        5u32
+#DBD7CACC      ,
+#DBD7CACC          }
+#DBD7CACC      }
+#CB7676        pub
+#DBD7CACC       
+#CB7676        fn
+#DBD7CACC       
+#80A665        main
+#DBD7CACC      () 
+#CB7676        ->
+#DBD7CACC       
+#5DA994        u8
+#DBD7CACC       
+#4D9375        needs
+#DBD7CACC       { std
+#CB7676        .
+#DBD7CACC      sys
+#BD976A        .Stdio
+#DBD7CACC       } {
+#DBD7CACC          
+#4D9375        let
+#DBD7CACC       ops: 
+#5DA994        Vec
+#CB7676        <
+#5DA994        MarkOp
+#CB7676        >
+#DBD7CACC       
+#CB7676        =
+#DBD7CACC       
+#5DA994        Vec
+#CB7676        .
+#80A665        new
+#DBD7CACC      ()
+#DBD7CACC          
+#4D9375        for
+#DBD7CACC       i 
+#4D9375        in
+#DBD7CACC       
+#4C9A91        0
+#CB7676        ..
+#4C9A91        3u64
+#DBD7CACC       {
+#DBD7CACC              
+#5DA994        Vec
+#CB7676        .
+#80A665        push
+#DBD7CACC      (
+#CB7676        mut
+#DBD7CACC       ops, 
+#5DA994        MarkOp
+#CB7676        .
+#80A665        new
+#DBD7CACC      (i, 
+#5DA994        Mark
+#BD976A        .Link
+#DBD7CACC       { href: 
+#C98A7D        "https://blood-lang.org/
+#444444        ${
+#C98A7D        i
+#444444        }
+#C98A7D        "
+#DBD7CACC       }))
+#DBD7CACC          }
+#DBD7CACC          
+#4D9375        try
+#DBD7CACC       {
+#DBD7CACC              std
+#CB7676        .
+#DBD7CACC      sys
+#BD976A        .Stdio
+#CB7676        .
+#80A665        write_out
+#DBD7CACC      (
+#C98A7D        "marks=
+#444444        ${
+#C98A7D        ops
+#CB7676        .
+#80A665        len
+#C98A7D        ()
+#444444        }
+#C98A7D         rank=
+#444444        ${
+#80A665        mark_rank
+#C98A7D        (
+#5DA994        Mark
+#C98A7D        .Bold)
+#444444        }
+#C98A7D        "
+#DBD7CACC      )
+#CB7676        ?
+#DBD7CACC          } 
+#4D9375        catch
+#DBD7CACC       {
+#DBD7CACC              std
+#CB7676        .
+#DBD7CACC      sys
+#BD976A        .IoError
+#DBD7CACC       { 
+#CB7676        ..
+#DBD7CACC       } 
+#CB7676        =>
+#DBD7CACC       
+#4D9375        return
+#DBD7CACC       
+#4C9A91        1u8
+#DBD7CACC      ,
+#DBD7CACC          }
+#DBD7CACC          
+#4C9A91        0u8
+#DBD7CACC      }
+#758575DD      // From https://github.com/anomalyco/blood

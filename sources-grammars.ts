@@ -607,6 +607,14 @@ export const sourcesCommunity: GrammarSource[] = [
     categories: ['web', 'markup'],
   },
   {
+    name: 'blood',
+    displayName: 'Blood',
+    source: 'https://github.com/anomalyco/blood/blob/dev/editors/sublime/blood.tmLanguage',
+    categories: ['general'],
+    license: 'MIT',
+    licenseUrl: 'https://raw.githubusercontent.com/anomalyco/blood/dev/LICENSE',
+  },
+  {
     name: 'bsl',
     displayName: '1C (Enterprise)',
     aliases: ['1c'],
