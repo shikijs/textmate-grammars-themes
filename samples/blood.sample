@@ -1,0 +1,52 @@
+/// A compact Blood sample: an op-like enum, a replica struct and a main loop.
+namespace sample
+
+/// A rich-text mark kind.
+@derive(Eq, Hash, Show)
+pub enum Mark {
+    Bold
+    Italic
+    Link { href: str }
+    Comment { id: str }
+}
+
+/// One mark operation with a Lamport clock stamp.
+@derive(Eq, Hash, Show)
+pub struct MarkOp {
+    pub id: u64
+    pub mark: Mark
+    pub stamp: u64
+}
+
+pub fn MarkOp.new(id: u64, mark: Mark) -> MarkOp {
+    MarkOp {
+        id: id,
+        mark: mark,
+        stamp: 0u64,
+    }
+}
+
+/// Rank a mark kind; links rank higher than emphasis.
+pub fn mark_rank(m: Mark) -> u32 {
+    match m {
+        Mark.Bold => 1u32,
+        Mark.Italic => 2u32,
+        Mark.Link { href: href } => if href.len() > 0u64 { 4u32 } else { 3u32 },
+        Mark.Comment { id: id } => 5u32,
+    }
+}
+
+pub fn main() -> u8 needs { std.sys.Stdio } {
+    let ops: Vec<MarkOp> = Vec.new()
+    for i in 0..3u64 {
+        Vec.push(mut ops, MarkOp.new(i, Mark.Link { href: "https://blood-lang.org/${i}" }))
+    }
+    try {
+        std.sys.Stdio.write_out("marks=${ops.len()} rank=${mark_rank(Mark.Bold)}")?
+    } catch {
+        std.sys.IoError { .. } => return 1u8,
+    }
+    0u8
+}
+
+// From https://github.com/anomalyco/blood

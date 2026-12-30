@@ -631,6 +631,24 @@ export const grammars = [
     sourceApi: 'https://api.github.com/repos/laravel/vs-code-extension/contents/syntaxes/blade.tmLanguage.json?ref=80726f64975dc935d6b925d8230cdc1ea075802a',
   },
   {
+    byteSize: 6262,
+    categories: [
+      'general',
+    ],
+    displayName: 'Blood',
+    funding: [
+    ],
+    hash: '_uHg_SRoZE0YSyqatJNhnMNlemVhjuVmDTaMFKt-O7w',
+    lastUpdate: '2026-12-24T09:55:19Z',
+    license: 'MIT',
+    licenseUrl: 'https://raw.githubusercontent.com/anomalyco/blood/dev/LICENSE',
+    name: 'blood',
+    scopeName: 'source.blood',
+    sha: '3cb1a4b42baceb62c824258ebdf386f580b63717',
+    source: 'https://github.com/anomalyco/blood/blob/3cb1a4b42baceb62c824258ebdf386f580b63717/editors/sublime/blood.tmLanguage',
+    sourceApi: 'https://api.github.com/repos/anomalyco/blood/contents/editors/sublime/blood.tmLanguage?ref=3cb1a4b42baceb62c824258ebdf386f580b63717',
+  },
+  {
     aliases: [
       '1c',
     ],
