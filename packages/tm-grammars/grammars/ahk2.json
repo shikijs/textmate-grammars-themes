@@ -2028,6 +2028,23 @@
     "pre_definition": {
       "patterns": [
         {
+          "captures": {
+            "1": {
+              "name": "keyword.control.directive.ahk2"
+            },
+            "2": {
+              "name": "punctuation.definition.directive.ahk2"
+            },
+            "3": {
+              "name": "entity.name.type.module.ahk2"
+            },
+            "5": {
+              "name": "string.options.ahk2"
+            }
+          },
+          "match": "^[\\t ]*((#)(?i:module))[\\t ]+([_[:alnum:]]+)\\b([\\t ]*\\*?((?i:lazy|norun)))?"
+        },
+        {
           "begin": "^[\\t ]*((#)(?i:dllload|hotstring|include(again)?|mapcasesense|module|requires|errorstdout|definedefault(array|map|object)value|windowclass(gui|main)|singleinstance|targetcontrolerror|targetwindowerror))\\b",
           "beginCaptures": {
             "1": {

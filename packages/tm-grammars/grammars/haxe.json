@@ -697,7 +697,16 @@
           "include": "#metadata"
         },
         {
+          "include": "#type-parameters"
+        },
+        {
           "include": "#parameters"
+        },
+        {
+          "include": "#field-type-hint"
+        },
+        {
+          "include": "#punctuation-terminator"
         },
         {
           "include": "#identifiers"
@@ -765,6 +774,20 @@
           "name": "punctuation.definition.block.begin.hx"
         }
       },
+      "patterns": [
+        {
+          "include": "#type"
+        }
+      ]
+    },
+    "field-type-hint": {
+      "begin": ":",
+      "beginCaptures": {
+        "0": {
+          "name": "keyword.operator.type.annotation.hx"
+        }
+      },
+      "end": "(?=[,;}])",
       "patterns": [
         {
           "include": "#type"
@@ -2359,7 +2382,7 @@
           "include": "#typedef-extension"
         },
         {
-          "include": "#typedef-simple-field-type-hint"
+          "include": "#field-type-hint"
         },
         {
           "include": "#identifier-name"
@@ -2421,20 +2444,6 @@
         {
           "include": "#operator-assignment"
         },
-        {
-          "include": "#type"
-        }
-      ]
-    },
-    "typedef-simple-field-type-hint": {
-      "begin": ":",
-      "beginCaptures": {
-        "0": {
-          "name": "keyword.operator.type.annotation.hx"
-        }
-      },
-      "end": "(?=[,;}])",
-      "patterns": [
         {
           "include": "#type"
         }
