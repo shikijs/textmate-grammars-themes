@@ -748,6 +748,15 @@ export const sourcesCommunity: GrammarSource[] = [
     categories: ['lisp'],
   },
   {
+    name: 'fid',
+    displayName: 'Fid',
+    aliases: ['fides'],
+    source: 'https://github.com/pledgeandgrow/fid/blob/main/editors/vscode/syntaxes/fid.tmLanguage.json',
+    categories: ['general'],
+    license: 'MIT',
+    licenseUrl: 'https://raw.githubusercontent.com/pledgeandgrow/fid/main/LICENSE',
+  },
+  {
     name: 'fish',
     displayName: 'Fish',
     source: 'https://github.com/bmalehorn/vscode-fish/blob/master/syntaxes/fish.tmLanguage.json',
