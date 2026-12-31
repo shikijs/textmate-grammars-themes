@@ -1,0 +1,415 @@
+#4D9375        package 
+#CB7676        demo
+#4D9375        import 
+#CB7676        std
+#444444        .
+#CB7676        collection
+#444444        .
+#CB7676        ArrayList
+#4D9375        import 
+#CB7676        std
+#444444        .
+#CB7676        sync
+#444444        .
+#CB7676        Mutex
+#758575DD      /* Outer comment /* nested block comment */ still commented */
+#4D9375        public
+#DBD7CACC       
+#4D9375        interface
+#DBD7CACC       
+#B8A965        Identifiable
+#DBD7CACC       <: 
+#B8A965        ToString
+#DBD7CACC       & 
+#B8A965        Hashable
+#DBD7CACC       {
+#DBD7CACC          
+#4D9375        func
+#DBD7CACC       
+#B8A965        label
+#DBD7CACC      (): 
+#B8A965        String
+#DBD7CACC      }
+#4D9375        public
+#DBD7CACC       
+#4D9375        enum
+#DBD7CACC       
+#B8A965        Expr
+#DBD7CACC      <
+#B8A965        T
+#DBD7CACC      > 
+#4D9375        where
+#DBD7CACC       
+#B8A965        T
+#DBD7CACC       <: 
+#B8A965        ToString
+#DBD7CACC       & 
+#B8A965        Hashable
+#DBD7CACC       {
+#DBD7CACC          
+#B8A965        Value
+#DBD7CACC      (
+#B8A965        T
+#DBD7CACC      ) | 
+#B8A965        Add
+#DBD7CACC      (
+#B8A965        Expr
+#DBD7CACC      <
+#B8A965        T
+#DBD7CACC      >, 
+#B8A965        Expr
+#DBD7CACC      <
+#B8A965        T
+#DBD7CACC      >)
+#DBD7CACC          
+#4D9375        public
+#DBD7CACC       
+#4D9375        func
+#DBD7CACC       
+#B8A965        eval
+#DBD7CACC      (): 
+#B8A965        String
+#DBD7CACC       {
+#DBD7CACC              
+#4D9375        match
+#DBD7CACC       (
+#4D9375        this
+#DBD7CACC      ) {
+#DBD7CACC                  
+#4D9375        case
+#DBD7CACC       
+#B8A965        Value
+#DBD7CACC      (
+#B8A965        v
+#DBD7CACC      ) => 
+#C98A7D        "
+#CB7676        ${
+#B8A965        v
+#CB7676        }
+#C98A7D        "
+#DBD7CACC                  
+#4D9375        case
+#DBD7CACC       
+#B8A965        Add
+#DBD7CACC      (
+#B8A965        a
+#DBD7CACC      , 
+#B8A965        b
+#DBD7CACC      ) => 
+#C98A7D        "
+#CB7676        ${
+#B8A965        a
+#CB7676        .
+#B8A965        eval
+#CB7676        ()}
+#C98A7D         + 
+#CB7676        ${
+#B8A965        b
+#CB7676        .
+#B8A965        eval
+#CB7676        ()}
+#C98A7D        "
+#DBD7CACC              }
+#DBD7CACC          }
+#DBD7CACC      }
+#4D9375        public
+#DBD7CACC       
+#4D9375        struct
+#DBD7CACC       
+#B8A965        Counter
+#DBD7CACC      <
+#B8A965        T
+#DBD7CACC      > 
+#4D9375        where
+#DBD7CACC       
+#B8A965        T
+#DBD7CACC       <: 
+#B8A965        ToString
+#DBD7CACC       & 
+#B8A965        Hashable
+#DBD7CACC       {
+#DBD7CACC          
+#4D9375        private
+#DBD7CACC       
+#4D9375        var
+#DBD7CACC       
+#B8A965        total
+#DBD7CACC      : 
+#4D9375        Int64
+#DBD7CACC       = 
+#4C9A91        0
+#DBD7CACC          
+#4D9375        public
+#DBD7CACC       
+#4D9375        let
+#DBD7CACC       
+#B8A965        tag
+#DBD7CACC      : 
+#B8A965        T
+#DBD7CACC          
+#4D9375        public
+#DBD7CACC       
+#4D9375        init
+#DBD7CACC      (
+#B8A965        tag
+#DBD7CACC      : 
+#B8A965        T
+#DBD7CACC      ) {
+#DBD7CACC              
+#4D9375        this
+#DBD7CACC      .
+#B8A965        tag
+#DBD7CACC       = 
+#B8A965        tag
+#DBD7CACC          }
+#DBD7CACC          
+#4D9375        public
+#DBD7CACC       
+#4D9375        mut
+#DBD7CACC       
+#4D9375        prop
+#DBD7CACC       
+#B8A965        count
+#DBD7CACC      : 
+#4D9375        Int64
+#DBD7CACC       {
+#DBD7CACC              
+#B8A965        get
+#DBD7CACC      () { 
+#B8A965        total
+#DBD7CACC       }
+#DBD7CACC              
+#B8A965        set
+#DBD7CACC      (
+#B8A965        value
+#DBD7CACC      ) { 
+#B8A965        total
+#DBD7CACC       = 
+#B8A965        value
+#DBD7CACC       }
+#DBD7CACC          }
+#DBD7CACC      }
+#4D9375        public
+#DBD7CACC       
+#4D9375        class
+#DBD7CACC       
+#B8A965        SafeQueue
+#DBD7CACC      <
+#B8A965        T
+#DBD7CACC      > 
+#4D9375        where
+#DBD7CACC       
+#B8A965        T
+#DBD7CACC       <: 
+#B8A965        ToString
+#DBD7CACC       & 
+#B8A965        Hashable
+#DBD7CACC       {
+#DBD7CACC          
+#4D9375        private
+#DBD7CACC       
+#4D9375        let
+#DBD7CACC       
+#B8A965        items
+#DBD7CACC       = 
+#B8A965        ArrayList
+#DBD7CACC      <
+#B8A965        T
+#DBD7CACC      >()
+#DBD7CACC          
+#4D9375        private
+#DBD7CACC       
+#4D9375        let
+#DBD7CACC       
+#B8A965        mtx
+#DBD7CACC       = 
+#B8A965        Mutex
+#DBD7CACC      ()
+#DBD7CACC          
+#4D9375        public
+#DBD7CACC       
+#4D9375        func
+#DBD7CACC       
+#B8A965        push
+#DBD7CACC      (
+#B8A965        item
+#DBD7CACC      : 
+#B8A965        T
+#DBD7CACC      ): 
+#4D9375        Unit
+#DBD7CACC       {
+#DBD7CACC              
+#4D9375        synchronized
+#DBD7CACC      (
+#B8A965        mtx
+#DBD7CACC      ) {
+#DBD7CACC                  
+#B8A965        items
+#DBD7CACC      .
+#B8A965        add
+#DBD7CACC      (
+#B8A965        item
+#DBD7CACC      )
+#DBD7CACC              }
+#DBD7CACC          }
+#DBD7CACC      }
+#4D9375        extend
+#DBD7CACC       
+#B8A965        String
+#DBD7CACC       {
+#DBD7CACC          
+#4D9375        public
+#DBD7CACC       
+#4D9375        func
+#DBD7CACC       
+#B8A965        shout
+#DBD7CACC      (): 
+#B8A965        String
+#DBD7CACC       { 
+#C98A7D        "
+#CB7676        ${
+#4D9375        this
+#CB7676        }
+#C98A7D        !"
+#DBD7CACC       }
+#DBD7CACC      }
+#758575DD      // Macro declaration syntax (normally in a macro package with import std.ast.*)
+#4D9375        public
+#DBD7CACC       
+#4D9375        macro
+#DBD7CACC       
+#B8A965        Wrap
+#DBD7CACC      (
+#B8A965        input
+#DBD7CACC      : 
+#B8A965        Tokens
+#DBD7CACC      ): 
+#B8A965        Tokens
+#DBD7CACC       {
+#DBD7CACC          
+#4D9375        return
+#DBD7CACC       quote(
+#C98A7D        let result = $(input)
+#DBD7CACC      )
+#DBD7CACC      }
+#4D9375        main
+#DBD7CACC      () {
+#DBD7CACC          
+#4D9375        let
+#DBD7CACC       
+#B8A965        raw
+#DBD7CACC       = 
+#C98A7D77      #"
+#C98A7D        C:\cangjie\raw
+#C98A7D77      "#
+#DBD7CACC          
+#4D9375        let
+#DBD7CACC       
+#B8A965        nested
+#DBD7CACC       = 
+#C98A7D77      ##"
+#C98A7D        keeps "quotes" intact
+#C98A7D77      "##
+#DBD7CACC          
+#4D9375        let
+#DBD7CACC       
+#B8A965        multi
+#DBD7CACC       = 
+#C98A7D        """
+#C98A7D                Hello, Cangjie!
+#C98A7D                raw: 
+#CB7676        ${
+#B8A965        raw
+#CB7676        }
+#C98A7D                """
+#DBD7CACC          
+#4D9375        var
+#DBD7CACC       
+#B8A965        counter
+#DBD7CACC       = 
+#B8A965        Counter
+#DBD7CACC      <
+#B8A965        String
+#DBD7CACC      >(
+#C98A7D        "hits"
+#DBD7CACC      )
+#DBD7CACC          
+#B8A965        counter
+#DBD7CACC      .
+#B8A965        count
+#DBD7CACC       = 
+#4C9A91        1
+#DBD7CACC          
+#4D9375        let
+#DBD7CACC       
+#B8A965        expr
+#DBD7CACC       = 
+#B8A965        Add
+#DBD7CACC      (
+#B8A965        Value
+#DBD7CACC      (
+#B8A965        counter
+#DBD7CACC      .
+#B8A965        tag
+#DBD7CACC      ), 
+#B8A965        Value
+#DBD7CACC      (
+#C98A7D        "ok"
+#DBD7CACC      ))
+#DBD7CACC          
+#4D9375        let
+#DBD7CACC       
+#B8A965        tag
+#DBD7CACC       = 
+#B8A965        counter
+#DBD7CACC      .
+#B8A965        tag
+#DBD7CACC          
+#4D9375        let
+#DBD7CACC       
+#B8A965        task
+#DBD7CACC       = 
+#4D9375        spawn
+#DBD7CACC       { 
+#C98A7D        "
+#CB7676        ${
+#B8A965        expr
+#CB7676        .
+#B8A965        eval
+#CB7676        ()}
+#C98A7D        : 
+#CB7676        ${
+#B8A965        tag
+#CB7676        .
+#B8A965        shout
+#CB7676        ()}
+#C98A7D        "
+#DBD7CACC       }
+#DBD7CACC          
+#B8A965        println
+#DBD7CACC      (
+#C98A7D        "
+#CB7676        ${
+#B8A965        nested
+#CB7676        }
+#C98A7D         -> 
+#CB7676        ${
+#B8A965        task
+#CB7676        .
+#B8A965        get
+#CB7676        ()}
+#C98A7D         (
+#CB7676        ${
+#B8A965        counter
+#CB7676        .
+#B8A965        count
+#CB7676        }
+#C98A7D        )
+#C99076        \n
+#CB7676        ${
+#B8A965        multi
+#CB7676        }
+#C98A7D        "
+#DBD7CACC      )
+#DBD7CACC      }
+#758575DD      // Self-authored syntax sample based on https://cangjie-lang.cn/

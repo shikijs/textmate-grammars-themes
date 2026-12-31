@@ -732,6 +732,27 @@ export const grammars = [
   },
   {
     aliases: [
+      'cj',
+    ],
+    byteSize: 12860,
+    categories: [
+      'general',
+    ],
+    displayName: 'Cangjie',
+    funding: [
+    ],
+    hash: 'SnwdfoWE7WcGW2mHU38-QCtO73zKxz4movlmtDn_7f0',
+    lastUpdate: '2026-11-26T10:56:23Z',
+    license: 'Apache-2.0',
+    licenseUrl: 'https://raw.githubusercontent.com/Zxilly/playground-cj/master/LICENSE',
+    name: 'cangjie',
+    scopeName: 'source.cj',
+    sha: 'e632f39f6bc1c016dcd077da8e402b9543643e67',
+    source: 'https://github.com/Zxilly/playground-cj/blob/e632f39f6bc1c016dcd077da8e402b9543643e67/src/grammars/Cangjie.tmLanguage.json',
+    sourceApi: 'https://api.github.com/repos/Zxilly/playground-cj/contents/src/grammars/Cangjie.tmLanguage.json?ref=e632f39f6bc1c016dcd077da8e402b9543643e67',
+  },
+  {
+    aliases: [
       'chpl',
     ],
     byteSize: 6236,

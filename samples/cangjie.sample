@@ -1,0 +1,71 @@
+package demo
+
+import std.collection.ArrayList
+import std.sync.Mutex
+
+/* Outer comment /* nested block comment */ still commented */
+public interface Identifiable <: ToString & Hashable {
+    func label(): String
+}
+
+public enum Expr<T> where T <: ToString & Hashable {
+    Value(T) | Add(Expr<T>, Expr<T>)
+
+    public func eval(): String {
+        match (this) {
+            case Value(v) => "${v}"
+            case Add(a, b) => "${a.eval()} + ${b.eval()}"
+        }
+    }
+}
+
+public struct Counter<T> where T <: ToString & Hashable {
+    private var total: Int64 = 0
+    public let tag: T
+
+    public init(tag: T) {
+        this.tag = tag
+    }
+
+    public mut prop count: Int64 {
+        get() { total }
+        set(value) { total = value }
+    }
+}
+
+public class SafeQueue<T> where T <: ToString & Hashable {
+    private let items = ArrayList<T>()
+    private let mtx = Mutex()
+
+    public func push(item: T): Unit {
+        synchronized(mtx) {
+            items.add(item)
+        }
+    }
+}
+
+extend String {
+    public func shout(): String { "${this}!" }
+}
+
+// Macro declaration syntax (normally in a macro package with import std.ast.*)
+public macro Wrap(input: Tokens): Tokens {
+    return quote(let result = $(input))
+}
+
+main() {
+    let raw = #"C:\cangjie\raw"#
+    let nested = ##"keeps "quotes" intact"##
+    let multi = """
+        Hello, Cangjie!
+        raw: ${raw}
+        """
+    var counter = Counter<String>("hits")
+    counter.count = 1
+    let expr = Add(Value(counter.tag), Value("ok"))
+    let tag = counter.tag
+    let task = spawn { "${expr.eval()}: ${tag.shout()}" }
+    println("${nested} -> ${task.get()} (${counter.count})\n${multi}")
+}
+
+// Self-authored syntax sample based on https://cangjie-lang.cn/

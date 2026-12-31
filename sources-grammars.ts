@@ -622,6 +622,15 @@ export const sourcesCommunity: GrammarSource[] = [
     source: 'https://github.com/onflow/vscode-cadence/blob/master/extension/language/syntaxes/cadence.tmGrammar.json',
   },
   {
+    name: 'cangjie',
+    displayName: 'Cangjie',
+    aliases: ['cj'],
+    source: 'https://github.com/Zxilly/playground-cj/blob/master/src/grammars/Cangjie.tmLanguage.json',
+    categories: ['general'],
+    license: 'Apache-2.0',
+    licenseUrl: 'https://raw.githubusercontent.com/Zxilly/playground-cj/master/LICENSE',
+  },
+  {
     name: 'clarity',
     displayName: 'Clarity',
     source: 'https://github.com/hirosystems/clarity.tmbundle/blob/main/Syntaxes/clarity.JSON-tmLanguage',
