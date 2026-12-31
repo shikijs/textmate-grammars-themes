@@ -476,22 +476,22 @@ export const grammars = [
     sourceApi: 'https://api.github.com/repos/ballerina-platform/ballerina-grammar/contents/syntaxes/ballerina.tmLanguage?ref=4bf70d328ae9e5a93219e44c031ab3776c76727a',
   },
   {
-    byteSize: 62014,
+    byteSize: 63876,
     categories: [
       'general',
     ],
     displayName: 'BAML',
     funding: [
     ],
-    hash: '1TwqgShNi6YauoFXZ0P_kQ650J6PofpZ4Xg2V5X8JOc',
-    lastUpdate: '2026-12-29T20:47:33Z',
+    hash: 'F2D9xRIUfh1mAa3dp2izNgSrQCIF476KY7YEEoWohxg',
+    lastUpdate: '2026-12-30T07:45:44Z',
     license: 'Apache-2.0',
     licenseUrl: 'https://raw.githubusercontent.com/BoundaryML/textMate-baml/main/LICENSE',
     name: 'baml',
     scopeName: 'source.baml',
-    sha: '3cd60278c8e8e7e32d7cac656a93124a15d8c157',
-    source: 'https://github.com/BoundaryML/textMate-baml/blob/3cd60278c8e8e7e32d7cac656a93124a15d8c157/grammars/baml.tmLanguage.json',
-    sourceApi: 'https://api.github.com/repos/BoundaryML/textMate-baml/contents/grammars/baml.tmLanguage.json?ref=3cd60278c8e8e7e32d7cac656a93124a15d8c157',
+    sha: '0de891ceb57ef4b0bdf9e78905d8a1940f973a27',
+    source: 'https://github.com/BoundaryML/textMate-baml/blob/0de891ceb57ef4b0bdf9e78905d8a1940f973a27/grammars/baml.tmLanguage.json',
+    sourceApi: 'https://api.github.com/repos/BoundaryML/textMate-baml/contents/grammars/baml.tmLanguage.json?ref=0de891ceb57ef4b0bdf9e78905d8a1940f973a27',
   },
   {
     aliases: [
@@ -2763,19 +2763,19 @@ export const grammars = [
     sourceApi: 'https://api.github.com/repos/microsoft/vscode/contents/extensions/lua/syntaxes/lua.tmLanguage.json?ref=c8fdd1650c06321d687ddfd1eff06aae4b616256',
   },
   {
-    byteSize: 15810,
+    byteSize: 16079,
     displayName: 'Luau',
     funding: [
     ],
-    hash: 'OUofp99dxnKsJQrxLOtXb4lti-_NYSPnaUQsgwRipKc',
-    lastUpdate: '2026-12-24T11:45:34Z',
+    hash: '10XR9fHMQugQf9eJsrnnUreeWdUk0FCFOIrHVj5vzow',
+    lastUpdate: '2026-12-30T23:44:40Z',
     license: 'NOASSERTION',
     licenseUrl: 'https://raw.githubusercontent.com/JohnnyMorganz/Luau.tmLanguage/main/LICENSE.md',
     name: 'luau',
     scopeName: 'source.luau',
-    sha: '1690fda25dd3becc1c6eb926ef2d87cf7630cf67',
-    source: 'https://github.com/JohnnyMorganz/Luau.tmLanguage/blob/1690fda25dd3becc1c6eb926ef2d87cf7630cf67/Luau.tmLanguage',
-    sourceApi: 'https://api.github.com/repos/JohnnyMorganz/Luau.tmLanguage/contents/Luau.tmLanguage?ref=1690fda25dd3becc1c6eb926ef2d87cf7630cf67',
+    sha: '9d9873f17a32e3c9519071bc4a87653ae19ef921',
+    source: 'https://github.com/JohnnyMorganz/Luau.tmLanguage/blob/9d9873f17a32e3c9519071bc4a87653ae19ef921/Luau.tmLanguage',
+    sourceApi: 'https://api.github.com/repos/JohnnyMorganz/Luau.tmLanguage/contents/Luau.tmLanguage?ref=9d9873f17a32e3c9519071bc4a87653ae19ef921',
   },
   {
     aliases: [

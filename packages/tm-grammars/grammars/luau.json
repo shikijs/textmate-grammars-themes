@@ -177,7 +177,7 @@
       ]
     },
     "const-declaration": {
-      "begin": "\\b(?:(export)\\s+)?(const)\\b",
+      "begin": "(?<![.:])\\b(?:(export)\\s+)?(const)\\b(?=\\s+(?!(?:and|or|then|do|else|elseif|end|in|until)\\b)[A-Z_a-z][0-9A-Z_a-z]*)",
       "beginCaptures": {
         "1": {
           "name": "storage.modifier.visibility.luau"
@@ -438,7 +438,11 @@
     "keyword": {
       "patterns": [
         {
-          "match": "\\b(break|do|else|for|if|elseif|return|then|repeat|while|until|end|in|continue)\\b",
+          "match": "\\b(break|do|else|for|if|elseif|return|then|repeat|while|until|end|in)\\b",
+          "name": "keyword.control.luau"
+        },
+        {
+          "match": "\\b(continue)\\b(?!\\s*(?:[\"'(,.:=\\[`{]|[-%*+/^]=|//=))",
           "name": "keyword.control.luau"
         },
         {
@@ -446,7 +450,7 @@
           "name": "storage.modifier.local.luau"
         },
         {
-          "match": "\\b(const)\\b",
+          "match": "(?<![.:])\\b(const)\\b(?=\\s+(?!(?:and|or|then|do|else|elseif|end|in|until)\\b)[A-Z_a-z][0-9A-Z_a-z]*)",
           "name": "storage.modifier.const.luau"
         },
         {

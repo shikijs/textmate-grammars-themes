@@ -10,6 +10,9 @@
       "include": "#comments"
     },
     {
+      "include": "#macro-attribute"
+    },
+    {
       "include": "#bare-attribute"
     },
     {
@@ -1151,13 +1154,13 @@
       ]
     },
     "class": {
-      "begin": "^\\s*(class)\\b",
+      "begin": "(?:^|(?<=\\]))\\s*(class)\\b",
       "beginCaptures": {
         "1": {
           "name": "keyword.declaration.class.baml"
         }
       },
-      "end": "(?<=\\})|(?=^\\s*(?:class|enum|interface|implements|implement|function|testset|test|type)\\b)",
+      "end": "(?<=\\})|(?=^\\s*(?:(?:class|enum|interface|implements|implement|function|testset|test|type)\\b|macro\\s+function\\b|#\\[))",
       "name": "meta.class.baml",
       "patterns": [
         {
@@ -1188,6 +1191,9 @@
       "patterns": [
         {
           "include": "#comments"
+        },
+        {
+          "include": "#macro-attribute"
         },
         {
           "include": "#bare-attribute"
@@ -1289,7 +1295,7 @@
     },
     "class-header": {
       "begin": "\\G\\s*",
-      "end": "(?=\\{)|(?=^\\s*(?:class|enum|interface|implements|implement|function|testset|test|type)\\b)",
+      "end": "(?=\\{)|(?=^\\s*(?:(?:class|enum|interface|implements|implement|function|testset|test|type)\\b|macro\\s+function\\b|#\\[))",
       "name": "meta.class.header.baml",
       "patterns": [
         {
@@ -1696,13 +1702,13 @@
       "name": "meta.dotted-expression.baml"
     },
     "enum": {
-      "begin": "^\\s*(enum)\\b",
+      "begin": "(?:^|(?<=\\]))\\s*(enum)\\b",
       "beginCaptures": {
         "1": {
           "name": "keyword.declaration.enum.baml"
         }
       },
-      "end": "(?<=\\})|(?=^\\s*(?:class|enum|interface|implements|implement|function|testset|test|type)\\b)",
+      "end": "(?<=\\})|(?=^\\s*(?:(?:class|enum|interface|implements|implement|function|testset|test|type)\\b|macro\\s+function\\b|#\\[))",
       "name": "meta.enum.baml",
       "patterns": [
         {
@@ -1723,7 +1729,7 @@
           "name": "punctuation.definition.block.begin.baml"
         }
       },
-      "end": "\\}|(?=^\\s*(?:class|enum|interface|implements|implement|function|testset|test|type)\\b)",
+      "end": "\\}|(?=^\\s*(?:(?:class|enum|interface|implements|implement|function|testset|test|type)\\b|macro\\s+function\\b|#\\[))",
       "endCaptures": {
         "0": {
           "name": "punctuation.definition.block.end.baml"
@@ -1733,6 +1739,9 @@
       "patterns": [
         {
           "include": "#comments"
+        },
+        {
+          "include": "#macro-attribute"
         },
         {
           "include": "#bare-attribute"
@@ -1750,7 +1759,7 @@
     },
     "enum-header": {
       "begin": "\\G\\s*",
-      "end": "(?=\\{)|(?=^\\s*(?:class|enum|interface|implements|implement|function|testset|test|type)\\b)",
+      "end": "(?=\\{)|(?=^\\s*(?:(?:class|enum|interface|implements|implement|function|testset|test|type)\\b|macro\\s+function\\b|#\\[))",
       "name": "meta.enum.header.baml",
       "patterns": [
         {
@@ -1809,6 +1818,9 @@
         },
         {
           "include": "#match-expression"
+        },
+        {
+          "include": "#quote-expression"
         },
         {
           "include": "#spawn-expression"
@@ -2164,12 +2176,15 @@
       ]
     },
     "function": {
-      "begin": "^\\s*(function)\\s+(\\$?[A-Za-z_][A-Za-z0-9_-]*(?:\\$[A-Za-z_][A-Za-z0-9_-]*)*)\\b",
+      "begin": "(?:^|(?<=\\]))\\s*(?:(macro)\\s+)?(function)\\s+(\\$?[A-Za-z_][A-Za-z0-9_-]*(?:\\$[A-Za-z_][A-Za-z0-9_-]*)*)\\b",
       "beginCaptures": {
         "1": {
-          "name": "keyword.declaration.function.baml"
+          "name": "storage.modifier.macro.baml"
         },
         "2": {
+          "name": "keyword.declaration.function.baml"
+        },
+        "3": {
           "name": "entity.name.function.baml"
         }
       },
@@ -2354,6 +2369,9 @@
           "include": "#match-expression"
         },
         {
+          "include": "#quote-expression"
+        },
+        {
           "include": "#spawn-expression"
         },
         {
@@ -2515,7 +2533,7 @@
       ]
     },
     "implements-block": {
-      "begin": "^\\s*(implements|implement)\\b",
+      "begin": "(?:^|(?<=\\]))\\s*(implements|implement)\\b(?!\\s*:)",
       "beginCaptures": {
         "1": {
           "name": "keyword.declaration.implements.baml"
@@ -2554,6 +2572,9 @@
           "include": "#comments"
         },
         {
+          "include": "#macro-attribute"
+        },
+        {
           "include": "#function"
         },
         {
@@ -2574,7 +2595,7 @@
       ]
     },
     "implements-for": {
-      "begin": "^\\s*(implements|implement)\\b",
+      "begin": "(?:^|(?<=\\]))\\s*(implements|implement)\\b(?!\\s*:)",
       "beginCaptures": {
         "1": {
           "name": "keyword.declaration.implements.baml"
@@ -2651,7 +2672,7 @@
       "name": "constant.numeric.integer.baml"
     },
     "interface": {
-      "begin": "^\\s*(interface)\\s+(\\$?[A-Za-z_][A-Za-z0-9_-]*(?:\\$[A-Za-z_][A-Za-z0-9_-]*)*)\\b",
+      "begin": "(?:^|(?<=\\]))\\s*(interface)\\s+(\\$?[A-Za-z_][A-Za-z0-9_-]*(?:\\$[A-Za-z_][A-Za-z0-9_-]*)*)\\b",
       "beginCaptures": {
         "1": {
           "name": "keyword.declaration.interface.baml"
@@ -2694,6 +2715,9 @@
       "patterns": [
         {
           "include": "#comments"
+        },
+        {
+          "include": "#macro-attribute"
         },
         {
           "include": "#interface-method-signature"
@@ -2764,7 +2788,7 @@
       ]
     },
     "interface-method-signature": {
-      "begin": "^\\s*(function)\\s+(\\$?[A-Za-z_][A-Za-z0-9_-]*(?:\\$[A-Za-z_][A-Za-z0-9_-]*)*)\\b(?=[^{\\r\\n]*(?:\\r?\\n|;|\\}))",
+      "begin": "(?:^|(?<=\\]))\\s*(function)\\s+(\\$?[A-Za-z_][A-Za-z0-9_-]*(?:\\$[A-Za-z_][A-Za-z0-9_-]*)*)\\b(?=[^{\\r\\n]*(?:\\r?\\n|;|\\}))",
       "beginCaptures": {
         "1": {
           "name": "keyword.declaration.function.baml"
@@ -3017,6 +3041,65 @@
         },
         {
           "include": "#type-literal"
+        }
+      ]
+    },
+    "macro-attribute": {
+      "begin": "(#\\[)\\s*(\\$?[A-Za-z_][A-Za-z0-9_-]*(?:\\$[A-Za-z_][A-Za-z0-9_-]*)*(?:\\s*\\.\\s*\\$?[A-Za-z_][A-Za-z0-9_-]*(?:\\$[A-Za-z_][A-Za-z0-9_-]*)*)*)\\b",
+      "beginCaptures": {
+        "1": {
+          "name": "punctuation.definition.annotation.baml storage.type.annotation.baml"
+        },
+        "2": {
+          "patterns": [
+            {
+              "include": "#accessor-dot"
+            },
+            {
+              "include": "#attribute-path-segment"
+            }
+          ]
+        }
+      },
+      "end": "\\]",
+      "endCaptures": {
+        "0": {
+          "name": "punctuation.definition.annotation.baml storage.type.annotation.baml"
+        }
+      },
+      "name": "meta.attribute.macro.baml",
+      "patterns": [
+        {
+          "include": "#comments"
+        },
+        {
+          "include": "#macro-attribute-arguments"
+        }
+      ]
+    },
+    "macro-attribute-arguments": {
+      "begin": "\\(",
+      "beginCaptures": {
+        "0": {
+          "name": "punctuation.definition.annotation-arguments.begin.bracket.round.baml"
+        }
+      },
+      "end": "\\)",
+      "endCaptures": {
+        "0": {
+          "name": "punctuation.definition.annotation-arguments.end.bracket.round.baml"
+        }
+      },
+      "name": "meta.attribute.arguments.baml",
+      "patterns": [
+        {
+          "include": "#comments"
+        },
+        {
+          "include": "#expression"
+        },
+        {
+          "include": "#comma"
         }
       ]
     },
@@ -3602,6 +3685,24 @@
       "match": "\\b(?:int|float|bigint|string|bool|image|audio|map|json|unknown|never|Self)\\b",
       "name": "support.type.primitive.baml"
     },
+    "quote-expression": {
+      "begin": "\\b(quote)\\b(?=\\s*\\{(?!\\s*\\$?[A-Za-z_][A-Za-z0-9_-]*(?:\\$[A-Za-z_][A-Za-z0-9_-]*)*\\s*:))",
+      "beginCaptures": {
+        "1": {
+          "name": "keyword.operator.expression.quote.baml"
+        }
+      },
+      "end": "(?<=\\})|(?=,|;|$)",
+      "name": "meta.expression.quote.baml",
+      "patterns": [
+        {
+          "include": "#comments"
+        },
+        {
+          "include": "#code-block"
+        }
+      ]
+    },
     "raw-quoted-string-escaped-char": {
       "match": "\\\\."
     },
@@ -3933,7 +4034,7 @@
       "name": "meta.field-access.tuple.baml"
     },
     "type-alias": {
-      "begin": "^\\s*(type)\\s+(\\$?[A-Za-z_][A-Za-z0-9_-]*(?:\\$[A-Za-z_][A-Za-z0-9_-]*)*)\\s*(=)",
+      "begin": "(?:^|(?<=\\]))\\s*(type)\\s+(\\$?[A-Za-z_][A-Za-z0-9_-]*(?:\\$[A-Za-z_][A-Za-z0-9_-]*)*)\\s*(=)",
       "beginCaptures": {
         "1": {
           "name": "keyword.declaration.type-alias.baml"
@@ -3945,7 +4046,7 @@
           "name": "keyword.operator.assignment.baml"
         }
       },
-      "end": "(?<=;)|(?=^\\s*(?:class|enum|interface|implements|implement|function|testset|test|type)\\b)",
+      "end": "(?<=;)|(?=^\\s*(?:(?:class|enum|interface|implements|implement|function|testset|test|type)\\b|macro\\s+function\\b|#\\[))",
       "name": "meta.type-alias.baml",
       "patterns": [
         {
@@ -4111,7 +4212,7 @@
       "name": "meta.type-reference.baml"
     },
     "type-throws-operator": {
-      "match": "\\bthrows\\b",
+      "match": "\\bthrows\\b(?!\\s*:)",
       "name": "keyword.operator.expression.throws.baml"
     },
     "typed-binding-pattern": {
