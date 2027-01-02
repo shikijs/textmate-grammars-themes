@@ -901,6 +901,12 @@ export const sourcesCommunity: GrammarSource[] = [
     categories: ['lisp'],
   },
   {
+    name: 'ichor',
+    displayName: 'Ichor',
+    source: 'https://github.com/yetone/ichor-textmate/blob/main/syntaxes/ichor.tmLanguage.json',
+    categories: ['general'],
+  },
+  {
     name: 'imba',
     source: 'https://github.com/imba/imba/blob/master/packages/vscode-imba/syntaxes/imba.tmLanguage.json',
     categories: ['web'],

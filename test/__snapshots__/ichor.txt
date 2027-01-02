@@ -1,0 +1,763 @@
+#758575DD      /// Ichor language showcase: algebraic enums, monomorphized generics,
+#758575DD      /// capability effects, contracts, and declarative FFI.
+#4D9375        use
+#DBD7CACC       std
+#444444        .
+#DBD7CACC      math
+#4D9375        use
+#DBD7CACC       std
+#444444        .
+#DBD7CACC      json
+#CB7676        const
+#DBD7CACC       
+#BD976A        PI
+#444444        :
+#DBD7CACC       
+#CB7676        f64
+#DBD7CACC       
+#444444        =
+#DBD7CACC       
+#4C9A91        3.141592653589793
+#CB7676        const
+#DBD7CACC       
+#BD976A        MASK
+#444444        :
+#DBD7CACC       
+#CB7676        i64
+#DBD7CACC       
+#444444        =
+#DBD7CACC       
+#4C9A91        0xFF_00
+#CB7676        static
+#DBD7CACC       
+#CB7676        mut
+#DBD7CACC       g_calls
+#444444        :
+#DBD7CACC       
+#CB7676        i64
+#DBD7CACC       
+#444444        =
+#DBD7CACC       
+#4C9A91        0
+#CB7676        extern
+#DBD7CACC       
+#C98A7D77      "
+#C98A7D        C
+#C98A7D77      "
+#DBD7CACC       
+#444444        {
+#DBD7CACC          
+#CB7676        fn
+#DBD7CACC       
+#80A665        c_strlen
+#444444        (
+#DBD7CACC      s
+#444444        :
+#DBD7CACC       
+#CB7676        str
+#444444        )
+#DBD7CACC       
+#CB7676        ->
+#DBD7CACC       
+#CB7676        i64
+#DBD7CACC       
+#444444        =
+#DBD7CACC       
+#C98A7D77      "
+#C98A7D        strlen
+#C98A7D77      "
+#444444        }
+#CB7676        enum
+#DBD7CACC       
+#5DA994        Shape
+#DBD7CACC       
+#444444        {
+#DBD7CACC          
+#5DA994        Point
+#444444        ,
+#DBD7CACC          
+#5DA994        Circle
+#444444        (
+#CB7676        f64
+#444444        ),
+#DBD7CACC          
+#5DA994        Rect
+#444444        (
+#CB7676        f64
+#444444        ,
+#DBD7CACC       
+#CB7676        f64
+#444444        ),
+#444444        }
+#CB7676        enum
+#DBD7CACC       
+#5DA994        Option
+#444444        [
+#5DA994        T
+#444444        ]
+#DBD7CACC       
+#444444        {
+#DBD7CACC          
+#5DA994        Some
+#444444        (
+#5DA994        T
+#444444        ),
+#DBD7CACC          
+#5DA994        None
+#444444        ,
+#444444        }
+#CB7676        struct
+#DBD7CACC       
+#5DA994        Pair
+#444444        [
+#5DA994        A
+#444444        ,
+#DBD7CACC       
+#5DA994        B
+#444444        ]
+#DBD7CACC       
+#444444        {
+#DBD7CACC          first
+#444444        :
+#DBD7CACC       
+#5DA994        A
+#444444        ,
+#DBD7CACC          second
+#444444        :
+#DBD7CACC       
+#5DA994        B
+#444444        ,
+#444444        }
+#CB7676        impl
+#444444        [
+#5DA994        A
+#444444        ,
+#DBD7CACC       
+#5DA994        B
+#444444        ]
+#DBD7CACC       
+#5DA994        Pair
+#444444        [
+#5DA994        A
+#444444        ,
+#DBD7CACC       
+#5DA994        B
+#444444        ]
+#DBD7CACC       
+#444444        {
+#DBD7CACC          
+#CB7676        pub
+#DBD7CACC       
+#CB7676        fn
+#DBD7CACC       
+#80A665        first_val
+#444444        (
+#C99076        self
+#444444        )
+#DBD7CACC       
+#CB7676        ->
+#DBD7CACC       
+#5DA994        A
+#DBD7CACC       
+#444444        {
+#DBD7CACC       
+#C99076        self
+#444444        .
+#DBD7CACC      first 
+#444444        }
+#DBD7CACC          
+#CB7676        pub
+#DBD7CACC       
+#CB7676        fn
+#DBD7CACC       
+#80A665        second_val
+#444444        (
+#C99076        self
+#444444        )
+#DBD7CACC       
+#CB7676        ->
+#DBD7CACC       
+#5DA994        B
+#DBD7CACC       
+#444444        {
+#DBD7CACC       
+#C99076        self
+#444444        .
+#DBD7CACC      second 
+#444444        }
+#444444        }
+#758575DD      /* Pure generic helper and compile-time verified Octagon contract */
+#CB7676        fn
+#DBD7CACC       
+#80A665        max_val
+#444444        [
+#5DA994        T
+#444444        ](
+#DBD7CACC      a
+#444444        :
+#DBD7CACC       
+#5DA994        T
+#444444        ,
+#DBD7CACC       b
+#444444        :
+#DBD7CACC       
+#5DA994        T
+#444444        )
+#DBD7CACC       
+#CB7676        ->
+#DBD7CACC       
+#5DA994        T
+#DBD7CACC       
+#4D9375        with
+#DBD7CACC       
+#4D9375        pure
+#DBD7CACC       
+#444444        {
+#DBD7CACC          
+#4D9375        if
+#DBD7CACC       a 
+#CB7676        >
+#DBD7CACC       b 
+#444444        {
+#DBD7CACC       a 
+#444444        }
+#DBD7CACC       
+#4D9375        else
+#DBD7CACC       
+#444444        {
+#DBD7CACC       b 
+#444444        }
+#444444        }
+#CB7676        fn
+#DBD7CACC       
+#80A665        clamp_positive
+#444444        (
+#DBD7CACC      x
+#444444        :
+#DBD7CACC       
+#CB7676        i64
+#444444        )
+#DBD7CACC       
+#CB7676        ->
+#DBD7CACC       
+#CB7676        i64
+#DBD7CACC          
+#4D9375        with
+#DBD7CACC       
+#4D9375        pure
+#DBD7CACC          
+#4D9375        requires
+#DBD7CACC       x 
+#CB7676        >=
+#DBD7CACC       
+#CB7676        -
+#4C9A91        1000
+#DBD7CACC          
+#4D9375        ensures
+#DBD7CACC       result 
+#CB7676        >
+#DBD7CACC       
+#4C9A91        0
+#444444        {
+#DBD7CACC          
+#4D9375        if
+#DBD7CACC       x 
+#CB7676        >
+#DBD7CACC       
+#4C9A91        0
+#DBD7CACC       
+#444444        {
+#DBD7CACC       x 
+#444444        }
+#DBD7CACC       
+#4D9375        else
+#DBD7CACC       
+#444444        {
+#DBD7CACC       
+#4C9A91        1
+#DBD7CACC       
+#444444        }
+#444444        }
+#CB7676        fn
+#DBD7CACC       
+#80A665        checked_div
+#444444        (
+#DBD7CACC      a
+#444444        :
+#DBD7CACC       
+#CB7676        i64
+#444444        ,
+#DBD7CACC       b
+#444444        :
+#DBD7CACC       
+#CB7676        i64
+#444444        )
+#DBD7CACC       
+#CB7676        ->
+#DBD7CACC       
+#CB7676        Option
+#444444        [
+#CB7676        i64
+#444444        ]
+#DBD7CACC       
+#4D9375        with
+#DBD7CACC       
+#4D9375        pure
+#DBD7CACC       
+#444444        {
+#DBD7CACC          
+#4D9375        if
+#DBD7CACC       b 
+#CB7676        ==
+#DBD7CACC       
+#4C9A91        0
+#DBD7CACC       
+#444444        {
+#DBD7CACC       
+#4D9375        return
+#DBD7CACC       
+#CB7676        Option
+#444444        [
+#CB7676        i64
+#444444        ]::
+#C99076        None
+#DBD7CACC       
+#444444        }
+#DBD7CACC          
+#CB7676        Option
+#444444        [
+#CB7676        i64
+#444444        ]::
+#C99076        Some
+#444444        (
+#DBD7CACC      a 
+#CB7676        /
+#DBD7CACC       b
+#444444        )
+#444444        }
+#CB7676        fn
+#DBD7CACC       
+#80A665        transform_sum
+#444444        (
+#DBD7CACC      xs
+#444444        :
+#DBD7CACC       
+#CB7676        Vec
+#444444        [
+#CB7676        f64
+#444444        ],
+#DBD7CACC       f
+#444444        :
+#DBD7CACC       
+#CB7676        fn
+#444444        (
+#CB7676        f64
+#444444        )
+#DBD7CACC       
+#CB7676        ->
+#DBD7CACC       
+#CB7676        f64
+#444444        )
+#DBD7CACC       
+#CB7676        ->
+#DBD7CACC       
+#CB7676        f64
+#DBD7CACC       
+#444444        {
+#DBD7CACC          
+#CB7676        var
+#DBD7CACC       acc
+#444444        :
+#DBD7CACC       
+#CB7676        f64
+#DBD7CACC       
+#444444        =
+#DBD7CACC       
+#4C9A91        0.0
+#DBD7CACC          
+#4D9375        for
+#DBD7CACC       i 
+#4D9375        in
+#DBD7CACC       
+#4C9A91        0
+#CB7676        ..
+#DBD7CACC      xs
+#444444        .
+#80A665        len
+#444444        ()
+#DBD7CACC       
+#444444        {
+#DBD7CACC              acc 
+#CB7676        +=
+#DBD7CACC       
+#80A665        f
+#444444        (
+#DBD7CACC      xs
+#444444        [
+#DBD7CACC      i
+#444444        ])
+#DBD7CACC          
+#444444        }
+#DBD7CACC          acc
+#444444        }
+#CB7676        pub
+#DBD7CACC       
+#CB7676        fn
+#DBD7CACC       
+#80A665        main
+#444444        ()
+#DBD7CACC       
+#CB7676        ->
+#DBD7CACC       
+#CB7676        i64
+#DBD7CACC       
+#4D9375        with
+#DBD7CACC       
+#B8A965        sys.Ffi
+#DBD7CACC       
+#444444        {
+#DBD7CACC          
+#CB7676        let
+#DBD7CACC       area 
+#444444        =
+#DBD7CACC       
+#4D9375        match
+#DBD7CACC       
+#5DA994        Shape
+#444444        ::
+#C99076        Circle
+#444444        (
+#4C9A91        2.0
+#444444        )
+#DBD7CACC       
+#444444        {
+#DBD7CACC              
+#5DA994        Shape
+#444444        ::
+#C99076        Circle
+#444444        (
+#DBD7CACC      r
+#444444        )
+#DBD7CACC       
+#CB7676        =>
+#DBD7CACC       
+#BD976A        PI
+#DBD7CACC       
+#CB7676        *
+#DBD7CACC       r 
+#CB7676        *
+#DBD7CACC       r
+#444444        ,
+#DBD7CACC              
+#5DA994        Shape
+#444444        ::
+#C99076        Rect
+#444444        (
+#DBD7CACC      w
+#444444        ,
+#DBD7CACC       h
+#444444        )
+#DBD7CACC       
+#CB7676        =>
+#DBD7CACC       w 
+#CB7676        *
+#DBD7CACC       h
+#444444        ,
+#DBD7CACC              
+#5DA994        Shape
+#444444        ::
+#C99076        Point
+#DBD7CACC       
+#CB7676        =>
+#DBD7CACC       
+#4C9A91        0.0
+#444444        ,
+#DBD7CACC          
+#444444        }
+#DBD7CACC          
+#4D9375        assert
+#DBD7CACC       
+#444444        (
+#DBD7CACC      area 
+#CB7676        as
+#DBD7CACC       
+#CB7676        i64
+#444444        )
+#DBD7CACC       
+#CB7676        ==
+#DBD7CACC       
+#4C9A91        12
+#DBD7CACC          
+#CB7676        let
+#DBD7CACC       pair 
+#444444        =
+#DBD7CACC       
+#5DA994        Pair
+#444444        [
+#CB7676        i64
+#444444        ,
+#DBD7CACC       
+#CB7676        f64
+#444444        ]
+#DBD7CACC       
+#444444        {
+#DBD7CACC       first
+#444444        :
+#DBD7CACC       
+#4C9A91        9
+#444444        ,
+#DBD7CACC       second
+#444444        :
+#DBD7CACC       
+#4C9A91        2.5
+#DBD7CACC       
+#444444        }
+#DBD7CACC          
+#4D9375        assert
+#DBD7CACC       
+#80A665        max_val
+#444444        [
+#CB7676        i64
+#444444        ](
+#DBD7CACC      pair
+#444444        .
+#80A665        first_val
+#444444        (),
+#DBD7CACC       
+#4C9A91        42
+#444444        )
+#DBD7CACC       
+#CB7676        ==
+#DBD7CACC       
+#4C9A91        42
+#DBD7CACC          
+#4D9375        assert
+#DBD7CACC       
+#80A665        clamp_positive
+#444444        (
+#CB7676        -
+#4C9A91        3
+#444444        )
+#DBD7CACC       
+#CB7676        ==
+#DBD7CACC       
+#4C9A91        1
+#DBD7CACC          
+#CB7676        var
+#DBD7CACC       xs
+#444444        :
+#DBD7CACC       
+#CB7676        Vec
+#444444        [
+#CB7676        f64
+#444444        ]
+#DBD7CACC       
+#444444        =
+#DBD7CACC       
+#CB7676        Vec
+#444444        .
+#80A665        with_capacity
+#444444        (
+#4C9A91        3
+#444444        )
+#DBD7CACC          xs
+#444444        .
+#80A665        push
+#444444        (
+#4C9A91        4.0
+#444444        );
+#DBD7CACC       xs
+#444444        .
+#80A665        push
+#444444        (
+#4C9A91        9.0
+#444444        );
+#DBD7CACC       xs
+#444444        .
+#80A665        push
+#444444        (
+#4C9A91        16.0
+#444444        )
+#DBD7CACC          
+#CB7676        let
+#DBD7CACC       weight
+#444444        :
+#DBD7CACC       
+#CB7676        f64
+#DBD7CACC       
+#444444        =
+#DBD7CACC       
+#4C9A91        2.0
+#DBD7CACC          
+#CB7676        let
+#DBD7CACC       weighted 
+#444444        =
+#DBD7CACC       
+#CB7676        |
+#DBD7CACC      v
+#444444        :
+#DBD7CACC       
+#CB7676        f64|
+#DBD7CACC       
+#CB7676        ->
+#DBD7CACC       
+#CB7676        f64
+#DBD7CACC       
+#444444        {
+#DBD7CACC       math
+#444444        .
+#80A665        sqrt
+#444444        (
+#DBD7CACC      v
+#444444        )
+#DBD7CACC       
+#CB7676        *
+#DBD7CACC       weight 
+#444444        }
+#DBD7CACC          
+#CB7676        let
+#DBD7CACC       total 
+#444444        =
+#DBD7CACC       
+#80A665        transform_sum
+#444444        (
+#DBD7CACC      xs
+#444444        ,
+#DBD7CACC       weighted
+#444444        )
+#DBD7CACC          
+#CB7676        let
+#DBD7CACC       ch 
+#444444        =
+#DBD7CACC       
+#C98A7D        '
+#C99076        \n
+#C98A7D        '
+#DBD7CACC          
+#CB7676        let
+#DBD7CACC       doc 
+#444444        =
+#DBD7CACC       json
+#444444        .
+#80A665        parse
+#444444        (
+#C98A7D77      "
+#C98A7D        {
+#C99076        \"
+#C98A7D        ok
+#C99076        \"
+#C98A7D        :true,
+#C99076        \"
+#C98A7D        len
+#C99076        \"
+#C98A7D        :5}
+#C98A7D77      "
+#444444        )
+#DBD7CACC          
+#4D9375        assert
+#DBD7CACC       doc
+#444444        .
+#80A665        is_valid
+#444444        ()
+#DBD7CACC       
+#CB7676        ==
+#DBD7CACC       
+#4C9A91        1
+#DBD7CACC       
+#CB7676        &&
+#DBD7CACC       ch 
+#CB7676        ==
+#DBD7CACC       
+#4C9A91        10
+#DBD7CACC          g_calls 
+#CB7676        +=
+#DBD7CACC       
+#80A665        c_strlen
+#444444        (
+#C98A7D77      "
+#C98A7D        ichor
+#C98A7D77      "
+#444444        )
+#DBD7CACC          
+#B8A965        println
+#444444        (
+#C98A7D77      "
+#C98A7D        total=
+#C98A7D77      "
+#DBD7CACC       
+#CB7676        +
+#DBD7CACC       
+#CB7676        str
+#444444        .
+#80A665        from_i64
+#444444        (
+#DBD7CACC      total 
+#CB7676        as
+#DBD7CACC       
+#CB7676        i64
+#444444        ))
+#DBD7CACC          
+#4C9A91        0
+#444444        }
+#CB7676        test
+#DBD7CACC       
+#C98A7D77      "
+#C98A7D        checked division
+#C98A7D77      "
+#DBD7CACC       
+#444444        {
+#DBD7CACC          
+#CB7676        let
+#DBD7CACC       q 
+#444444        =
+#DBD7CACC       
+#4D9375        match
+#DBD7CACC       
+#80A665        checked_div
+#444444        (
+#4C9A91        84
+#444444        ,
+#DBD7CACC       
+#4C9A91        2
+#444444        )
+#DBD7CACC       
+#444444        {
+#DBD7CACC              
+#CB7676        Option
+#444444        ::
+#C99076        Some
+#444444        (
+#DBD7CACC      v
+#444444        )
+#DBD7CACC       
+#CB7676        =>
+#DBD7CACC       v
+#444444        ,
+#DBD7CACC              
+#CB7676        Option
+#444444        ::
+#C99076        None
+#DBD7CACC       
+#CB7676        =>
+#DBD7CACC       
+#CB7676        -
+#4C9A91        1
+#444444        ,
+#DBD7CACC          
+#444444        }
+#DBD7CACC          
+#4D9375        assert
+#DBD7CACC       q 
+#CB7676        ==
+#DBD7CACC       
+#4C9A91        42
+#DBD7CACC       
+#CB7676        &&
+#DBD7CACC       
+#BD976A        MASK
+#DBD7CACC       
+#CB7676        ==
+#DBD7CACC       
+#4C9A91        65280
+#444444        }
+#758575DD      // From https://github.com/yetone/ichor/blob/main/examples/complete_language.ichor
