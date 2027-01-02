@@ -1,0 +1,96 @@
+/// Ichor language showcase: algebraic enums, monomorphized generics,
+/// capability effects, contracts, and declarative FFI.
+use std.math
+use std.json
+
+const PI: f64 = 3.141592653589793
+const MASK: i64 = 0xFF_00
+
+static mut g_calls: i64 = 0
+
+extern "C" {
+    fn c_strlen(s: str) -> i64 = "strlen"
+}
+
+enum Shape {
+    Point,
+    Circle(f64),
+    Rect(f64, f64),
+}
+
+enum Option[T] {
+    Some(T),
+    None,
+}
+
+struct Pair[A, B] {
+    first: A,
+    second: B,
+}
+
+impl[A, B] Pair[A, B] {
+    pub fn first_val(self) -> A { self.first }
+    pub fn second_val(self) -> B { self.second }
+}
+
+/* Pure generic helper and compile-time verified Octagon contract */
+fn max_val[T](a: T, b: T) -> T with pure {
+    if a > b { a } else { b }
+}
+
+fn clamp_positive(x: i64) -> i64
+    with pure
+    requires x >= -1000
+    ensures result > 0
+{
+    if x > 0 { x } else { 1 }
+}
+
+fn checked_div(a: i64, b: i64) -> Option[i64] with pure {
+    if b == 0 { return Option[i64]::None }
+    Option[i64]::Some(a / b)
+}
+
+fn transform_sum(xs: Vec[f64], f: fn(f64) -> f64) -> f64 {
+    var acc: f64 = 0.0
+    for i in 0..xs.len() {
+        acc += f(xs[i])
+    }
+    acc
+}
+
+pub fn main() -> i64 with sys.Ffi {
+    let area = match Shape::Circle(2.0) {
+        Shape::Circle(r) => PI * r * r,
+        Shape::Rect(w, h) => w * h,
+        Shape::Point => 0.0,
+    }
+    assert (area as i64) == 12
+
+    let pair = Pair[i64, f64] { first: 9, second: 2.5 }
+    assert max_val[i64](pair.first_val(), 42) == 42
+    assert clamp_positive(-3) == 1
+
+    var xs: Vec[f64] = Vec.with_capacity(3)
+    xs.push(4.0); xs.push(9.0); xs.push(16.0)
+    let weight: f64 = 2.0
+    let weighted = |v: f64| -> f64 { math.sqrt(v) * weight }
+    let total = transform_sum(xs, weighted)
+
+    let ch = '\n'
+    let doc = json.parse("{\"ok\":true,\"len\":5}")
+    assert doc.is_valid() == 1 && ch == 10
+    g_calls += c_strlen("ichor")
+    println("total=" + str.from_i64(total as i64))
+    0
+}
+
+test "checked division" {
+    let q = match checked_div(84, 2) {
+        Option::Some(v) => v,
+        Option::None => -1,
+    }
+    assert q == 42 && MASK == 65280
+}
+
+// From https://github.com/yetone/ichor/blob/main/examples/complete_language.ichor

@@ -2184,6 +2184,24 @@ export const grammars = [
     sourceApi: 'https://api.github.com/repos/hylang/vscode-hy/contents/syntaxes/hy.tmLanguage.json?ref=8f99630793b7483cf4cac10a655da6fed08a4f9f',
   },
   {
+    byteSize: 5359,
+    categories: [
+      'general',
+    ],
+    displayName: 'Ichor',
+    funding: [
+    ],
+    hash: 'oRfBKT76eW7lCCnEWt33x5RdAZ9rGHCkQ1KsToXZO5A',
+    lastUpdate: '2027-01-02T08:03:51Z',
+    license: 'MIT',
+    licenseUrl: 'https://raw.githubusercontent.com/yetone/ichor-textmate/main/LICENSE',
+    name: 'ichor',
+    scopeName: 'source.ichor',
+    sha: '54aca096c19adae5c7cbf0564e12d0c9e4168988',
+    source: 'https://github.com/yetone/ichor-textmate/blob/54aca096c19adae5c7cbf0564e12d0c9e4168988/syntaxes/ichor.tmLanguage.json',
+    sourceApi: 'https://api.github.com/repos/yetone/ichor-textmate/contents/syntaxes/ichor.tmLanguage.json?ref=54aca096c19adae5c7cbf0564e12d0c9e4168988',
+  },
+  {
     byteSize: 48264,
     categories: [
       'web',
